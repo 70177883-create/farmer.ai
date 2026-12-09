@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Close-up wheat leaf showing early yellow-orange rust spots">
+  <defs>
+    <linearGradient id="bgRust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2B14"/>
+      <stop offset="100%" stop-color="#0E1409"/>
+    </linearGradient>
+    <linearGradient id="wheatBlade" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#356B1B"/>
+      <stop offset="50%" stop-color="#69A832"/>
+      <stop offset="100%" stop-color="#8CCB4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="520" fill="url(#bgRust)"/>
+  <!-- Secondary background blades -->
+  <path d="M-40,490 Q280,220 710,40 Q745,65 760,95 Q330,275 40,520 Z" fill="#234412" opacity="0.55"/>
+  <!-- Foreground Macro Wheat Leaf Blade -->
+  <path d="M40,510 C220,330 465,165 755,62 C715,155 470,348 165,520 Z" fill="url(#wheatBlade)"/>
+  <!-- Parallel monocot leaf veins -->
+  <path d="M98,512 C272,342 495,188 742,70" fill="none" stroke="#AEDF76" stroke-width="2" opacity="0.55"/>
+  <path d="M128,515 C304,352 515,204 732,84" fill="none" stroke="#285412" stroke-width="1.6" opacity="0.45"/>
+  <!-- Yellow-orange stripe rust pustules along veins -->
+  <g fill="#EAB308" opacity="0.92">
+    <ellipse cx="320" cy="348" rx="9" ry="4" transform="rotate(-33 320 348)"/>
+    <ellipse cx="342" cy="333" rx="11" ry="4.5" transform="rotate(-33 342 333)"/>
+    <ellipse cx="366" cy="316" rx="8" ry="3.8" transform="rotate(-33 366 316)"/>
+    <ellipse cx="395" cy="296" rx="12" ry="4.5" transform="rotate(-32 395 296)"/>
+    <ellipse cx="422" cy="278" rx="9" ry="4" transform="rotate(-31 422 278)"/>
+    <ellipse cx="458" cy="254" rx="13" ry="5" transform="rotate(-30 458 254)"/>
+    <ellipse cx="486" cy="236" rx="10" ry="4.2" transform="rotate(-29 486 236)"/>
+    <ellipse cx="520" cy="214" rx="11" ry="4" transform="rotate(-28 520 214)"/>
+  </g>
+  <g fill="#D97706" opacity="0.88">
+    <ellipse cx="354" cy="346" rx="8" ry="3.5" transform="rotate(-32 354 346)"/>
+    <ellipse cx="382" cy="326" rx="10" ry="4" transform="rotate(-32 382 326)"/>
+    <ellipse cx="412" cy="306" rx="9" ry="3.8" transform="rotate(-31 412 306)"/>
+    <ellipse cx="445" cy="283" rx="11" ry="4.2" transform="rotate(-30 445 283)"/>
+    <ellipse cx="552" cy="195" rx="8" ry="3.5" transform="rotate(-27 552 195)"/>
+  </g>
+  <!-- Inspection Bounding Focus Ring -->
+  <circle cx="420" cy="288" r="88" fill="none" stroke="#EAB308" stroke-width="2" stroke-dasharray="7 5" opacity="0.85"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Farmer profile avatar">
+  <rect width="120" height="120" rx="60" fill="#1D2B14"/>
+  <circle cx="60" cy="60" r="56" fill="none" stroke="#78B83C" stroke-width="2.5" opacity="0.6"/>
+  <!-- Shoulders -->
+  <path d="M22,114 C26,86 42,78 60,78 C78,78 94,86 98,114 Z" fill="#2E5B22"/>
+  <!-- Collar -->
+  <path d="M46,80 L60,94 L74,80" fill="none" stroke="#CBE9AB" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="60" cy="50" r="19" fill="#E4ECD8"/>
+  <!-- Beard -->
+  <path d="M43,53 C44,67 52,72 60,72 C68,72 76,67 77,53 C73,59 67,62 60,62 C53,62 47,59 43,53 Z" fill="#154C28"/>
+  <!-- Wide Farmer Hat -->
+  <ellipse cx="60" cy="34" rx="34" ry="8" fill="#78B83C"/>
+  <path d="M40,33 C42,18 78,18 80,33 Z" fill="#96D959"/>
+</svg>

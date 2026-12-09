@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer AI — بولیں · دکھائیں · اگائیں | AI Farmer Voice Advisor</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'brand-forest': '#154C28',
+            'brand-leaf': '#78B83C',
+            'success': '#78B83C',
+            'warning': '#EAB308',
+            'dark-primary': '#96D959',
+            'dark-on-primary': '#1B3700',
+            'dark-primary-container': '#78B83C',
+            'dark-secondary-container': '#385021',
+            'dark-on-secondary-container': '#CBE9AB',
+            'dark-error': '#FFB4AB',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-surface': '#11150C',
+            'dark-surface-container-low': '#191D14',
+            'dark-surface-container': '#1D2118',
+            'dark-surface-container-high': '#272B22',
+            'dark-surface-container-highest': '#32362C',
+            'dark-on-surface': '#E0E4D6',
+            'dark-on-surface-variant': '#C1C9B4',
+            'dark-outline-variant': '#424939',
+            'dark-inverse-surface': '#E0E4D6',
+            'dark-inverse-on-surface': '#2E3228'
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', '"Noto Sans Arabic"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', '"Noto Sans Arabic"', 'sans-serif'],
+            'body': ['"Instrument Sans"', '"Noto Sans Arabic"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace']
+          },
+          borderRadius: {
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 left-5 sm:left-auto sm:w-96 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Botanical Header -->
+  <header class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-8 py-3 sm:py-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
+    <!-- Theme-Adapted Brand Logo Lockup -->
+    <a href="/" onclick="return navigateTo('home', event)" class="flex items-center gap-2 sm:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-leaf rounded-xl group shrink-0">
+      <img id="header-logo-emblem" src="/assets/logo-emblem-light.png" alt="Farmer AI Emblem" class="w-9 h-9 sm:w-12 sm:h-11 object-contain brand-logo-emblem">
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1" dir="ltr">
+          <span class="font-headline text-base sm:text-xl font-bold text-botanical-main tracking-tight">Farmer</span>
+          <span class="font-headline text-base sm:text-xl font-bold text-botanical-primary tracking-tight">AI</span>
+        </div>
+        <span data-i18n="brand_tagline" class="hidden sm:inline text-xs font-medium text-botanical-primary tracking-wide">بولیں · دکھائیں · اگائیں</span>
+      </div>
+    </a>
+
+    <!-- Desktop Floating Pill Navigation (Hidden on Mobile <= 768px) -->
+    <nav id="primary-text-nav" aria-label="Primary navigation" class="hidden md:flex items-center gap-1 rounded-full botanical-card p-1.5 order-3 xl:order-2 w-full xl:w-auto justify-center">
+      <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_home">ہوم</span>
+      </button>
+      <button type="button" data-nav="overview" onclick="navigateTo('overview')" class="nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_overview">ڈیش بورڈ</span>
+      </button>
+      <button type="button" data-nav="voice" onclick="navigateTo('voice')" class="nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_voice">آواز و چیٹ مشیر</span>
+      </button>
+      <button type="button" data-nav="diagnostics" onclick="navigateTo('diagnostics')" class="nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_diagnostics">فصل کی تشخیص</span>
+      </button>
+      <button type="button" data-nav="library" onclick="navigateTo('library')" class="nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_library">زرعی لائبریری</span>
+      </button>
+      <button type="button" data-nav="admin" id="nav-admin-btn" onclick="navigateTo('admin')" class="hidden nav-pill shrink-0 mobile-tap rounded-full px-4 py-2 text-xs sm:text-sm transition-all">
+        <span data-i18n="nav_admin">ایڈمن / ماہر</span>
+      </button>
+    </nav>
+
+    <!-- Controls: Urdu/EN Switch + Theme Switch + Farmer Profile/Auth -->
+    <div class="flex items-center gap-1.5 sm:gap-2 order-2 xl:order-3 shrink-0">
+      <!-- Language Switch (Preserves state across pages) -->
+      <div role="group" aria-label="Language switch" class="inline-flex items-center rounded-full botanical-card p-0.5 sm:p-1" dir="ltr">
+        <button type="button" id="btn-lang-ur" onclick="setLanguage('ur')" class="rounded-full px-2.5 sm:px-3 py-1 text-xs font-semibold transition-all">اردو</button>
+        <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="rounded-full px-2.5 sm:px-3 py-1 text-xs font-semibold transition-all">EN</button>
+      </div>
+
+      <!-- Dark / Light Botanical Theme Toggle -->
+      <button type="button" id="btn-theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark or light theme" title="Toggle Dark / Light Botanical Theme" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full botanical-card text-botanical-main hover:border-brand-leaf transition-colors shrink-0">
+        <span id="theme-icon" class="material-symbols-outlined text-lg">light_mode</span>
+      </button>
+
+      <!-- Account / Privacy Modal Trigger -->
+      <button type="button" onclick="openAuthModal()" class="inline-flex items-center gap-1.5 sm:gap-2 rounded-full botanical-card p-1 pe-2.5 sm:pe-3 hover:border-brand-leaf transition-colors shrink-0">
+        <img src="/assets/farmer-avatar.svg" alt="Farmer Avatar" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover">
+        <span id="header-user-label" data-i18n="auth_signin" class="text-xs font-semibold text-botanical-main max-w-[74px] sm:max-w-[110px] truncate">لاگ ان کریں</span>
+      </button>
+    </div>
+
+    <!-- Clean Compact Mobile Icon Navigation Bar (Mobile <= 768px Only, Always Accessible) -->
+    <nav id="mobile-icon-nav" aria-label="Mobile navigation" class="flex md:hidden items-center justify-around gap-1 rounded-full botanical-card p-1.5 w-full order-4">
+      <button type="button" data-mobile-nav="home" data-i18n-title="nav_home" onclick="navigateTo('home')" title="Home" aria-label="Home" class="mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">home</span>
+      </button>
+      <button type="button" data-mobile-nav="overview" data-i18n-title="nav_overview" onclick="navigateTo('overview')" title="Dashboard" aria-label="Dashboard" class="mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">grid_view</span>
+      </button>
+      <button type="button" data-mobile-nav="voice" data-i18n-title="nav_voice" onclick="navigateTo('voice')" title="Voice & Chat" aria-label="Voice & Chat" class="mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">graphic_eq</span>
+      </button>
+      <button type="button" data-mobile-nav="diagnostics" data-i18n-title="nav_diagnostics" onclick="navigateTo('diagnostics')" title="Crop Diagnosis" aria-label="Crop Diagnosis" class="mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">eco</span>
+      </button>
+      <button type="button" data-mobile-nav="library" data-i18n-title="nav_library" onclick="navigateTo('library')" title="Advisory Library" aria-label="Advisory Library" class="mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">menu_book</span>
+      </button>
+      <button type="button" data-mobile-nav="admin" id="mobile-nav-admin-btn" data-i18n-title="nav_admin" onclick="navigateTo('admin')" title="Admin" aria-label="Admin" class="hidden mobile-nav-btn inline-flex items-center justify-center w-11 h-11 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+        <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== VIEW 1: HOME PAGE ==================== -->
+  <div id="view-home" class="app-view w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 flex-1 flex flex-col gap-10">
+    <!-- Hero Section -->
+    <section class="rounded-xl botanical-card-low p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2 self-start rounded-full px-4 py-1.5" style="background: var(--primary-container); color: var(--on-primary-container);">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">graphic_eq</span>
+          <span class="text-xs font-semibold" data-i18n="hero_badge">اردو اور انگریزی اے آئی زرعی مشیر · پاکستان / پنجاب</span>
+        </div>
+
+        <h1 data-i18n="hero_title" class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-botanical-main leading-tight">
+          اپنے کھیتوں سے بات کریں۔ سادہ اردو میں قابلِ اعتماد زرعی رہنمائی پائیں۔
+        </h1>
+
+        <p data-i18n="hero_subtitle" class="text-base text-botanical-muted max-w-2xl">
+          آواز یا تحریر میں سوال پوچھیں، فصل کے پتے کی تصویر اپ لوڈ کر کے مرحلہ وار سوالات کے ذریعے محفوظ مشورہ حاصل کریں، یا کھیت کی نمی اور موسم دیکھیں۔
+        </p>
+
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
+          <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-pill-active px-6 py-3.5 text-sm shadow-sm hover:opacity-95 transition-all">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">mic</span>
+            <span data-i18n="hero_cta_voice">آواز ریکارڈ کریں</span>
+          </button>
+          <button type="button" onclick="openLiveCamera('chat')" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-btn-primary px-6 py-3.5 text-sm transition-all">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_camera</span>
+            <span data-i18n="hero_cta_camera">کیمرہ سے تصویر لیں</span>
+          </button>
+          <button type="button" onclick="navigateTo('diagnostics')" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-surface-high text-botanical-main px-5 py-3.5 text-sm hover:border-brand-leaf transition-all">
+            <span class="material-symbols-outlined text-lg text-botanical-primary" aria-hidden="true">add_a_photo</span>
+            <span data-i18n="hero_cta_photo">فصل کی تصویر اپ لوڈ کریں</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Hero Showcase: Theme-Modified Attached Logo + Field Telemetry Preview -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div class="rounded-xl overflow-hidden botanical-card relative">
+          <div class="relative">
+            <img src="/assets/crop-wheat-healthy.svg" alt="Healthy green crop plant with morning dew" class="w-full h-56 sm:h-64 object-cover">
+            <!-- Floating Theme-Adapted Attached Logo Badge -->
+            <div class="absolute top-3 right-3 rounded-xl botanical-card px-2.5 sm:px-3.5 py-2 sm:py-2.5 flex items-center gap-2 shadow-lg">
+              <img id="hero-logo-full" src="/assets/logo-full-dark.png" alt="Farmer AI — Speak. Show. Grow." class="h-11 sm:h-16 w-auto object-contain">
+            </div>
+          </div>
+          <div class="p-4 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs text-botanical-muted" id="home-field-label">گندم کا کھیت A-1 (فیصل آباد)</p>
+              <p class="font-headline text-lg font-bold text-botanical-primary tabular-nums" dir="ltr">92% Health Index</p>
+            </div>
+            <div class="text-end">
+              <p class="text-xs text-botanical-muted" data-i18n="dash_leaf_moisture">پتوں کی نمی · موزوں</p>
+              <p class="font-mono text-sm font-semibold text-botanical-main tabular-nums" dir="ltr">78% Optimal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Large Action Cards (Section 13.1 & 13.2) -->
+    <section class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-headline text-2xl font-semibold text-botanical-main" data-i18n="actions_heading">مشورہ حاصل کرنے کا طریقہ منتخب کریں</h2>
+        <span class="text-sm text-botanical-muted" data-i18n="actions_sub">شروع کرنے کے لیے کسی بھی کارڈ پر ٹیپ کریں</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <!-- Action 1: Voice -->
+        <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" class="text-start h-full rounded-xl botanical-card p-6 flex flex-col justify-between gap-5 hover:border-brand-leaf transition-all focus-visible:ring-2 focus-visible:ring-brand-leaf">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full botanical-btn-primary shrink-0">
+                <span class="material-symbols-outlined text-2xl">mic</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="card1_title">آواز سے پوچھیں</h3>
+                <p class="text-xs font-medium text-botanical-primary" data-i18n="card1_sub">اردو اور انگریزی آواز</p>
+              </div>
+            </div>
+            <p class="text-sm text-botanical-muted" data-i18n="card1_desc">
+              پتوں کے پیلے پن، آبپاشی کے وقت، یا کھاد کے بارے میں قدرتی انداز میں بولیں، تحریر کی تصدیق کریں اور جواب سنیں۔
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-botanical-main">
+            <span data-i18n="card1_link">مائیکروفون کھولیں</span>
+            <span class="material-symbols-outlined text-base text-botanical-primary rtl-flip">arrow_forward</span>
+          </span>
+        </button>
+
+        <!-- Action 2: Upload Crop Photo -->
+        <button type="button" onclick="navigateTo('diagnostics')" class="text-start h-full rounded-xl botanical-card p-6 flex flex-col justify-between gap-5 hover:border-brand-leaf transition-all focus-visible:ring-2 focus-visible:ring-brand-leaf">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full shrink-0" style="background: var(--primary-container); color: var(--on-primary-container);">
+                <span class="material-symbols-outlined text-2xl">add_a_photo</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="card2_title">فصل کی تصویر اپ لوڈ کریں</h3>
+                <p class="text-xs font-medium text-botanical-muted" data-i18n="card2_sub">مرحلہ وار انٹرایکٹو تجزیہ</p>
+              </div>
+            </div>
+            <p class="text-sm text-botanical-muted" data-i18n="card2_desc">
+              متاثرہ پتے یا پودے کی واضح تصویر اپ لوڈ کریں، آسان اردو سوالات کے جواب دیں اور احتیاطی تدابیر پر مبنی رپورٹ پائیں۔
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-botanical-main">
+            <span data-i18n="card2_link">فصل کا تجزیہ شروع کریں</span>
+            <span class="material-symbols-outlined text-base text-botanical-primary rtl-flip">arrow_forward</span>
+          </span>
+        </button>
+
+        <!-- Action 3: Type Question -->
+        <button type="button" onclick="navigateTo('voice', null, { focusInput: true })" class="text-start h-full rounded-xl botanical-card p-6 flex flex-col justify-between gap-5 hover:border-brand-leaf transition-all focus-visible:ring-2 focus-visible:ring-brand-leaf">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <span class="inline-flex items-center justify-center w-14 h-14 rounded-full shrink-0" style="background: var(--primary-container); color: var(--on-primary-container);">
+                <span class="material-symbols-outlined text-2xl">chat_bubble</span>
+              </span>
+              <div>
+                <h3 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="card3_title">AI سے سوال لکھیں</h3>
+                <p class="text-xs font-medium text-botanical-muted" data-i18n="card3_sub">اردو، رومن اردو یا انگریزی</p>
+              </div>
+            </div>
+            <p class="text-sm text-botanical-muted" data-i18n="card3_desc">
+              گندم، کپاس، دھان، مکئی یا سبزیوں کے مسائل، موسم اور پانی کے وقفے کے بارے میں فوری تحریری گفتگو کریں۔
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-botanical-main">
+            <span data-i18n="card3_link">سوال ٹائپ کریں</span>
+            <span class="material-symbols-outlined text-base text-botanical-primary rtl-flip">arrow_forward</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Advisory Categories -->
+    <section class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="font-headline text-2xl font-semibold text-botanical-main" data-i18n="cat_heading">زرعی مشاورتی شعبے</h2>
+        <span class="text-sm text-botanical-muted" data-i18n="cat_sub">تصدیق شدہ مقامی زرعی معلومات پر مبنی رہنمائی</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <button type="button" onclick="navigateTo('library', null, { category: 'disease_pest' })" class="text-start rounded-xl botanical-card p-6 flex flex-col gap-3 hover:border-brand-leaf transition-all">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-2xl text-botanical-primary">bug_report</span>
+            <h3 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="cat_disease_title">بیماریاں اور کیڑے</h3>
+          </div>
+          <p class="text-sm text-botanical-muted" data-i18n="cat_disease_desc">گندم کی کنگی (زنگ)، سفید مکھی، تیلہ، جھلساؤ اور سنڈیوں کی بروقت پہچان اور محفوظ تدارک۔</p>
+        </button>
+
+        <button type="button" onclick="navigateTo('library', null, { category: 'water' })" class="text-start rounded-xl botanical-card p-6 flex flex-col gap-3 hover:border-brand-leaf transition-all">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-2xl text-botanical-primary">water_drop</span>
+            <h3 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="cat_water_title">پانی اور آبپاشی</h3>
+          </div>
+          <p class="text-sm text-botanical-muted" data-i18n="cat_water_desc">7 روزہ بارش کی پیشگوئی اور مٹی کی نمی (وتر) کے مطابق نہری اور ٹیوب ویل پانی کی منصوبہ بندی۔</p>
+        </button>
+
+        <button type="button" onclick="navigateTo('library', null, { category: 'fertilizer' })" class="text-start rounded-xl botanical-card p-6 flex flex-col gap-3 hover:border-brand-leaf transition-all">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-2xl text-botanical-primary">compost</span>
+            <h3 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="cat_fert_title">کھاد اور زمین کی صحت</h3>
+          </div>
+          <p class="text-sm text-botanical-muted" data-i18n="cat_fert_desc">فصل کے مرحلے اور مٹی کی کیفیت کے مطابق یوریا، ڈی اے پی اور زنک کے متوازن استعمال کی رہنمائی۔</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- How It Works (4 Visual Steps) & Safety Statement -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-8 rounded-xl botanical-card-low p-6 flex flex-col gap-4">
+        <h2 class="font-headline text-2xl font-semibold text-botanical-main" data-i18n="how_heading">یہ سسٹم کیسے کام کرتا ہے؟</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="rounded-lg botanical-card p-4 flex flex-col gap-1.5">
+            <span class="font-mono text-xs font-semibold text-botanical-primary" data-i18n="step1_num">مرحلہ 1</span>
+            <h3 class="font-headline text-base font-semibold text-botanical-main" data-i18n="step1_title">بولیں، لکھیں یا تصویر لیں</h3>
+            <p class="text-xs text-botanical-muted" data-i18n="step1_desc">اردو میں آواز ریکارڈ کریں یا متاثرہ پتے کی قریب سے صاف تصویر منتخب کریں۔</p>
+          </div>
+          <div class="rounded-lg botanical-card p-4 flex flex-col gap-1.5">
+            <span class="font-mono text-xs font-semibold text-botanical-primary" data-i18n="step2_num">مرحلہ 2</span>
+            <h3 class="font-headline text-base font-semibold text-botanical-main" data-i18n="step2_title">مختصر اردو سوالات</h3>
+            <p class="text-xs text-botanical-muted" data-i18n="step2_desc">اے آئی اندازہ لگانے سے پہلے فصل، علامت کے دورانیے، پانی اور کھاد کے بارے میں ضروری سوالات پوچھتا ہے۔</p>
+          </div>
+          <div class="rounded-lg botanical-card p-4 flex flex-col gap-1.5">
+            <span class="font-mono text-xs font-semibold text-botanical-primary" data-i18n="step3_num">مرحلہ 3</span>
+            <h3 class="font-headline text-base font-semibold text-botanical-main" data-i18n="step3_title">مشترکہ شواہد کا تجزیہ</h3>
+            <p class="text-xs text-botanical-muted" data-i18n="step3_desc">تصویر کے مشاہدات اور آپ کے جوابات کو منظور شدہ زرعی ذرائع کے ساتھ ملا کر جانچا جاتا ہے۔</p>
+          </div>
+          <div class="rounded-lg botanical-card p-4 flex flex-col gap-1.5">
+            <span class="font-mono text-xs font-semibold text-botanical-primary" data-i18n="step4_num">مرحلہ 4</span>
+            <h3 class="font-headline text-base font-semibold text-botanical-main" data-i18n="step4_title">محفوظ عملی اقدامات</h3>
+            <p class="text-xs text-botanical-muted" data-i18n="step4_desc">ممکنہ وجوہات، عدم یقین کی وضاحت، اگلے اقدامات اور زرعی ماہر سے رابطے کی رہنمائی حاصل کریں۔</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-4 rounded-xl botanical-card p-6 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-2.5">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-xl text-warning">verified_user</span>
+            <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="safety_title">اہم حفاظتی اور رازداری نوٹ</h2>
+          </div>
+          <p class="text-sm text-botanical-muted" data-i18n="safety_desc">
+            یہ پلیٹ فارم معلوماتی رہنمائی فراہم کرتا ہے اور زرعی ماہر یا لیبارٹری ٹیسٹ کا متبادل نہیں۔ اے آئی کبھی بھی تصویر سے 100 فیصد حتمی تشخیص کا دعویٰ نہیں کرتا۔ کسی بھی کیمیکل کے استعمال سے پہلے لیبل اور مقامی زراعت آفیسر سے تصدیق کریں۔
+          </p>
+        </div>
+        <button type="button" onclick="navigateTo('library')" class="text-sm font-semibold text-botanical-primary hover:underline inline-flex items-center gap-1 self-start">
+          <span data-i18n="safety_link">مستند زرعی لائبریری دیکھیں</span>
+          <span class="material-symbols-outlined text-base rtl-flip">chevron_right</span>
+        </button>
+      </aside>
+    </section>
+  </div>
+
+  <!-- ==================== WORKSPACE SHELL (LEFT ICON RAIL + VIEWS) ==================== -->
+  <div id="workspace-shell" class="hidden w-full max-w-[1440px] mx-auto px-3.5 sm:px-6 pb-8 flex-1 flex-col lg:flex-row gap-5 sm:gap-6">
+    <!-- Desktop Left Vertical Icon Rail (Hidden on Mobile where #mobile-icon-nav is used) -->
+    <aside aria-label="Workspace rail" class="hidden lg:flex lg:flex-col items-center justify-between gap-3 rounded-xl botanical-card-low p-2.5 lg:w-16 shrink-0 self-start lg:sticky lg:top-4">
+      <div class="flex lg:flex-col items-center gap-2">
+        <button type="button" data-rail="home" onclick="navigateTo('home')" title="Home" class="rail-btn inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">home</span>
+        </button>
+        <button type="button" data-rail="overview" onclick="navigateTo('overview')" title="Dashboard" class="rail-btn inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">grid_view</span>
+        </button>
+        <button type="button" data-rail="voice" onclick="navigateTo('voice')" title="Voice & Chat Advisor" class="rail-btn inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">graphic_eq</span>
+        </button>
+        <button type="button" data-rail="diagnostics" onclick="navigateTo('diagnostics')" title="Crop Diagnostics" class="rail-btn inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">eco</span>
+        </button>
+        <button type="button" data-rail="library" onclick="navigateTo('library')" title="Advisory Library" class="rail-btn inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">menu_book</span>
+        </button>
+      </div>
+      <div class="flex lg:flex-col items-center gap-2">
+        <button type="button" onclick="openAuthModal()" title="Account & Privacy Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-botanical-muted hover:text-botanical-main transition-all">
+          <span class="material-symbols-outlined text-xl">manage_accounts</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== VIEW 2: SMART FARMING OVERVIEW / DASHBOARD ==================== -->
+    <main id="view-overview" class="app-view hidden flex-1 flex flex-col gap-6">
+      <!-- Welcome & Quick Actions Bar (Section 7.3 & 13.5) -->
+      <section class="rounded-xl botanical-card p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 id="dash-welcome-heading" class="font-headline text-xl sm:text-2xl font-bold text-botanical-main">خوش آمدید، طارق محمود</h1>
+          <p id="dash-location-sub" class="text-xs text-botanical-muted">علاقائی سیاق و سباق: فیصل آباد، پنجاب · موسم اور کھیت کا خلاصہ</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" class="inline-flex items-center gap-1.5 rounded-full botanical-pill-active px-4 py-2 text-xs">
+            <span class="material-symbols-outlined text-base">mic</span>
+            <span data-i18n="card1_title">آواز سے پوچھیں</span>
+          </button>
+          <button type="button" onclick="navigateTo('diagnostics')" class="inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-4 py-2 text-xs">
+            <span class="material-symbols-outlined text-base">add_a_photo</span>
+            <span data-i18n="card2_title">فصل کی تصویر اپ لوڈ کریں</span>
+          </button>
+          <button type="button" onclick="navigateTo('voice', null, { focusInput: true })" class="inline-flex items-center gap-1.5 rounded-full botanical-surface-high text-botanical-main px-4 py-2 text-xs">
+            <span class="material-symbols-outlined text-base text-botanical-primary">chat</span>
+            <span data-i18n="card3_title">AI سے سوال لکھیں</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Top Left: Hero Plant Telemetry Card + Field Switcher -->
+        <section class="lg:col-span-7 rounded-xl botanical-card-low p-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-10 relative rounded-xl overflow-hidden botanical-card">
+            <img id="dash-field-img" src="/assets/crop-wheat-healthy.svg" alt="Active field crop scan" class="w-full h-72 object-cover">
+            <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs text-botanical-muted" id="dash-field-stage">گندم کا کھیت A-1 · گوبھ کا مرحلہ</span>
+                <p id="dash-field-health" class="font-headline text-xl font-bold text-botanical-primary tabular-nums" dir="ltr">92% Health Index</p>
+              </div>
+              <div class="text-end">
+                <span class="text-xs text-botanical-muted" data-i18n="dash_leaf_moisture">پتوں کی نمی · موزوں</span>
+                <p id="dash-field-leaf-moist" class="font-mono text-base font-semibold text-botanical-main tabular-nums" dir="ltr">78% Moisture</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Field Thumbnail Switcher -->
+          <div id="dash-field-thumbs" class="sm:col-span-2 flex sm:flex-col items-center justify-center gap-2.5"></div>
+        </section>
+
+        <!-- Top Right: Central Voice Conversation Hub -->
+        <section class="lg:col-span-5 rounded-xl botanical-card p-6 flex flex-col justify-between gap-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-botanical-primary" data-i18n="dash_voice_hub">مرکزی آواز اور چیٹ مشیر</span>
+            <button type="button" onclick="navigateTo('voice')" class="text-xs text-botanical-muted hover:text-botanical-main underline" data-i18n="dash_expand">مکمل صفحہ کھولیں</button>
+          </div>
+
+          <div class="flex flex-col items-center text-center gap-4 py-2">
+            <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" aria-label="Start Voice Advisor" class="w-24 h-24 rounded-full voice-orb flex items-center justify-center border-2 border-brand-leaf cursor-pointer">
+              <span class="material-symbols-outlined text-4xl text-[#153300]">graphic_eq</span>
+            </button>
+            <p class="text-sm text-botanical-main max-w-sm" data-i18n="dash_greeting">
+              السلام علیکم! میں آپ کا فارمر اے آئی مشیر ہوں۔ آپ اردو میں بول کر یا لکھ کر کھیت کے بارے میں پوچھ سکتے ہیں۔
+            </p>
+          </div>
+
+          <form onsubmit="submitQuickDashboardQuestion(event)" class="rounded-xl botanical-surface-high p-2.5 flex flex-col gap-2">
+            <input id="dash-quick-input" type="text" data-i18n-placeholder="dash_prompt_placeholder" placeholder="یہاں اردو یا انگریزی میں سوال لکھیں..." class="w-full bg-transparent border-0 text-sm text-botanical-main placeholder-gray-400 focus:ring-0 px-2">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="navigateTo('diagnostics')" title="Upload crop photo" class="inline-flex items-center justify-center w-8 h-8 rounded-full botanical-card text-botanical-muted hover:text-botanical-main">
+                  <span class="material-symbols-outlined text-base">add_a_photo</span>
+                </button>
+                <span class="text-xs text-botanical-muted px-1">اردو / EN</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" class="inline-flex items-center justify-center w-8 h-8 rounded-full botanical-card text-botanical-primary">
+                  <span class="material-symbols-outlined text-base">mic</span>
+                </button>
+                <button type="submit" class="inline-flex items-center justify-center w-8 h-8 rounded-full botanical-pill-active">
+                  <span class="material-symbols-outlined text-base">arrow_upward</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bottom Left: 7-Day Forecast -->
+        <section class="lg:col-span-4 rounded-xl botanical-card p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="dash_forecast">7 روزہ موسمی اندازہ</h2>
+            <span class="text-xs text-botanical-muted" data-i18n="dash_punjab_est">پنجاب کا اندازہ</span>
+          </div>
+          <div id="dash-forecast-list" class="flex flex-col gap-2.5"></div>
+        </section>
+
+        <!-- Bottom Center: Active Crops Pentagon Radar -->
+        <section class="lg:col-span-4 rounded-xl botanical-card p-6 flex flex-col justify-between gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="dash_active_crops">فعال فصل کا جائزہ</h2>
+            <span id="dash-radar-crop" class="text-xs font-semibold text-botanical-primary">گندم A-1</span>
+          </div>
+          <div class="flex items-center justify-center py-1" dir="ltr">
+            <svg id="dash-radar-svg" viewBox="0 0 230 195" class="w-56 h-48" role="img" aria-label="Crop telemetry chart">
+              <polygon points="115,24 198,80 166,172 64,172 32,80" fill="none" stroke="#556049" stroke-width="1"/>
+              <polygon points="115,52 170,88 148,148 82,148 60,88" fill="none" stroke="#556049" stroke-width="1"/>
+              <polygon id="dash-radar-poly" points="115,30 186,83 152,160 70,162 48,86" fill="#78B83C" fill-opacity="0.30" stroke="#96D959" stroke-width="2.2"/>
+              <text id="radar-lbl-health" x="115" y="15" text-anchor="middle" fill="currentColor" font-size="11">92% Health</text>
+              <text id="radar-lbl-ndvi" x="203" y="80" text-anchor="start" fill="currentColor" opacity="0.8" font-size="10">87% NDVI</text>
+              <text id="radar-lbl-yield" x="27" y="80" text-anchor="end" fill="currentColor" opacity="0.8" font-size="10">84% Growth</text>
+              <text id="radar-lbl-temp" x="62" y="187" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="10">98% Temp</text>
+              <text id="radar-lbl-moist" x="168" y="187" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="10">54% Moist</text>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Bottom Right: 2x2 Farm KPIs -->
+        <section class="lg:col-span-4 grid grid-cols-2 gap-4 items-stretch">
+          <article class="rounded-xl botanical-card p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-botanical-muted">
+              <span class="material-symbols-outlined text-lg text-botanical-primary">map</span>
+              <span class="text-xs" data-i18n="dash_kpi_fields">کل کھیت اور رقبہ</span>
+            </div>
+            <div>
+              <p id="kpi-fields-val" class="font-headline text-2xl font-bold text-botanical-main tabular-nums">3</p>
+              <p id="kpi-area-val" class="text-xs text-botanical-muted">39 ha (96 acres)</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl botanical-card p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-botanical-muted">
+              <span class="material-symbols-outlined text-lg text-botanical-primary">eco</span>
+              <span class="text-xs" data-i18n="dash_kpi_health">اوسط فصل صحت</span>
+            </div>
+            <div>
+              <p id="kpi-health-val" class="font-headline text-2xl font-bold text-botanical-primary tabular-nums" dir="ltr">89 / 100</p>
+              <p class="text-xs text-botanical-primary" data-i18n="dash_weekly_delta">ہفتہ وار +3 پوائنٹس</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl botanical-card p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-botanical-muted">
+              <span class="material-symbols-outlined text-lg text-botanical-primary">water_drop</span>
+              <span class="text-xs" data-i18n="dash_kpi_moisture">مٹی کی اوسط نمی</span>
+            </div>
+            <div>
+              <p id="kpi-moist-val" class="font-headline text-2xl font-bold text-botanical-main tabular-nums" dir="ltr">55%</p>
+              <p class="text-xs text-botanical-muted" data-i18n="dash_opt_range">موزوں حد: 45–65%</p>
+            </div>
+          </article>
+
+          <article class="rounded-xl botanical-card p-4 flex flex-col justify-between gap-2">
+            <div class="flex items-center gap-2 text-botanical-muted">
+              <span class="material-symbols-outlined text-lg text-warning">assignment_turned_in</span>
+              <span class="text-xs" data-i18n="dash_kpi_reports">محفوظ رپورٹس</span>
+            </div>
+            <div>
+              <p id="kpi-reports-val" class="font-headline text-2xl font-bold text-botanical-main tabular-nums">1</p>
+              <p class="text-xs text-botanical-primary" data-i18n="dash_verified_lbl">محفوظ ریکارڈز</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Saved Reports & Expert Review History (Section 7.3 & 13.5) -->
+      <section class="rounded-xl botanical-card p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="dash_recent_reports">پچھلی رپورٹس اور ماہرین کا جائزہ</h2>
+          <button type="button" onclick="navigateTo('diagnostics')" class="text-xs font-semibold text-botanical-primary hover:underline inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-base">add_circle</span>
+            <span data-i18n="diag_new_case">نئی تصویر کا تجزیہ کریں</span>
+          </button>
+        </div>
+        <div id="dash-reports-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 3: LIVE VOICE & CHAT ADVISOR ==================== -->
+    <main id="view-voice" class="app-view hidden flex-1 flex flex-col gap-6">
+      <div id="voice-auth-gate" class="hidden rounded-xl botanical-card p-8 sm:p-10 flex flex-col items-center text-center gap-4">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container);">
+          <span class="material-symbols-outlined text-3xl">lock</span>
+        </span>
+        <h2 class="font-headline text-2xl font-bold text-botanical-main" data-i18n="gate_voice_title">آواز اور چیٹ مشیر کے لیے لاگ ان کریں</h2>
+        <p class="text-sm text-botanical-muted max-w-lg" data-i18n="gate_voice_desc">آپ ہوم، ڈیش بورڈ اور زرعی لائبریری بغیر لاگ ان کے دیکھ سکتے ہیں۔ آواز یا تحریر کے ذریعے ذاتی زرعی مشورہ لینے کے لیے پہلے لاگ ان کریں یا مفت کسان اکاؤنٹ بنائیں۔</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button type="button" onclick="openAuthModal()" class="mobile-tap inline-flex items-center gap-2 rounded-full botanical-btn-primary px-6 py-3 text-sm">
+            <span class="material-symbols-outlined text-lg">login</span>
+            <span data-i18n="gate_signin_btn">لاگ ان یا اکاؤنٹ بنائیں</span>
+          </button>
+          <button type="button" onclick="navigateTo('library')" class="mobile-tap inline-flex items-center gap-2 rounded-full botanical-surface-high text-botanical-main px-5 py-3 text-sm">
+            <span class="material-symbols-outlined text-lg text-botanical-primary">menu_book</span>
+            <span data-i18n="nav_library">زرعی لائبریری</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="voice-main-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-8 rounded-xl botanical-card p-6 flex flex-col justify-between gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-2xl font-bold text-botanical-main" data-i18n="voice_title">AI آواز اور چیٹ ایڈوائزر</h1>
+            <p class="text-xs text-botanical-muted" data-i18n="voice_sub">اردو میں بولیں، تحریر چیک کریں اور واضح زرعی مشورہ سنیں یا پڑھیں</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-auto-speak" onclick="toggleAutoSpeak()" class="inline-flex items-center gap-1.5 rounded-full verified-badge px-3.5 py-1.5 text-xs font-semibold transition-all">
+              <span id="auto-speak-icon" class="material-symbols-outlined text-base">volume_up</span>
+              <span id="auto-speak-lbl" data-i18n="voice_auto_speak">خودکار آواز آن</span>
+            </button>
+            <span id="voice-status-badge" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold" style="background: var(--primary-container); color: var(--on-primary-container);">
+              <span class="material-symbols-outlined text-base">mic</span>
+              <span id="voice-badge-text" data-i18n="voice_ready">ریکارڈنگ کے لیے تیار</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Glowing Voice Orb + Live Waveform + Recording Controls -->
+        <div class="rounded-xl botanical-card-low p-5 flex flex-col items-center text-center gap-3">
+          <button type="button" id="voice-orb-btn" onclick="toggleVoiceRecording()" aria-label="Record Urdu or English speech" class="w-24 h-24 rounded-full voice-orb flex items-center justify-center border-4 border-brand-leaf/40 cursor-pointer">
+            <span id="voice-orb-icon" class="material-symbols-outlined text-4xl text-[#153300]">mic</span>
+          </button>
+
+          <!-- Waveform & Timer -->
+          <div class="flex items-center gap-3" dir="ltr">
+            <div id="voice-waveform" class="flex items-center gap-1.5 h-8">
+              <span class="wave-bar w-1.5 h-3 rounded-full bg-brand-leaf"></span>
+              <span class="wave-bar w-1.5 h-6 rounded-full bg-dark-primary" style="animation-delay:0.1s"></span>
+              <span class="wave-bar w-1.5 h-4 rounded-full bg-brand-leaf" style="animation-delay:0.2s"></span>
+              <span class="wave-bar w-1.5 h-8 rounded-full bg-dark-primary" style="animation-delay:0.15s"></span>
+              <span class="wave-bar w-1.5 h-5 rounded-full bg-brand-leaf" style="animation-delay:0.25s"></span>
+              <span class="wave-bar w-1.5 h-3 rounded-full bg-dark-primary" style="animation-delay:0.05s"></span>
+            </div>
+            <span id="voice-timer" class="font-mono text-xs text-botanical-muted hidden">00:00 / 01:30</span>
+          </div>
+
+          <p id="voice-hint-text" class="text-sm text-botanical-main max-w-md" data-i18n="voice_tap_hint">
+            سوال ریکارڈ کرنے کے لیے مائیکروفون بٹن دبائیں، یا نیچے ٹائپ کریں۔
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button type="button" id="btn-voice-toggle" onclick="toggleVoiceRecording()" class="inline-flex items-center gap-2 rounded-full botanical-btn-primary px-5 py-2 text-xs">
+              <span class="material-symbols-outlined text-base">mic</span>
+              <span id="btn-voice-toggle-lbl" data-i18n="voice_start_btn">آواز ریکارڈ کریں</span>
+            </button>
+            <button type="button" id="btn-voice-cancel" onclick="cancelVoiceRecording()" class="hidden inline-flex items-center gap-1.5 rounded-full botanical-surface-high text-botanical-main px-4 py-2 text-xs">
+              <span class="material-symbols-outlined text-base">close</span>
+              <span data-i18n="voice_cancel_btn">منسوخ کریں</span>
+            </button>
+          </div>
+
+          <!-- Editable Speech Transcript Confirmation Panel (FR-04, Section 8.3) -->
+          <div id="transcript-confirm-box" class="hidden w-full max-w-xl mt-2 rounded-xl botanical-surface-high p-4 text-start flex flex-col gap-2.5 border border-brand-leaf">
+            <div class="flex items-center justify-between gap-2">
+              <label for="transcript-edit-area" class="text-xs font-semibold text-botanical-primary" data-i18n="voice_transcript_label">
+                شناخت شدہ تحریر (بھیجنے سے پہلے تصدیق یا ترمیم کریں):
+              </label>
+              <span id="transcript-notice-pill" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 hidden">تصدیق درکار</span>
+            </div>
+            <textarea id="transcript-edit-area" rows="2" class="w-full rounded-lg bg-black/20 border border-botanical text-sm text-botanical-main p-2.5 focus:border-brand-leaf focus:ring-brand-leaf"></textarea>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onclick="retryVoiceRecording()" class="inline-flex items-center gap-1 rounded-full botanical-card px-3.5 py-1.5 text-xs text-botanical-muted hover:text-botanical-main">
+                <span class="material-symbols-outlined text-sm">refresh</span>
+                <span data-i18n="voice_retry_btn">دوبارہ ریکارڈ کریں</span>
+              </button>
+              <button type="button" onclick="submitConfirmedTranscript()" class="inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-4 py-1.5 text-xs">
+                <span class="material-symbols-outlined text-sm">send</span>
+                <span data-i18n="voice_send_transcript">تصدیق کریں اور مشورہ لیں</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Conversation Stream -->
+        <div id="chat-messages-list" class="flex flex-col gap-4 max-h-[460px] overflow-y-auto pr-1"></div>
+
+        <!-- Quick Prompts & Text Input Bar -->
+        <div class="flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="sendPromptChip('prompt_q1')" data-i18n="prompt_q1" class="rounded-full botanical-surface-high px-3.5 py-1.5 text-xs text-botanical-main hover:border-brand-leaf transition-colors">گندم کے پتوں پر پیلے دھبے ہیں، کیا کروں؟</button>
+            <button type="button" onclick="sendPromptChip('prompt_q2')" data-i18n="prompt_q2" class="rounded-full botanical-surface-high px-3.5 py-1.5 text-xs text-botanical-main hover:border-brand-leaf transition-colors">منگل کو بارش ہے، کیا آج پانی لگاؤں؟</button>
+            <button type="button" onclick="sendPromptChip('prompt_q3')" data-i18n="prompt_q3" class="rounded-full botanical-surface-high px-3.5 py-1.5 text-xs text-botanical-main hover:border-brand-leaf transition-colors">یوریا کھاد ڈالنے سے پہلے کن باتوں کا خیال رکھوں؟</button>
+          </div>
+
+          <form onsubmit="handleChatSubmit(event)" class="rounded-2xl sm:rounded-full botanical-surface-high p-2.5 sm:p-2 sm:ps-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="chat-text-input" type="text" data-i18n-placeholder="voice_input_placeholder" placeholder="اردو، رومن اردو یا انگریزی میں اپنا سوال لکھیں..." class="flex-1 w-full bg-transparent border-0 text-sm text-botanical-main placeholder-gray-500 focus:ring-0 px-2 order-1 sm:order-2">
+            <div class="flex items-center justify-between sm:justify-start gap-2 order-2 sm:order-1 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openLiveCamera('chat')" title="Take Photo Now" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-3.5 py-2 text-xs">
+                  <span class="material-symbols-outlined text-base">photo_camera</span>
+                  <span data-i18n="camera_take_btn">کیمرہ سے تصویر لیں</span>
+                </button>
+                <button type="button" onclick="navigateTo('diagnostics')" title="Upload crop photo" class="mobile-tap inline-flex items-center justify-center w-10 h-10 rounded-full botanical-card text-botanical-muted hover:text-botanical-main shrink-0">
+                  <span class="material-symbols-outlined text-lg">add_a_photo</span>
+                </button>
+              </div>
+              <button type="submit" id="chat-send-btn" class="mobile-tap sm:hidden inline-flex items-center gap-1.5 rounded-full botanical-pill-active px-5 py-2 text-sm shrink-0">
+                <span data-i18n="voice_send_btn">بھیجیں</span>
+                <span class="material-symbols-outlined text-base rtl-flip">send</span>
+              </button>
+            </div>
+            <button type="submit" class="hidden sm:inline-flex mobile-tap items-center gap-1.5 rounded-full botanical-pill-active px-5 py-2 text-sm shrink-0 order-3">
+              <span data-i18n="voice_send_btn">بھیجیں</span>
+              <span class="material-symbols-outlined text-base rtl-flip">send</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Active Field Context & Recent Sessions -->
+      <aside class="lg:col-span-4 flex flex-col gap-6">
+        <article class="rounded-xl botanical-card p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="voice_active_context">منتخب کھیت کا سیاق و سباق</h2>
+          <select id="voice-field-select" onchange="changeActiveField(this.value)" class="rounded-lg botanical-surface-high text-sm text-botanical-main px-3 py-2 border-botanical focus:border-brand-leaf"></select>
+          <div id="voice-field-summary" class="rounded-lg botanical-card-low p-4 grid grid-cols-2 gap-3 text-sm"></div>
+        </article>
+
+        <article class="rounded-xl botanical-card p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="voice_recent_sessions">حالیہ گفتگو</h2>
+          <div id="voice-sessions-list" class="flex flex-col gap-2.5"></div>
+        </article>
+      </aside>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 4: INTERACTIVE MULTI-STEP CROP DIAGNOSIS ==================== -->
+    <main id="view-diagnostics" class="app-view hidden flex-1 flex flex-col gap-6">
+      <div id="diag-auth-gate" class="hidden rounded-xl botanical-card p-8 sm:p-10 flex flex-col items-center text-center gap-4">
+        <span class="inline-flex items-center justify-center w-16 h-16 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container);">
+          <span class="material-symbols-outlined text-3xl">lock</span>
+        </span>
+        <h2 class="font-headline text-2xl font-bold text-botanical-main" data-i18n="gate_diag_title">فصل کی تشخیص کے لیے لاگ ان کریں</h2>
+        <p class="text-sm text-botanical-muted max-w-lg" data-i18n="gate_diag_desc">فصل کی تصویر اپ لوڈ کرنے، کیمرہ سے تصویر لینے اور محفوظ تشخیصی رپورٹس حاصل کرنے کے لیے پہلے لاگ ان کریں یا مفت کسان اکاؤنٹ بنائیں۔</p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button type="button" onclick="openAuthModal()" class="mobile-tap inline-flex items-center gap-2 rounded-full botanical-btn-primary px-6 py-3 text-sm">
+            <span class="material-symbols-outlined text-lg">login</span>
+            <span data-i18n="gate_signin_btn">لاگ ان یا اکاؤنٹ بنائیں</span>
+          </button>
+          <button type="button" onclick="navigateTo('library')" class="mobile-tap inline-flex items-center gap-2 rounded-full botanical-surface-high text-botanical-main px-5 py-3 text-sm">
+            <span class="material-symbols-outlined text-lg text-botanical-primary">menu_book</span>
+            <span data-i18n="nav_library">زرعی لائبریری</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="diag-main-content" class="flex flex-col gap-6">
+      <!-- Header & 4-Step Progress Bar (Section 5.1 & 13.3) -->
+      <section class="rounded-xl botanical-card p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-2xl font-bold text-botanical-main" data-i18n="diag_title">انٹرایکٹو فصل اور مٹی کی تشخیص</h1>
+            <p class="text-xs text-botanical-muted" data-i18n="diag_sub">تصویر اپ لوڈ کریں ← اردو سوالات کے جواب دیں ← محفوظ اور مدلل رپورٹ حاصل کریں</p>
+          </div>
+          <button type="button" onclick="resetDiagnosisFlow()" class="inline-flex items-center gap-1.5 rounded-full botanical-surface-high px-4 py-2 text-xs text-botanical-main hover:border-brand-leaf">
+            <span class="material-symbols-outlined text-base text-botanical-primary">restart_alt</span>
+            <span data-i18n="diag_new_case">نئی تصویر کا تجزیہ کریں</span>
+          </button>
+        </div>
+
+        <!-- Visual Progress Stepper -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div id="step-pill-1" class="rounded-full px-4 py-2 text-xs font-semibold text-center botanical-pill-active" data-i18n="diag_step1">1. تصویر اور فصل</div>
+          <div id="step-pill-2" class="rounded-full px-4 py-2 text-xs font-semibold text-center botanical-surface-high text-botanical-muted" data-i18n="diag_step2">2. ابتدائی جائزہ و سوالات</div>
+          <div id="step-pill-3" class="rounded-full px-4 py-2 text-xs font-semibold text-center botanical-surface-high text-botanical-muted" data-i18n="diag_step3">3. تجزیہ</div>
+          <div id="step-pill-4" class="rounded-full px-4 py-2 text-xs font-semibold text-center botanical-surface-high text-botanical-muted" data-i18n="diag_step4">4. مشاورتی رپورٹ</div>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Photo Upload / Preview + Soil Telemetry Strip -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+          <article class="rounded-xl botanical-card p-6 flex flex-col gap-4">
+            <h2 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="diag_upload_title">فصل کی تصویر اپ لوڈ کریں</h2>
+            <p class="text-xs text-botanical-muted" data-i18n="diag_upload_hint">
+              JPG، PNG یا WEBP تصویر منتخب کریں (زیادہ سے زیادہ 8MB)۔ متاثرہ پتے کی دن کی روشنی میں قریب سے صاف تصویر لیں۔
+            </p>
+
+            <!-- Dropzone / Preview Box -->
+            <div id="diag-upload-dropzone" class="rounded-xl border-2 border-dashed border-botanical botanical-card-low p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[230px]">
+              <input id="diag-file-input" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onchange="handleCropFileSelected(event)" class="hidden">
+              <div id="diag-empty-prompt" class="flex flex-col items-center gap-3">
+                <span class="inline-flex items-center justify-center w-14 h-14 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container);">
+                  <span class="material-symbols-outlined text-3xl">add_a_photo</span>
+                </span>
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 w-full">
+                  <button type="button" onclick="openLiveCamera('diagnostics')" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full botanical-btn-primary px-5 py-2.5 text-xs">
+                    <span class="material-symbols-outlined text-base">photo_camera</span>
+                    <span data-i18n="camera_take_btn">کیمرہ سے تصویر لیں</span>
+                  </button>
+                  <button type="button" onclick="document.getElementById('diag-file-input').click()" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full botanical-pill-active px-5 py-2.5 text-xs">
+                    <span class="material-symbols-outlined text-base">upload</span>
+                    <span data-i18n="diag_select_photo">تصویر منتخب کریں / اپ لوڈ</span>
+                  </button>
+                  <button type="button" onclick="useSampleRustImage()" class="mobile-tap w-full sm:w-auto rounded-full botanical-surface-high text-botanical-main px-4 py-2.5 text-xs hover:border-brand-leaf">
+                    <span data-i18n="diag_try_sample_rust">نمونہ تصویر (گندم کے زرد دھبے) آزمائیں</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preview State -->
+              <div id="diag-preview-wrap" class="hidden w-full flex flex-col gap-3">
+                <img id="diag-preview-img" src="" alt="Uploaded crop preview" class="w-full h-60 object-cover rounded-lg border border-botanical">
+                <div id="diag-quality-warnings" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 p-2.5 text-xs text-amber-200 text-start"></div>
+                <div class="flex items-center justify-between">
+                  <span id="diag-file-meta" class="text-xs text-botanical-muted font-mono"></span>
+                  <button type="button" onclick="document.getElementById('diag-file-input').click()" class="inline-flex items-center gap-1 rounded-full botanical-surface-high px-3 py-1 text-xs text-botanical-main">
+                    <span class="material-symbols-outlined text-sm">cached</span>
+                    <span data-i18n="diag_replace_photo">تصویر تبدیل کریں</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Basic Crop Context Form (Step 2 of workflow) -->
+            <div id="diag-context-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="flex flex-col gap-1">
+                <label for="diag-crop" class="text-xs font-medium text-botanical-muted" data-i18n="diag_crop_label">فصل کا نام</label>
+                <select id="diag-crop" class="rounded-lg botanical-surface-high text-sm text-botanical-main px-3 py-2">
+                  <option value="wheat">گندم (Wheat)</option>
+                  <option value="cotton">کپاس (Cotton)</option>
+                  <option value="rice">دھان / چاول (Rice)</option>
+                  <option value="maize">مکئی (Maize)</option>
+                  <option value="sugarcane">گنا / کماد (Sugarcane)</option>
+                  <option value="vegetables">آلو / ٹماٹر / سبزیاں (Vegetables)</option>
+                  <option value="unknown">پتہ نہیں (I do not know)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="diag-part" class="text-xs font-medium text-botanical-muted" data-i18n="diag_part_label">متاثرہ حصہ</label>
+                <select id="diag-part" class="rounded-lg botanical-surface-high text-sm text-botanical-main px-3 py-2">
+                  <option value="leaves">پتے (Leaves)</option>
+                  <option value="stem">تنا / شاخیں (Stem)</option>
+                  <option value="fruit_grain">سٹہ / پھل / ٹینڈے (Grain / Boll)</option>
+                  <option value="roots">جڑیں (Roots)</option>
+                  <option value="whole_plant">پورا پودا (Whole Plant)</option>
+                  <option value="unknown">پتہ نہیں (I do not know)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="diag-stage" class="text-xs font-medium text-botanical-muted" data-i18n="diag_stage_label">فصل کا مرحلہ</label>
+                <select id="diag-stage" class="rounded-lg botanical-surface-high text-sm text-botanical-main px-3 py-2">
+                  <option value="unknown">پتہ نہیں (Ask me / I don't know)</option>
+                  <option value="seedling">ابتدائی اگاؤ (Seedling)</option>
+                  <option value="vegetative">بڑھوتری / شگوفے (Vegetative)</option>
+                  <option value="booting">گوبھ کا مرحلہ (Booting)</option>
+                  <option value="flowering">پھول / سٹہ نکلنا (Flowering)</option>
+                  <option value="fruiting">دانہ بننے کا مرحلہ (Grain Fill)</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="diag-district" class="text-xs font-medium text-botanical-muted" data-i18n="diag_district_label">ضلع / علاقہ (اختیاری)</label>
+                <input id="diag-district" type="text" data-i18n-placeholder="diag_district_ph" placeholder="مثلاً فیصل آباد، ملتان، شیخوپورہ" class="rounded-lg botanical-surface-high text-sm text-botanical-main px-3 py-2">
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2 text-xs text-botanical-muted pt-1">
+              <input id="diag-consent-chk" type="checkbox" checked class="mt-0.5 rounded text-brand-leaf focus:ring-brand-leaf">
+              <span data-i18n="diag_consent">میں زرعی تجزیے کے لیے یہ تصویر اپ لوڈ کرنے کی اجازت دیتا/دیتی ہوں (مقام صرف علاقائی مشورے کے لیے اختیاری ہے)۔</span>
+            </label>
+
+            <button type="button" id="btn-diag-start" onclick="startInteractiveDiagnosis()" class="w-full rounded-full botanical-btn-primary py-3 px-5 text-sm inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-outlined text-lg">psychology</span>
+              <span data-i18n="diag_start_btn">تصویر کا ابتدائی جائزہ لیں اور سوالات دکھائیں</span>
+            </button>
+          </article>
+
+          <!-- Soil Nutrient & Moisture Strip (from Stitch Diagnostics Screen) -->
+          <article class="rounded-xl botanical-card p-5 flex flex-col gap-3">
+            <h3 class="font-headline text-base font-semibold text-botanical-main" data-i18n="soil_telemetry_title">مٹی کا تجزیہ (گندم کا کھیت A-1)</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-lg botanical-card-low p-2.5">
+                <span class="text-[11px] text-botanical-muted" data-i18n="soil_nitrogen">نائٹروجن</span>
+                <p class="font-mono text-sm font-semibold text-botanical-main" dir="ltr">42 ppm</p>
+              </div>
+              <div class="rounded-lg botanical-card-low p-2.5">
+                <span class="text-[11px] text-botanical-muted" data-i18n="soil_phosphorus">فاسفورس</span>
+                <p class="font-mono text-sm font-semibold text-botanical-main" dir="ltr">18 ppm</p>
+              </div>
+              <div class="rounded-lg botanical-card-low p-2.5">
+                <span class="text-[11px] text-botanical-muted" data-i18n="soil_ph">مٹی کا پی ایچ</span>
+                <p class="font-mono text-sm font-semibold text-botanical-primary" dir="ltr">6.8</p>
+              </div>
+              <div class="rounded-lg botanical-card-low p-2.5">
+                <span class="text-[11px] text-botanical-muted" data-i18n="soil_moisture">نمی</span>
+                <p class="font-mono text-sm font-semibold text-botanical-primary" dir="ltr">54%</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column: Dynamic Guided Follow-Up Questions -> Combined Advisory Report -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+          <!-- Stage 1 Empty Guide -->
+          <div id="diag-stage-intro" class="rounded-xl botanical-card p-8 flex flex-col items-center text-center gap-4">
+            <img id="diag-logo-emblem" src="/assets/logo-emblem-dark.png" alt="Farmer AI" class="w-20 h-20 object-contain">
+            <h2 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="how_heading">یہ سسٹم کیسے کام کرتا ہے؟</h2>
+            <p class="text-sm text-botanical-muted max-w-lg" data-i18n="safety_desc">
+              یہ پلیٹ فارم معلوماتی رہنمائی فراہم کرتا ہے اور زرعی ماہر یا لیبارٹری ٹیسٹ کا متبادل نہیں۔ پہلے تصویر اپ لوڈ کریں، پھر آسان اردو سوالات کے جواب دیں تاکہ تصویر اور کھیت کے حالات دونوں کی روشنی میں محفوظ مشورہ دیا جا سکے۔
+            </p>
+          </div>
+
+          <!-- Stage 2: Preliminary Review + Guided Urdu/EN Follow-Up Questions -->
+          <div id="diag-stage-questions" class="hidden rounded-xl botanical-card p-6 flex flex-col gap-5">
+            <div class="rounded-xl botanical-card-low p-4 border-s-4 border-brand-leaf flex flex-col gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg text-botanical-primary">visibility</span>
+                <h2 class="font-headline text-base font-semibold text-botanical-main" data-i18n="diag_prelim_heading">تصویر کا ابتدائی مشاہدہ (حتمی تشخیص نہیں)</h2>
+              </div>
+              <p id="diag-prelim-text" class="text-sm text-botanical-main"></p>
+              <div id="diag-prelim-cats" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <h3 class="font-headline text-lg font-semibold text-botanical-main" data-i18n="diag_questions_heading">بہتر تشخیص کے لیے ان مختصر سوالات کے جواب دیں</h3>
+              <div id="diag-questions-container" class="flex flex-col gap-4"></div>
+
+              <!-- Optional Extra Voice/Text Answer Input (FR-07) -->
+              <div class="rounded-xl botanical-card-low p-4 flex flex-col gap-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="diag-custom-note" class="text-xs font-semibold text-botanical-main" data-i18n="diag_extra_note_label">
+                    کوئی اضافی بات یا علامت لکھنا یا بولنا چاہیں تو یہاں درج کریں (اختیاری):
+                  </label>
+                  <button type="button" id="btn-diag-voice-note" onclick="recordDiagnosisVoiceAnswer()" class="inline-flex items-center gap-1 rounded-full botanical-surface-high px-3 py-1 text-xs text-botanical-primary hover:border-brand-leaf">
+                    <span class="material-symbols-outlined text-sm">mic</span>
+                    <span data-i18n="diag_voice_answer">آواز سے جواب دیں</span>
+                  </button>
+                </div>
+                <textarea id="diag-custom-note" rows="2" class="w-full rounded-lg botanical-surface-high text-sm text-botanical-main p-2.5"></textarea>
+              </div>
+
+              <button type="button" id="btn-diag-submit-answers" onclick="submitDiagnosisAnswers()" class="w-full rounded-full botanical-btn-primary py-3.5 px-6 text-sm inline-flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-lg">fact_check</span>
+                <span data-i18n="diag_submit_answers">مشترکہ تجزیہ اور مکمل رپورٹ تیار کریں</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage 4: Final Structured Safe Advisory Report (Section 5.4 & 7.2) -->
+          <div id="diag-stage-report" class="hidden rounded-xl botanical-card p-6 flex flex-col gap-5"></div>
+        </section>
+      </div>
+      </div>
+    </main>
+
+    <!-- ==================== VIEW 5: INTELLIGENT ADVISORY LIBRARY ==================== -->
+    <main id="view-library" class="app-view hidden flex-1 flex flex-col gap-6 view-enter">
+      <section class="rounded-xl botanical-card p-5 sm:p-7 flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-2xl sm:text-3xl font-bold text-botanical-main" data-i18n="lib_title">تصدیق شدہ زرعی مشاورتی لائبریری</h1>
+            <p class="text-xs sm:text-sm text-botanical-muted mt-1" data-i18n="lib_sub">پنجاب اور پاکستان کے مستند زرعی تحقیقاتی اداروں کی معلومات پر مبنی 18 نکاتی گائیڈز، بیماریاں، کیڑے اور کھاد کی رہنمائی</p>
+          </div>
+          <span id="lib-result-count" class="rounded-full verified-badge px-3.5 py-1 text-xs font-semibold"></span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-6 relative">
+            <span class="material-symbols-outlined text-lg text-botanical-muted absolute top-1/2 -translate-y-1/2 start-3.5 pointer-events-none">search</span>
+            <input id="lib-search-input" type="search" oninput="loadAdvisoryLibrary()" data-i18n-placeholder="lib_search_ph" placeholder="فصل، بیماری، کھاد یا پانی تلاش کریں (مثلاً Wheat Yellow Rust، گندم، زنگ)..." class="w-full rounded-full botanical-input text-sm ps-10 pe-4 py-2.5">
+          </div>
+          <div class="sm:col-span-3">
+            <select id="lib-crop-filter" onchange="loadAdvisoryLibrary()" class="w-full rounded-full botanical-input text-sm px-4 py-2.5">
+              <option value="" data-i18n="lib_all_crops">تمام فصلیں (All Crops)</option>
+              <option value="wheat">گندم (Wheat)</option>
+              <option value="rice">چاول / دھان (Rice)</option>
+              <option value="cotton">کپاس (Cotton)</option>
+              <option value="sugarcane">گنا / کماد (Sugarcane)</option>
+              <option value="maize">مکئی (Maize)</option>
+              <option value="tomato">ٹماٹر (Tomato)</option>
+              <option value="potato">آلو (Potato)</option>
+              <option value="onion">پیاز (Onion)</option>
+              <option value="chili">مرچ (Chili)</option>
+              <option value="mango">آم (Mango)</option>
+              <option value="citrus">کینو / مالٹا (Citrus)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <select id="lib-cat-filter" onchange="loadAdvisoryLibrary()" class="w-full rounded-full botanical-input text-sm px-4 py-2.5">
+              <option value="" data-i18n="lib_all_cats">تمام شعبے (All Categories)</option>
+              <option value="crop_guide" data-i18n="lib_cat_guides">مکمل 18 نکاتی فصل گائیڈز</option>
+              <option value="disease" data-i18n="lib_cat_diseases">بیماریاں (Diseases)</option>
+              <option value="insect_pest" data-i18n="lib_cat_pests">نقصان دہ کیڑے (Insect Pests)</option>
+              <option value="fertilizer" data-i18n="lib_cat_fert">کھاد اور زمین (Fertilizers &amp; Soil)</option>
+              <option value="irrigation" data-i18n="lib_cat_irrig">آبپاشی (Irrigation)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div id="library-cards-grid" class="stagger-grid grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
+    </main>
+
+    <!-- ==================== VIEW 5B: DEDICATED CROP (18-POINT) & ADVISORY DETAIL PAGE ==================== -->
+    <main id="view-detail" class="app-view hidden flex-1 flex flex-col gap-6 view-enter">
+      <div id="detail-page-root" class="flex flex-col gap-6"></div>
+    </main>
+
+    <!-- ==================== VIEW 6: ADMIN CONSOLE & AGRI-EXPERT DASHBOARD ==================== -->
+    <main id="view-admin" class="app-view hidden flex-1 flex flex-col gap-6 view-enter">
+      <div id="admin-access-guard" class="hidden rounded-xl botanical-card p-6 sm:p-8 flex flex-col items-center text-center gap-4"></div>
+      <div id="admin-dashboard-root" class="hidden flex-col gap-6"></div>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-6 border-t border-botanical flex flex-wrap items-center justify-between gap-4 text-xs text-botanical-muted mt-8">
+    <div class="flex items-center gap-3">
+      <img id="footer-logo-emblem" src="/assets/logo-emblem-dark.png" alt="Farmer AI" class="w-8 h-8 object-contain">
+      <span class="font-headline text-sm font-semibold text-botanical-main">Farmer AI</span>
+      <span>·</span>
+      <span data-i18n="brand_tagline">بولیں · دکھائیں · اگائیں</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-5">
+      <button type="button" onclick="navigateTo('overview')" class="hover:text-botanical-main" data-i18n="nav_overview">ڈیش بورڈ</button>
+      <button type="button" onclick="navigateTo('voice')" class="hover:text-botanical-main" data-i18n="nav_voice">آواز و چیٹ مشیر</button>
+      <button type="button" onclick="navigateTo('diagnostics')" class="hover:text-botanical-main" data-i18n="nav_diagnostics">فصل کی تشخیص</button>
+      <button type="button" onclick="navigateTo('library')" class="hover:text-botanical-main" data-i18n="nav_library">زرعی لائبریری</button>
+    </div>
+  </footer>
+
+  <!-- Hidden Mobile Rear-Camera Direct Input -->
+  <input id="mobile-camera-input" type="file" accept="image/*" capture="environment" onchange="handleMobileCameraCapture(event)" class="hidden">
+
+  <!-- ==================== LIVE WEBCAM CAPTURE MODAL ("TAKE PHOTO NOW") ==================== -->
+  <div id="camera-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm modal-backdrop flex items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-lg rounded-2xl botanical-card p-5 sm:p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-2xl text-botanical-primary">photo_camera</span>
+          <h2 class="font-headline text-lg font-bold text-botanical-main" data-i18n="camera_modal_title">لائیو کیمرہ — فصل کی تصویر لیں</h2>
+        </div>
+        <button type="button" onclick="closeLiveCamera()" class="w-9 h-9 rounded-full botanical-surface-high inline-flex items-center justify-center text-botanical-main">
+          <span class="material-symbols-outlined text-base">close</span>
+        </button>
+      </div>
+      <div class="relative rounded-xl overflow-hidden bg-black aspect-video flex items-center justify-center border border-botanical">
+        <video id="camera-video-preview" autoplay playsinline muted class="w-full h-full object-cover"></video>
+        <canvas id="camera-capture-canvas" class="hidden"></canvas>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="triggerMobileCameraFallback()" class="rounded-full botanical-surface-high px-4 py-2.5 text-xs text-botanical-main inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-base">upload_file</span>
+          <span data-i18n="camera_choose_instead">فائل سے تصویر منتخب کریں</span>
+        </button>
+        <button type="button" id="btn-camera-snap" onclick="captureAndSendWebcamPhoto()" class="mobile-tap inline-flex items-center gap-2 rounded-full botanical-btn-primary px-6 py-2.5 text-sm">
+          <span class="material-symbols-outlined text-lg">camera</span>
+          <span data-i18n="camera_capture_send">تصویر کھینچیں اور بھیجیں</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN CRUD MODAL (ADD / EDIT CROPS & ADVISORIES) ==================== -->
+  <div id="admin-crud-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm modal-backdrop flex items-center justify-center p-4">
+    <div id="admin-crud-modal-body" class="modal-panel w-full max-w-2xl rounded-2xl botanical-card p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"></div>
+  </div>
+
+  <!-- ==================== ACCOUNT & PRIVACY MODAL ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm modal-backdrop flex items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-lg rounded-2xl botanical-card p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img id="modal-logo-emblem" src="/assets/logo-emblem-dark.png" alt="Farmer AI" class="w-10 h-10 object-contain">
+          <div>
+            <h2 class="font-headline text-lg font-bold text-botanical-main" data-i18n="auth_modal_title">اکاؤنٹ اور رازداری</h2>
+            <p class="text-xs text-botanical-muted" data-i18n="auth_modal_sub">آواز، چیٹ اور فصل کی تشخیص کے لیے اپنے کسان اکاؤنٹ سے لاگ ان کریں یا نیا اکاؤنٹ بنائیں</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full botanical-surface-high inline-flex items-center justify-center text-botanical-main">
+          <span class="material-symbols-outlined text-base">close</span>
+        </button>
+      </div>
+
+      <!-- Sign In / Create Farmer Account Forms -->
+      <div id="auth-forms-section" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form onsubmit="handleLoginSubmit(event)" class="rounded-xl botanical-card-low p-4 flex flex-col gap-2.5">
+          <h3 class="font-headline text-sm font-semibold text-botanical-main" data-i18n="auth_login_heading">لاگ ان</h3>
+          <input id="login-id" type="text" data-i18n-placeholder="auth_login_id_ph" placeholder="فون نمبر یا ای میل درج کریں" required class="rounded-lg botanical-input text-xs px-3 py-2">
+          <input id="login-pw" type="password" data-i18n-placeholder="auth_login_pw_ph" placeholder="پاس ورڈ درج کریں" required class="rounded-lg botanical-input text-xs px-3 py-2">
+          <button type="submit" class="rounded-full botanical-btn-primary py-2 text-xs" data-i18n="auth_login_btn">لاگ ان کریں</button>
+        </form>
+
+        <form onsubmit="handleRegisterSubmit(event)" class="rounded-xl botanical-card-low p-4 flex flex-col gap-2.5">
+          <h3 class="font-headline text-sm font-semibold text-botanical-main" data-i18n="auth_reg_heading">نیا کسان اکاؤنٹ</h3>
+          <input id="reg-name" type="text" data-i18n-placeholder="auth_reg_name_ph" placeholder="پورا نام" required class="rounded-lg botanical-input text-xs px-3 py-2">
+          <input id="reg-id" type="text" data-i18n-placeholder="auth_reg_id_ph" placeholder="فون نمبر یا ای میل" required class="rounded-lg botanical-input text-xs px-3 py-2">
+          <input id="reg-district" type="text" data-i18n-placeholder="auth_reg_district_ph" placeholder="ضلع (مثلاً ساہیوال، فیصل آباد)" class="rounded-lg botanical-input text-xs px-3 py-2">
+          <input id="reg-pw" type="password" data-i18n-placeholder="auth_reg_pw_ph" placeholder="پاس ورڈ (کم از کم 4 حروف)" required class="rounded-lg botanical-input text-xs px-3 py-2">
+          <button type="submit" class="rounded-full botanical-pill-active py-2 text-xs" data-i18n="auth_reg_btn">اکاؤنٹ بنائیں</button>
+        </form>
+      </div>
+
+      <!-- Privacy Notice & Logout -->
+      <div class="rounded-xl botanical-card-low p-3.5 text-xs text-botanical-muted flex flex-col gap-2">
+        <p><strong class="text-botanical-main" data-i18n="auth_privacy_title">رازداری کی پالیسی:</strong> <span data-i18n="auth_privacy_body">آپ کی اپ لوڈ کردہ تصاویر اور رپورٹس صرف آپ کے اکاؤنٹ تک محدود رہتی ہیں اور کسی دوسرے صارف کو دکھائی نہیں جاتیں۔</span></p>
+        <div id="signed-in-actions" class="hidden flex items-center justify-between pt-1">
+          <button type="button" onclick="logoutAccount()" class="text-amber-600 dark:text-amber-400 hover:underline font-semibold" data-i18n="auth_logout_btn">لاگ آؤٹ کریں</button>
+          <button type="button" onclick="deleteMyAccount()" class="text-red-600 dark:text-red-400 hover:underline" data-i18n="auth_delete_btn">اکاؤنٹ اور ڈیٹا حذف کریں</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Seedling irrigation and moist soil view">
+  <defs>
+    <linearGradient id="skyMoss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#233816"/>
+      <stop offset="100%" stop-color="#121A0C"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#skyMoss)"/>
+  <!-- Rich moist soil mound -->
+  <path d="M0,310 Q200,260 400,315 L400,400 L0,400 Z" fill="#2A2116"/>
+  <path d="M35,325 Q200,282 365,328" fill="none" stroke="#473927" stroke-width="4"/>
+  <!-- Sprouting seedling -->
+  <path d="M200,300 C200,245 198,200 202,165" fill="none" stroke="#96D959" stroke-width="8" stroke-linecap="round"/>
+  <path d="M200,195 C172,148 118,136 88,154 C108,198 156,210 200,195 Z" fill="#78B83C"/>
+  <path d="M202,182 C232,134 288,122 318,142 C296,188 248,198 202,182 Z" fill="#96D959"/>
+  <!-- Falling water droplets -->
+  <g fill="#9BE7FF" opacity="0.82">
+    <path d="M202,52 C210,68 212,78 202,84 C192,78 194,68 202,52 Z"/>
+    <path d="M168,86 C174,98 176,105 168,110 C160,105 162,98 168,86 Z"/>
+    <path d="M238,94 C244,106 246,113 238,118 C230,113 232,106 238,94 Z"/>
+  </g>
+</svg>

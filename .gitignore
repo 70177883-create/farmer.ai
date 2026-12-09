@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (NEVER commit .env!)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# User uploaded private files & temporary runtime files
+data/uploads/
+*.tmp
+
+# Vercel & build outputs
+.vercel/
+.cache/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

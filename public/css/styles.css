@@ -1,0 +1,432 @@
+/* Farmer AI — Refined Sage Green & Off-White Botanical Theme + Dark Sage Mode */
+
+:root {
+  /* Light Mode: Decent Sage Green & Off-White Aesthetic */
+  --bg-base: #F6F8F3;
+  --bg-surface-lowest: #FFFFFF;
+  --bg-surface-low: #EFF4EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-high: #E7EFE3;
+  --bg-surface-highest: #DCE7D6;
+  --text-main: #1B281E;
+  --text-muted: #46594A;
+  --primary: #3F7045;
+  --primary-hover: #325C37;
+  --on-primary: #FFFFFF;
+  --primary-container: #DCEAD7;
+  --on-primary-container: #1F4124;
+  --border-subtle: rgba(78, 114, 83, 0.22);
+  --pill-active-bg: #244028;
+  --pill-active-text: #F7FAF5;
+  --card-glass: rgba(255, 255, 255, 0.92);
+  --card-glass-low: rgba(239, 244, 236, 0.86);
+  --card-shadow: 0 4px 20px rgba(34, 62, 38, 0.06);
+  --card-shadow-hover: 0 10px 28px rgba(34, 62, 38, 0.11);
+
+  /* High-Contrast Semantic Callouts (Light Mode Safe) */
+  --precaution-bg: #FEF7E0;
+  --precaution-border: #D9A02E;
+  --precaution-text: #4A3200;
+  --precaution-title: #5C3D00;
+
+  --verified-bg: #E2F3E6;
+  --verified-border: #76B383;
+  --verified-text: #1B4D27;
+
+  --unverified-bg: #F2EFE9;
+  --unverified-border: #C5B9A5;
+  --unverified-text: #4F4230;
+
+  --danger-bg: #FDECEB;
+  --danger-border: #DC8E87;
+  --danger-text: #8B1A1A;
+
+  --input-bg: #F2F6EF;
+}
+
+html.dark {
+  /* Dark Mode: Deep Sage-Moss Botanical Glass */
+  --bg-base: #111611;
+  --bg-surface-lowest: #0B0F0B;
+  --bg-surface-low: #171E17;
+  --bg-surface: #1D251D;
+  --bg-surface-high: #263026;
+  --bg-surface-highest: #303D30;
+  --text-main: #E6ECE3;
+  --text-muted: #B8C7B4;
+  --primary: #8FD468;
+  --primary-hover: #A2E07E;
+  --on-primary: #142B0B;
+  --primary-container: #2B4229;
+  --on-primary-container: #D2EBC8;
+  --border-subtle: rgba(154, 182, 150, 0.22);
+  --pill-active-bg: #E6ECE3;
+  --pill-active-text: #162217;
+  --card-glass: rgba(28, 36, 28, 0.82);
+  --card-glass-low: rgba(21, 28, 21, 0.78);
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.36);
+
+  --precaution-bg: rgba(217, 155, 38, 0.14);
+  --precaution-border: rgba(234, 179, 8, 0.42);
+  --precaution-text: #FDE9B0;
+  --precaution-title: #FCD34D;
+
+  --verified-bg: rgba(78, 158, 94, 0.18);
+  --verified-border: rgba(143, 212, 104, 0.42);
+  --verified-text: #CBEFB8;
+
+  --unverified-bg: rgba(180, 175, 160, 0.14);
+  --unverified-border: rgba(180, 175, 160, 0.32);
+  --unverified-text: #DED9CC;
+
+  --danger-bg: rgba(185, 28, 28, 0.2);
+  --danger-border: rgba(248, 113, 113, 0.45);
+  --danger-text: #FECACA;
+
+  --input-bg: rgba(11, 15, 11, 0.45);
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  transition: background-color 260ms ease, color 260ms ease;
+  position: relative;
+}
+
+/* Soft botanical ambient sage glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(120, 168, 110, 0.13), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 86% 24%, rgba(84, 134, 88, 0.10), transparent 72%),
+    radial-gradient(ellipse 70% 55% at 50% 94%, rgba(120, 168, 110, 0.08), transparent 75%);
+}
+
+html.dark body::before {
+  background:
+    radial-gradient(ellipse 65% 50% at 18% 18%, rgba(120, 184, 60, 0.12), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 84% 25%, rgba(56, 110, 52, 0.15), transparent 72%),
+    radial-gradient(ellipse 70% 55% at 50% 92%, rgba(120, 184, 60, 0.07), transparent 75%);
+}
+
+/* Urdu Typography & RTL Readability */
+html[dir="rtl"] body {
+  font-family: "Noto Sans Arabic", "Instrument Sans", Tahoma, sans-serif;
+  line-height: 1.85;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] .urdu-heading {
+  font-family: "Noto Sans Arabic", "Wix Madefor Display", sans-serif;
+  line-height: 1.55 !important;
+  letter-spacing: 0 !important;
+}
+
+/* Botanical Glassmorphic & Clean Sage Surfaces */
+.botanical-card {
+  background: var(--card-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 200ms ease, background-color 240ms ease;
+}
+
+.botanical-card-low {
+  background: var(--card-glass-low);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, background-color 220ms ease;
+}
+
+.botanical-surface-high {
+  background-color: var(--bg-surface-high);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.botanical-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.botanical-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 134, 83, 0.16);
+  outline: none;
+}
+
+.botanical-pill-active {
+  background-color: var(--pill-active-bg);
+  color: var(--pill-active-text);
+  font-weight: 600;
+}
+
+.botanical-btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+}
+
+.botanical-btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(63, 112, 69, 0.24);
+}
+
+.botanical-btn-primary:active {
+  transform: translateY(0);
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: var(--primary);
+}
+
+/* High-Contrast Semantic Callout Boxes (100% Readable in Both Light & Dark Mode) */
+.precaution-box {
+  background-color: var(--precaution-bg);
+  border: 1px solid var(--precaution-border);
+  color: var(--precaution-text);
+}
+
+.precaution-box strong,
+.precaution-box h3,
+.precaution-title {
+  color: var(--precaution-title);
+}
+
+.verified-badge {
+  background-color: var(--verified-bg);
+  border: 1px solid var(--verified-border);
+  color: var(--verified-text);
+}
+
+.unverified-badge {
+  background-color: var(--unverified-bg);
+  border: 1px solid var(--unverified-border);
+  color: var(--unverified-text);
+}
+
+.danger-box {
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: var(--danger-text);
+}
+
+.text-botanical-main { color: var(--text-main); }
+.text-botanical-muted { color: var(--text-muted); }
+.text-botanical-primary { color: var(--primary); }
+.border-botanical { border-color: var(--border-subtle); }
+
+/* Smooth, Tasteful Page, Card & Modal Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.view-enter {
+  animation: fadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-grid > * {
+  animation: fadeSlideUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger-grid > *:nth-child(1) { animation-delay: 20ms; }
+.stagger-grid > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-grid > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-grid > *:nth-child(4) { animation-delay: 140ms; }
+.stagger-grid > *:nth-child(5) { animation-delay: 180ms; }
+.stagger-grid > *:nth-child(6) { animation-delay: 220ms; }
+.stagger-grid > *:nth-child(n+7) { animation-delay: 250ms; }
+
+.modal-backdrop {
+  animation: backdropFadeIn 220ms ease-out both;
+}
+
+.modal-panel {
+  animation: modalPopIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Glowing AI Voice Orb Animation */
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(120, 184, 60, 0.32), 0 0 32px rgba(120, 184, 60, 0.28);
+  }
+  50% {
+    transform: scale(1.045);
+    box-shadow: 0 0 0 16px rgba(120, 184, 60, 0), 0 0 48px rgba(120, 184, 60, 0.45);
+  }
+}
+
+.voice-orb {
+  background: radial-gradient(circle at 32% 28%, #E8F8D4 0%, #8FD468 40%, #4E8B46 76%, #1D4D28 100%);
+  animation: orbPulse 2.8s ease-in-out infinite;
+  transition: transform 200ms ease;
+}
+
+.voice-orb.recording {
+  background: radial-gradient(circle at 32% 28%, #FFE4E1 0%, #FB7185 40%, #E11D48 78%, #881337 100%);
+  animation: orbPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes waveBounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1.18); }
+}
+
+.wave-bar.active {
+  animation: waveBounce 0.72s ease-in-out infinite;
+}
+
+/* Brand Logo Glow Integration */
+.brand-logo-emblem {
+  filter: drop-shadow(0 3px 10px rgba(78, 122, 81, 0.22));
+  transition: transform 200ms ease, filter 200ms ease;
+}
+.brand-logo-emblem:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 5px 14px rgba(120, 184, 60, 0.36));
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  vertical-align: middle;
+  user-select: none;
+}
+
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Mobile-first touch, typography & overflow safeguards (375x812 & 390x844) */
+@media (max-width: 768px) {
+  html, body {
+    overflow-x: hidden !important;
+    width: 100%;
+    max-width: 100vw;
+    font-size: 15px;
+  }
+
+  main, section, article, aside, header, footer, .app-view, #workspace-shell {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Hide duplicate horizontal text nav pill on mobile (compact icon bar takes over) */
+  #primary-text-nav {
+    display: none !important;
+  }
+
+  /* Comfortable tap targets (>= 40px) & readable 15-16px inputs (prevents iOS zoom) */
+  .mobile-tap {
+    min-height: 44px;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input[type="password"],
+  input[type="email"],
+  select,
+  textarea {
+    font-size: 15px !important;
+    min-height: 44px;
+  }
+
+  /* Wrap long URLs, citations & badge rows cleanly without overflow */
+  a, p, span, h1, h2, h3 {
+    overflow-wrap: break-word;
+  }
+
+  /* Clean modal sizing inside 375x812 / 390x844 viewports */
+  .modal-backdrop {
+    padding: 12px !important;
+  }
+
+  .modal-panel {
+    width: 100% !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: 88vh !important;
+    padding: 16px !important;
+    overflow-y: auto;
+  }
+
+  /* Prevent horizontal clipping on mobile sub-tabs (e.g. Admin tabs) */
+  .nav-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    max-width: 100%;
+  }
+
+  .nav-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Toast sits cleanly within mobile width */
+  #toast-container {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 14px !important;
+    width: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header, aside, footer, .no-print { display: none !important; }
+  body { background: #fff !important; color: #111 !important; }
+  .botanical-card, .botanical-card-low { background: #fff !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+}
