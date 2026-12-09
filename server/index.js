@@ -367,8 +367,8 @@ app.get('/api/conversations', (req, res) => {
 
 app.post('/api/chat', requireSignedIn, async (req, res) => {
   try {
-    const { text, language = 'ur', input_type = 'text', conversation_id, field_id = 'fld_wheat_a1', image_url = '' } = req.body || {};
-    const cleanText = String(text || '').trim() || (image_url ? (language === 'ur' ? 'فصل کی تصویر بھیجی گئی ہے، براہ کرم رہنمائی کریں۔' : 'I captured a crop photo, please advise.') : '');
+    const { text, language = 'ur', input_type = 'text', conversation_id, field_id = 'fld_wheat_a1', image_url = '', voice_chat_mode = false } = req.body || {};
+    const cleanText = String(text || '').trim() || (image_url ? (language === 'ur' ? 'اس تصویر کا جائزہ لیں اور رہنمائی کریں۔' : 'Please inspect this photo and advise me.') : '');
     if (!cleanText) {
       return res.status(400).json({
         error_ur: 'براہ کرم اپنا زرعی سوال لکھیں یا ریکارڈ کریں۔',
@@ -409,12 +409,31 @@ app.post('/api/chat', requireSignedIn, async (req, res) => {
     const fieldContext = db.state.fields.find(f => f.id === field_id) || db.state.fields[0];
     const history = db.state.messages.filter(m => m.conversation_id === conv.id).slice(-6);
 
+    // Resolve uploaded image file path if attached to chat message
+    let chatImagePath = null;
+    let chatImageMime = '';
+    const uploadMatch = String(image_url || '').match(/\/api\/uploads\/([^/]+)\/file/);
+    if (uploadMatch) {
+      const upRec = db.state.uploads.find(u => u.id === uploadMatch[1]);
+      if (upRec) {
+        const candidate = path.join(UPLOADS_DIR, upRec.file_key);
+        if (fs.existsSync(candidate)) {
+          chatImagePath = candidate;
+          chatImageMime = upRec.media_type || 'image/jpeg';
+        }
+      }
+    }
+
     const aiReply = await generateChatResponse({
       text: cleanText,
       language,
       fieldContext,
       history,
       hasImage: Boolean(image_url),
+      imagePath: chatImagePath,
+      mimeType: chatImageMime,
+      inputType: input_type,
+      voiceChatMode: Boolean(voice_chat_mode),
       dbCrops: db.state.crops || [],
       dbAdvisories: db.state.advisories || []
     });
@@ -459,10 +478,10 @@ app.post('/api/chat', requireSignedIn, async (req, res) => {
   }
 });
 
-// Voice transcription endpoint (signed-in customers only)
+// Voice transcription endpoint (signed-in customers only, language-independent auto-detect)
 app.post('/api/voice/transcribe', requireSignedIn, upload.single('audio'), async (req, res) => {
   try {
-    const lang = req.body?.language === 'en' ? 'en' : 'ur';
+    const lang = req.body?.language === 'en' ? 'en' : (req.body?.language === 'ur' ? 'ur' : 'auto');
     const clientTranscript = (req.body?.client_transcript || '').trim();
 
     if (!req.file && !clientTranscript) {
@@ -507,6 +526,7 @@ app.post('/api/voice/transcribe', requireSignedIn, upload.single('audio'), async
       if (liveTr && liveTr.transcript) {
         return res.json({
           transcript: liveTr.transcript,
+          detected_language: liveTr.detected_language || 'ur',
           uncertain: liveTr.uncertain,
           needs_confirmation: true,
           provider: `gemini:${liveTr.model}`
@@ -1481,6 +1501,71 @@ app.post('/api/admin/knowledge', (req, res) => {
   });
   db.save();
   res.status(201).json({ source: entry });
+});
+
+// Dynamic Visual Showcase Gallery — automatically displays any images in public/images/
+app.get('/api/gallery', (_req, res) => {
+  const imagesDir = path.join(__dirname, '..', 'public', 'images');
+  const allowedExt = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.svg']);
+  const urWordMap = {
+    punjab: 'پنجاب',
+    wheat: 'گندم',
+    rice: 'چاول',
+    cotton: 'کپاس',
+    maize: 'مکئی',
+    sugarcane: 'گنا',
+    tomato: 'ٹماٹر',
+    potato: 'آلو',
+    mango: 'آم',
+    citrus: 'کینو / مالٹا',
+    orchard: 'باغ',
+    field: 'کھیت',
+    crop: 'فصل',
+    leaf: 'پتہ',
+    health: 'صحت',
+    inspection: 'معائنہ',
+    plant: 'پودا',
+    healthy: 'صحت مند',
+    rust: 'کنگی / زنگ',
+    irrigation: 'آبپاشی',
+    farm: 'فارم',
+    soil: 'مٹی',
+    seedling: 'پنیری',
+    farmer: 'کسان'
+  };
+
+  let items = [];
+  try {
+    if (fs.existsSync(imagesDir)) {
+      const files = fs.readdirSync(imagesDir).filter(f => allowedExt.has(path.extname(f).toLowerCase()));
+      items = files.map((file, idx) => {
+        const base = path.basename(file, path.extname(file));
+        const words = base.replace(/[-_]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+        const labelEn = words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || `Field Photo ${idx + 1}`;
+        const urParts = words.map(w => urWordMap[w.toLowerCase()]).filter(Boolean);
+        const labelUr = urParts.length ? urParts.join(' ') : `زرعی تصویر ${idx + 1}`;
+        return {
+          id: `img_${idx + 1}`,
+          url: `/images/${encodeURIComponent(file)}`,
+          label_en: labelEn,
+          label_ur: labelUr,
+          custom: true
+        };
+      });
+    }
+  } catch (err) {
+    console.warn('Gallery scan notice:', err.message);
+  }
+
+  if (!items.length) {
+    items = [
+      { id: 'def_1', url: '/assets/crop-wheat-healthy.svg', label_en: 'Healthy Punjab Wheat Crop', label_ur: 'صحت مند گندم کی فصل', custom: false },
+      { id: 'def_2', url: '/assets/crop-wheat-rust.svg', label_en: 'Wheat Leaf Rust Check', label_ur: 'گندم کے پتے پر زنگ کی پہچان', custom: false },
+      { id: 'def_3', url: '/assets/crop-seedling-irrigation.svg', label_en: 'Balanced Field Irrigation', label_ur: 'متوازن آبپاشی اور پودوں کی بڑھوتری', custom: false }
+    ];
+  }
+
+  res.json({ items, has_custom_images: items.some(i => i.custom) });
 });
 
 // ================= STATIC FRONTEND & SPA ROUTES =================

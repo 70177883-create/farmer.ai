@@ -22,6 +22,12 @@ async function run() {
   assert(html.includes('id="primary-text-nav"') && html.includes('hidden md:flex'), 'Duplicate text nav pill must be hidden on mobile');
   assert(html.includes('id="mobile-icon-nav"') && html.includes('flex md:hidden'), 'Compact mobile icon nav bar must exist for mobile viewports');
   assert(html.includes('id="mobile-nav-admin-btn"'), 'Mobile admin icon button must exist and be role-gated');
+  assert(!html.includes('voice-field-summary'), 'Active Field Context telemetry clutter must be removed from Voice & Chat');
+  assert(!html.includes('soil_telemetry_title'), 'Soil Telemetry clutter must be removed from Crop Diagnosis');
+  assert(html.includes('btn-voice-chat-mode') && html.includes('chat-photo-preview-bar'), '1-to-1 Voice Chat button and photo attachment preview chip must exist');
+  assert(html.includes('home-gallery-grid'), 'Visual showcase gallery section must exist on Home');
+  const galleryRes = await (await fetch(`${BASE}/api/gallery`)).json();
+  assert(Array.isArray(galleryRes.items) && galleryRes.items.length >= 1, '/api/gallery must return gallery items');
   assert(html.includes('voice-auth-gate') && html.includes('diag-auth-gate'), 'Visitor auth gates must exist for Voice & Diagnosis');
   assert(html.includes('data-i18n="auth_modal_title"'), 'Account modal must use strict single-language data-i18n');
   assert(!html.includes('1-Click Local Role Switcher'), '1-Click Local Role Switcher must be completely removed');
@@ -98,6 +104,12 @@ async function run() {
   const urWhiteflyRes = await (await fetch(`${BASE}/api/library?q=${encodeURIComponent('سفید مکھی')}`)).json();
   assert(urWhiteflyRes.results.length >= 1, 'Urdu query "سفید مکھی" must match Cotton Whitefly');
 
+  // Verify external data/punjab_agri_knowledge.json records are merged into Advisory Library
+  const roseRes = await (await fetch(`${BASE}/api/library?q=Rose`)).json();
+  assert(roseRes.results.some(r => r.id === 'flower-rose-blackspot'), 'Merged data/punjab_agri_knowledge.json Rose record must be searchable');
+  const armywormRes = await (await fetch(`${BASE}/api/library?q=${encodeURIComponent('Fall Armyworm')}`)).json();
+  assert(armywormRes.results.some(r => r.id === 'crop-maize-fall-armyworm'), 'Merged data/punjab_agri_knowledge.json Maize Fall Armyworm must be searchable');
+
   const unmatchedLib = await (await fetch(`${BASE}/api/library?q=xyzunknowncrop999`)).json();
   assert.strictEqual(unmatchedLib.results.length, 0);
   assert(Array.isArray(unmatchedLib.related_results) && unmatchedLib.related_results.length > 0, 'Unmatched library search must return related_results fallback');
@@ -133,16 +145,26 @@ async function run() {
   const custAdminTry = await fetch(`${BASE}/api/admin/overview`, { headers: custHeaders });
   assert.strictEqual(custAdminTry.status, 403, 'Signed-in farmer customer must receive 403 on /api/admin/overview');
 
-  // Customer CAN use Voice & Chat (symptom follow-up Q&A)
+  // Customer CAN use Voice & Chat (language-independent: English input with UI='ur' replies in 'en', Roman Urdu with UI='en' replies in 'ur')
   const symptomChatRes = await fetch(`${BASE}/api/chat`, {
     method: 'POST',
     headers: custHeaders,
-    body: JSON.stringify({ text: 'My wheat leaves have yellow spots', language: 'en', input_type: 'voice' })
+    body: JSON.stringify({ text: 'My wheat leaves have yellow spots', language: 'ur', input_type: 'voice' })
   });
   assert.strictEqual(symptomChatRes.status, 200);
   const symptomChat = await symptomChatRes.json();
+  assert.strictEqual(symptomChat.ai_message.language, 'en', 'Spoken English must receive an English reply even when UI language is Urdu');
   assert.strictEqual(symptomChat.ai_message.awaiting_followup, true, 'AI must ask diagnostic follow-up questions before final advice');
-  assert(symptomChat.ai_message.follow_up_questions.length >= 2, 'Should ask 2-3 focused diagnostic questions');
+  assert(symptomChat.ai_message.follow_up_questions.length >= 2, 'Should ask 1-2 focused diagnostic questions');
+
+  const romanUrChatRes = await fetch(`${BASE}/api/chat`, {
+    method: 'POST',
+    headers: custHeaders,
+    body: JSON.stringify({ text: 'Meri gandum ke patte peele ho rahe hain kya karoon', language: 'en', input_type: 'voice' })
+  });
+  assert.strictEqual(romanUrChatRes.status, 200);
+  const romanUrChat = await romanUrChatRes.json();
+  assert.strictEqual(romanUrChat.ai_message.language, 'ur', 'Spoken Roman Urdu must receive an Urdu reply even when UI language is English');
 
   // Customer CAN ask an unmatched/obscure question and STILL receive helpful related advice + context questions
   const unmatchedChatRes = await fetch(`${BASE}/api/chat`, {

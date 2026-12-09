@@ -129,6 +129,22 @@
     "c958229a4d689191c144564832d88b852582253f18971633": {
       "user_id": "usr_admin_01",
       "created_at": "2026-12-09T08:31:26.710Z"
+    },
+    "ce007ca78aea091cd631400e8f904803da82557c55b6e7a0": {
+      "user_id": "usr_mxg3be5v_b97d148a",
+      "created_at": "2026-12-09T12:14:16.472Z"
+    },
+    "00c4095ceecf3f4f5ba1fffebf4379c6ead364545820be1b": {
+      "user_id": "usr_admin_01",
+      "created_at": "2026-12-09T12:14:17.025Z"
+    },
+    "0e9b653ed4f6cab2960c850bb7435be4bfcb4da24e7086a0": {
+      "user_id": "usr_mxg42w0b_110dc1d1",
+      "created_at": "2026-12-09T12:35:39.290Z"
+    },
+    "313aee062d6a025723f7252714e07ce6edbc2fe285f389e6": {
+      "user_id": "usr_admin_01",
+      "created_at": "2026-12-09T12:35:43.638Z"
     }
   },
   "fields": [
@@ -1727,6 +1743,554 @@
       ],
       "provider": "farmer-ai-interactive-qa",
       "created_at": "2026-12-09T08:31:26.589Z"
+    },
+    {
+      "id": "msg_mxg3be97_d7bf7194",
+      "conversation_id": "conv_mxg3be97_800e287f",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "My wheat leaves have yellow spots",
+      "text_en": "My wheat leaves have yellow spots",
+      "created_at": "2026-12-09T12:14:16.555Z"
+    },
+    {
+      "id": "msg_mxg3be9h_bb18d6ac",
+      "conversation_id": "conv_mxg3be97_800e287f",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_yellow_rust",
+        "adv_wheat_aphid",
+        "adv_wheat_fertilizer_chlorosis"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_yellow_rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ)",
+          "title_en": "Wheat Yellow (Stripe) & Brown Leaf Rust"
+        },
+        {
+          "id": "adv_wheat_aphid",
+          "title_ur": "گندم کا سست تیلہ (Aphid) اور حیاتیاتی تدارک",
+          "title_en": "Wheat Aphid (Sast Tela) Scouting & Bio-Control"
+        },
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-09T12:14:16.565Z"
+    },
+    {
+      "id": "msg_mxg3bedd_eb6fc435",
+      "conversation_id": "conv_mxg3bedc_3c00e7f1",
+      "sender": "farmer",
+      "input_type": "text",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "My dragonfruit vines in Multan have weird curling tips",
+      "text_en": "My dragonfruit vines in Multan have weird curling tips",
+      "created_at": "2026-12-09T12:14:16.705Z"
+    },
+    {
+      "id": "msg_mxg3bedg_eb230872",
+      "conversation_id": "conv_mxg3bedc_3c00e7f1",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_fertilizer_chlorosis",
+        "adv_cotton_whitefly",
+        "adv_rice_blb"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        },
+        {
+          "id": "adv_cotton_whitefly",
+          "title_ur": "کپاس پر سفید مکھی اور پتہ مروڑ وائرس کا مربوط تدارک",
+          "title_en": "Cotton Whitefly & Leaf Curl Vector IPM"
+        },
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-09T12:14:16.709Z"
+    },
+    {
+      "id": "msg_mxg3oam4_948dce27",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "farmer",
+      "input_type": "voice_chat",
+      "language": "en",
+      "image_url": "/api/media/1796819054742_9759ca2b310c.webp",
+      "text_ur": "Please inspect this photo and tell me what plant it is and if it looks healthy.",
+      "text_en": "Please inspect this photo and tell me what plant it is and if it looks healthy.",
+      "created_at": "2026-12-09T12:24:18.364Z"
+    },
+    {
+      "id": "msg_mxg3oest_b90d80bd",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": false,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": null,
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "تصویر واضح نہیں ہے یا پودا بہت دور سے نظر آ رہا ہے، اس لیے یہ بتانا مشکل ہے کہ یہ کون سا پودا ہے اور یہ صحت مند ہے یا نہیں۔ براہ کرم پودے اور پتوں کی ایک اور واضح اور نزدیک سے تصویر بھیجیں تاکہ ہم آپ کی بہتر مدد کر سکیں۔",
+      "text_en": "The photo is unclear or too distant, so it is difficult to identify the plant or check its health. Please share a clear, close-up photo of the plant and leaves so we can help you better.",
+      "structured": {
+        "next_steps_ur": [
+          "پودے اور متاثرہ پتوں کی صاف اور نزدیک سے تصویر لیں۔",
+          "تصویر دوبارہ بھیجیں تاکہ علامات کا اندازہ لگایا جا سکے۔"
+        ],
+        "next_steps_en": [
+          "Take a clear, close-up photo of the plant and affected leaves.",
+          "Send the photo again so the symptoms can be properly reviewed."
+        ],
+        "precaution_ur": "",
+        "precaution_en": ""
+      },
+      "source_refs": [
+        "adv_rice_blb",
+        "adv_maize_armyworm",
+        "adv_sugarcane_red_rot"
+      ],
+      "sources": [
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        },
+        {
+          "id": "adv_maize_armyworm",
+          "title_ur": "مکئی کی فال آرمی ورم (فوجی سنڈی) کی شناخت اور تدارک",
+          "title_en": "Maize Fall Armyworm (Fauji Sundi) Field Scouting"
+        },
+        {
+          "id": "adv_sugarcane_red_rot",
+          "title_ur": "گنے کی سرخ سڑاند (Red Rot) کی شناخت اور بچاؤ",
+          "title_en": "Sugarcane Red Rot (Surkh Sarand) Identification & Prevention"
+        }
+      ],
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "created_at": "2026-12-09T12:24:23.789Z"
+    },
+    {
+      "id": "msg_mxg42w19_d5371c8e",
+      "conversation_id": "conv_mxg42w19_de18d885",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "ur",
+      "image_url": null,
+      "text_ur": "My wheat leaves have yellow spots",
+      "text_en": "My wheat leaves have yellow spots",
+      "created_at": "2026-12-09T12:35:39.309Z"
+    },
+    {
+      "id": "msg_mxg42w1f_3402dd0a",
+      "conversation_id": "conv_mxg42w19_de18d885",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_yellow_rust",
+        "adv_wheat_aphid",
+        "adv_wheat_fertilizer_chlorosis"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_yellow_rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ)",
+          "title_en": "Wheat Yellow (Stripe) & Brown Leaf Rust"
+        },
+        {
+          "id": "adv_wheat_aphid",
+          "title_ur": "گندم کا سست تیلہ (Aphid) اور حیاتیاتی تدارک",
+          "title_en": "Wheat Aphid (Sast Tela) Scouting & Bio-Control"
+        },
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-09T12:35:39.315Z"
+    },
+    {
+      "id": "msg_mxg42w1v_d5793b7e",
+      "conversation_id": "conv_mxg42w1v_d5339257",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "Meri gandum ke patte peele ho rahe hain kya karoon",
+      "text_en": "Meri gandum ke patte peele ho rahe hain kya karoon",
+      "created_at": "2026-12-09T12:35:39.331Z"
+    },
+    {
+      "id": "msg_mxg42yd0_d45e5f6c",
+      "conversation_id": "conv_mxg42w1v_d5339257",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "ur",
+      "awaiting_followup": false,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": null,
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "سلام! گندم کے پتے پیلے ہونے کی کئی وجوہات ہو سکتی ہیں، جیسے کہ خوراک کی کمی یا بیماری۔ براہ کرم پتے کی صاف تصویر بھیجیں تاکہ ہم اس کا بہتر اندازہ لگا سکیں۔ اس دوران اپنے قریبی زراعت کے دفتر سے بھی مشورہ کریں۔",
+      "text_en": "Hello! Yellowing leaves in wheat can be caused by nutrient deficiency or possible disease. Please share a clear close-up photo of the affected leaf so we can better understand the issue. You can also consult your local Punjab Agriculture Extension officer.",
+      "structured": {
+        "next_steps_ur": [
+          "متاثرہ پتے کی صاف تصویر کھینچ کر بھیجیں۔",
+          "مقامی زراعت افسر سے رابطہ کریں۔"
+        ],
+        "next_steps_en": [
+          "Send a clear photo of the affected leaf.",
+          "Consult your local agriculture extension officer."
+        ],
+        "precaution_ur": "بغیر تصدیق کے اندھا دھند سپرے نہ کریں۔",
+        "precaution_en": "Never spray blindly without proper confirmation."
+      },
+      "source_refs": [
+        "adv_wheat_yellow_rust",
+        "adv_wheat_aphid",
+        "adv_wheat_irrigation"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_yellow_rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ)",
+          "title_en": "Wheat Yellow (Stripe) & Brown Leaf Rust"
+        },
+        {
+          "id": "adv_wheat_aphid",
+          "title_ur": "گندم کا سست تیلہ (Aphid) اور حیاتیاتی تدارک",
+          "title_en": "Wheat Aphid (Sast Tela) Scouting & Bio-Control"
+        },
+        {
+          "id": "adv_wheat_irrigation",
+          "title_ur": "گندم کے اہم مراحل پر آبپاشی اور بارش کے مطابق منصوبہ بندی",
+          "title_en": "Wheat Critical Irrigation Stages & Rain-Aware Watering"
+        }
+      ],
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "created_at": "2026-12-09T12:35:42.324Z"
+    },
+    {
+      "id": "msg_mxg42yyh_ce5e7b46",
+      "conversation_id": "conv_mxg42yyg_010f4797",
+      "sender": "farmer",
+      "input_type": "text",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "My dragonfruit vines in Multan have weird curling tips",
+      "text_en": "My dragonfruit vines in Multan have weird curling tips",
+      "created_at": "2026-12-09T12:35:43.097Z"
+    },
+    {
+      "id": "msg_mxg42yyl_e9a9e261",
+      "conversation_id": "conv_mxg42yyg_010f4797",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_fertilizer_chlorosis",
+        "adv_cotton_whitefly",
+        "adv_rice_blb"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        },
+        {
+          "id": "adv_cotton_whitefly",
+          "title_ur": "کپاس پر سفید مکھی اور پتہ مروڑ وائرس کا مربوط تدارک",
+          "title_en": "Cotton Whitefly & Leaf Curl Vector IPM"
+        },
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-09T12:35:43.101Z"
+    },
+    {
+      "id": "msg_mxg484n5_db5c1392",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "farmer",
+      "input_type": "voice_chat",
+      "language": "ur",
+      "image_url": null,
+      "text_ur": "کیا تمہیں آواز آ رہی ہے؟",
+      "text_en": "کیا تمہیں آواز آ رہی ہے؟",
+      "created_at": "2026-12-09T12:39:43.746Z"
+    },
+    {
+      "id": "msg_mxg486qs_e27ad395",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "ur",
+      "awaiting_followup": false,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": null,
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "وعلیکم السلام! جی کسان بھائی، مجھے آپ کی بات بالکل سنائی اور سمجھائی دے رہی ہے۔ آپ اپنی فصل کے پتوں کی کوئی صاف سی تصویر بھیج دیں یا جو سوال میں نے پہلے پوچھے تھے ان کے جواب دے دیں، تاکہ میں آپ کی بہتر رہنمائی کر سکوں۔",
+      "text_en": "Waalaikum Assalam! Yes, dear farmer, I can hear and understand you clearly. Please send a clear close-up photo of your crop leaves or answer the previous questions so I can guide you properly.",
+      "structured": {
+        "next_steps_ur": [
+          "فصل کے پتوں کی نزدیک سے صاف تصویر بھیجیں",
+          "پہلے پوچھے گئے سوالات کے جواب دیں تاکہ مسئلہ سمجھ آ سکے"
+        ],
+        "next_steps_en": [
+          "Send a clear, close-up photo of the crop leaves",
+          "Answer the previously asked questions to help identify the issue"
+        ],
+        "precaution_ur": "حتمی تشخیص کے لیے مقامی زراعت کے ماہر یا فیلڈ آفیسر سے بھی مشورہ ضرور کریں۔",
+        "precaution_en": "For a confirmed diagnosis, always consult your local agriculture extension officer."
+      },
+      "source_refs": [
+        "adv_wheat_fertilizer_chlorosis",
+        "adv_wheat_irrigation",
+        "adv_sugarcane_red_rot"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        },
+        {
+          "id": "adv_wheat_irrigation",
+          "title_ur": "گندم کے اہم مراحل پر آبپاشی اور بارش کے مطابق منصوبہ بندی",
+          "title_en": "Wheat Critical Irrigation Stages & Rain-Aware Watering"
+        },
+        {
+          "id": "adv_sugarcane_red_rot",
+          "title_ur": "گنے کی سرخ سڑاند (Red Rot) کی شناخت اور بچاؤ",
+          "title_en": "Sugarcane Red Rot (Surkh Sarand) Identification & Prevention"
+        }
+      ],
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "created_at": "2026-12-09T12:39:46.468Z"
+    },
+    {
+      "id": "msg_mxg4axps_44b58309",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "ur",
+      "image_url": null,
+      "text_ur": "main tumhe tasveer bhejti hoon tum mujhe woh dekh kar batana ke usko kis qisam ki disease hai",
+      "text_en": "main tumhe tasveer bhejti hoon tum mujhe woh dekh kar batana ke usko kis qisam ki disease hai",
+      "created_at": "2026-12-09T12:41:54.736Z"
+    },
+    {
+      "id": "msg_mxg4b4jp_1fa53ab8",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "ur",
+      "awaiting_followup": false,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": null,
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "بالکل، آپ تصویر ضرور بھیجیں۔ جیسے ہی آپ تصویر بھیجیں گے، میں اسے دیکھ کر آپ کو بتا دوں گا کہ پودے پر کون سی بیماری کے آثار ہو سکتے ہیں اور اس کے لیے آپ کو کیا کرنا چاہیے۔",
+      "text_en": "Sure, please go ahead and send the picture. As soon as you share it, I will take a look and let you know what kind of disease symptoms might be present and what steps you should take.",
+      "structured": {
+        "next_steps_ur": [
+          "فصل یا پودے کی واضح اور نزدیک سے تصویر بھیجیں",
+          "پتے کے اوپر اور نیچے دونوں حصوں کی تصویر دکھائیں"
+        ],
+        "next_steps_en": [
+          "Send a clear, close-up photo of the affected crop or plant",
+          "Show both the upper and lower sides of the leaves if possible"
+        ],
+        "precaution_ur": "صرف تصویر کی بنیاد پر بیماری کی حتمی تشخیص نہیں کی جا سکتی، ہمیشہ مقامی زراعت کے ماہر سے بھی مشورہ کریں۔",
+        "precaution_en": "A confirmed diagnosis cannot be made solely from a photo; always consult your local agriculture extension officer."
+      },
+      "source_refs": [
+        "adv_rice_blb",
+        "adv_citrus_canker_greening",
+        "veg-chili-anthracnose"
+      ],
+      "sources": [
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        },
+        {
+          "id": "adv_citrus_canker_greening",
+          "title_ur": "کینو اور مالٹا کا کینکر، گریننگ اور سائیلا کیڑے کا تدارک",
+          "title_en": "Citrus Canker, Greening (HLB) & Psylla Management"
+        },
+        {
+          "id": "veg-chili-anthracnose",
+          "title_ur": "مرچ کا پتہ مروڑ اور پھل گلنا",
+          "title_en": "Chili Leaf Curl & Fruit Anthracnose"
+        }
+      ],
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "created_at": "2026-12-09T12:42:03.589Z"
+    },
+    {
+      "id": "msg_mxg4b878_b12cfb42",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "farmer",
+      "input_type": "text",
+      "language": "en",
+      "image_url": "/api/media/1796820126594_6b4804e6d05a.webp",
+      "text_ur": "Please inspect this photo and tell me what plant it is and if it looks healthy.",
+      "text_en": "Please inspect this photo and tell me what plant it is and if it looks healthy.",
+      "created_at": "2026-12-09T12:42:08.324Z"
+    },
+    {
+      "id": "msg_mxg4b87b_845336cd",
+      "conversation_id": "conv_mxfss9h6_7b069b9f",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "تصویر مل گئی ہے۔ بہتر مشورہ دینے سے پہلے 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے نظر آ رہا ہے، اور آخری بار پانی یا کھاد کب دی تھی؟",
+      "text_en": "I see your photo! Before giving detailed advice, could you share 2 quick details: how many days has this appeared, and when did you last water or fertilize?",
+      "structured": null,
+      "source_refs": [
+        "adv_rice_blb",
+        "crop-sugarcane-red-rot",
+        "adv_maize_armyworm"
+      ],
+      "sources": [
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        },
+        {
+          "id": "crop-sugarcane-red-rot",
+          "title_ur": "گنے کا رتا روگ",
+          "title_en": "Sugarcane Red Rot"
+        },
+        {
+          "id": "adv_maize_armyworm",
+          "title_ur": "مکئی کی فال آرمی ورم (فوجی سنڈی) کی شناخت اور تدارک",
+          "title_en": "Maize Fall Armyworm (Fauji Sundi) Field Scouting"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-09T12:42:08.327Z"
     }
   ],
   "uploads": [
@@ -1879,6 +2443,102 @@
       "size": 337430,
       "consent": true,
       "created_at": "2026-12-09T07:20:19.420Z"
+    },
+    {
+      "id": "up_mxg3gesm_e81611cc",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796818690500_f13b01c3ccbe.webm",
+      "media_type": "audio/webm",
+      "size": 48596,
+      "consent": true,
+      "created_at": "2026-12-09T12:18:10.534Z"
+    },
+    {
+      "id": "up_mxg3izny_108ec72b",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796818810883_a37246b1d1ba.webp",
+      "original_name": "dbe10c47-6920-4882-a67e-37969c94767c.webp",
+      "media_type": "image/webp",
+      "size": 174764,
+      "width": 0,
+      "height": 0,
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "consent": true,
+      "created_at": "2026-12-09T12:20:10.894Z"
+    },
+    {
+      "id": "up_mxg3o7tt_18dc1015",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796819054742_9759ca2b310c.webp",
+      "original_name": "dbe10c47-6920-4882-a67e-37969c94767c.webp",
+      "media_type": "image/webp",
+      "size": 174764,
+      "width": 0,
+      "height": 0,
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "consent": true,
+      "created_at": "2026-12-09T12:24:14.753Z"
+    },
+    {
+      "id": "up_mxg472yc_97262fcd",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796819934881_297ee7f3a7a9.webm",
+      "media_type": "audio/webm",
+      "size": 100760,
+      "consent": true,
+      "created_at": "2026-12-09T12:38:54.900Z"
+    },
+    {
+      "id": "up_mxg4a3vg_4568340a",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796820076046_1a91b82f04e1.webm",
+      "media_type": "audio/webm",
+      "size": 97862,
+      "consent": true,
+      "created_at": "2026-12-09T12:41:16.060Z"
+    },
+    {
+      "id": "up_mxg4ankb_6461b8d4",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796820101553_ce23eaca7511.webm",
+      "media_type": "audio/webm",
+      "size": 141332,
+      "consent": true,
+      "created_at": "2026-12-09T12:41:41.579Z"
+    },
+    {
+      "id": "up_mxg4b6vf_4523c0ca",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796820126594_6b4804e6d05a.webp",
+      "original_name": "dbe10c47-6920-4882-a67e-37969c94767c.webp",
+      "media_type": "image/webp",
+      "size": 174764,
+      "width": 0,
+      "height": 0,
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "consent": true,
+      "created_at": "2026-12-09T12:42:06.603Z"
+    },
+    {
+      "id": "up_mxg4f06v_6a2138d0",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "file_key": "1796820304561_0cc2874adbe9.webp",
+      "original_name": "dbe10c47-6920-4882-a67e-37969c94767c.webp",
+      "media_type": "image/webp",
+      "size": 174764,
+      "width": 0,
+      "height": 0,
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "consent": true,
+      "created_at": "2026-12-09T12:45:04.567Z"
     }
   ],
   "diagnosis_cases": [
@@ -3301,6 +3961,530 @@
       "answers": {},
       "status": "completed",
       "created_at": "2026-12-09T07:14:00.986Z"
+    },
+    {
+      "id": "case_mxg3j8lm_6ae38a7b",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "upload_id": "up_mxg3izny_108ec72b",
+      "crop": "unknown",
+      "crop_ur": "فصل (غیر متعین)",
+      "crop_en": "Crop (Unspecified)",
+      "affected_part": "unknown",
+      "affected_part_ur": "معلوم نہیں",
+      "affected_part_en": "Not specified",
+      "growth_stage": "unknown",
+      "growth_stage_ur": "معلوم نہیں",
+      "growth_stage_en": "I do not know",
+      "district": "sahiwal",
+      "image_url": "/api/media/1796818810883_a37246b1d1ba.webp",
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "preliminary_ur": "تصویر موصول ہو گئی ہے۔ پودے کے حصے میں رنگت کی تبدیلی اور ممکنہ تناؤ کے آثار نظر آ رہے ہیں۔ صرف تصویر سے اصل وجہ کی حتمی تصدیق ممکن نہیں، اس لیے درست رہنمائی کے لیے نیچے دیے گئے چند مختصر سوالات کے جواب دیں۔",
+      "preliminary_en": "Photo received. Visible color variation and potential stress signs appear on the plant tissue. Because a photograph alone cannot confirm the root cause, please answer a few brief questions below.",
+      "possible_categories_ur": [
+        "ممکنہ غذائی کمی یا آبپاشی کا تناؤ",
+        "ابتدائی پھپھوندی یا پتوں کی بیماری",
+        "رس چوسنے والے یا پتے کھانے والے کیڑوں کا اثر"
+      ],
+      "possible_categories_en": [
+        "Nutrient or root-zone moisture stress",
+        "Early fungal or foliar disease activity",
+        "Sap-sucking or leaf-feeding insect pressure"
+      ],
+      "preliminary_provider": "farmer-ai-agronomy-engine-v1",
+      "questions": [
+        {
+          "id": "crop_confirm",
+          "purpose": "Crop type",
+          "question_ur": "آپ کی فصل کا نام کیا ہے؟",
+          "question_en": "What crop is shown in this field?",
+          "options": [
+            {
+              "value": "wheat",
+              "label_ur": "گندم",
+              "label_en": "Wheat"
+            },
+            {
+              "value": "cotton",
+              "label_ur": "کپاس",
+              "label_en": "Cotton"
+            },
+            {
+              "value": "rice",
+              "label_ur": "دھان (چاول)",
+              "label_en": "Rice"
+            },
+            {
+              "value": "maize",
+              "label_ur": "مکئی",
+              "label_en": "Maize"
+            },
+            {
+              "value": "vegetables",
+              "label_ur": "آلو / ٹماٹر / سبزی",
+              "label_en": "Vegetables"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "growth_stage_confirm",
+          "purpose": "Growth stage",
+          "question_ur": "آپ کی فصل اس وقت کس مرحلے میں ہے؟",
+          "question_en": "What growth stage is your crop currently in?",
+          "options": [
+            {
+              "value": "seedling",
+              "label_ur": "ابتدائی اگاؤ (1 سے 3 ہفتے)",
+              "label_en": "Early seedling (1–3 wks)"
+            },
+            {
+              "value": "vegetative",
+              "label_ur": "بڑھوتری / شگوفے نکلنا",
+              "label_en": "Vegetative / Tillering"
+            },
+            {
+              "value": "booting",
+              "label_ur": "گوبھ / پھول سے پہلے",
+              "label_en": "Booting / Pre-flower"
+            },
+            {
+              "value": "flowering",
+              "label_ur": "سٹہ / پھول / ٹینڈے بننا",
+              "label_en": "Heading / Flowering"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "duration",
+          "purpose": "Symptom duration",
+          "question_ur": "یہ مسئلہ کتنے دن سے نظر آ رہا ہے؟",
+          "question_en": "How many days have you noticed this issue?",
+          "options": [
+            {
+              "value": "1_3_days",
+              "label_ur": "1 سے 3 دن سے",
+              "label_en": "1–3 days"
+            },
+            {
+              "value": "4_7_days",
+              "label_ur": "4 سے 7 دن سے",
+              "label_en": "4–7 days"
+            },
+            {
+              "value": "over_week",
+              "label_ur": "ایک ہفتے سے زیادہ",
+              "label_en": "More than a week"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "affected_area",
+          "purpose": "Field spread pattern",
+          "question_ur": "کیا یہ مسئلہ پورے کھیت میں ہے یا صرف کچھ ٹکڑیوں/پودوں میں؟",
+          "question_en": "Is this affecting the whole field or only specific patches/plants?",
+          "options": [
+            {
+              "value": "patches",
+              "label_ur": "صرف کچھ حصوں / ٹکڑیوں میں",
+              "label_en": "Only in scattered patches"
+            },
+            {
+              "value": "borders",
+              "label_ur": "کھیت کے کناروں یا نشیبی حصے میں",
+              "label_en": "Field edges or low spots"
+            },
+            {
+              "value": "whole_field",
+              "label_ur": "تقریباً پورے کھیت میں یکساں",
+              "label_en": "Uniformly across whole field"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "symptom_detail",
+          "purpose": "Detailed visible sign",
+          "question_ur": "پودے کو قریب سے دیکھنے پر کیا علامت زیادہ واضح ہے؟",
+          "question_en": "On closer inspection in the field, which sign stands out most?",
+          "options": [
+            {
+              "value": "uniform_yellow",
+              "label_ur": "صرف رنگ پیلا ہو رہا ہے (نچلے پتے پہلے)",
+              "label_en": "Uniform yellowing (older leaves first)"
+            },
+            {
+              "value": "powdery_spots",
+              "label_ur": "پیلے یا نارنجی پاؤڈر جیسے دھبے (زنگ)",
+              "label_en": "Yellow/orange powdery spots"
+            },
+            {
+              "value": "dark_dry_spots",
+              "label_ur": "بھورے/سیاہ دھبے یا کنارے جلنا",
+              "label_en": "Dark brown spots or burnt margins"
+            },
+            {
+              "value": "insects_curl",
+              "label_ur": "پتے مڑ رہے ہیں، سوراخ یا چھوٹے کیڑے ہیں",
+              "label_en": "Leaf curling, holes, or tiny insects"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں / دیگر",
+              "label_en": "I don't know / Other"
+            }
+          ]
+        },
+        {
+          "id": "watering",
+          "purpose": "Watering & moisture history",
+          "question_ur": "آخری بار پانی کب لگایا اور مٹی کی موجودہ نمی کیسی ہے؟",
+          "question_en": "When did you last irrigate, and how is the soil moisture right now?",
+          "options": [
+            {
+              "value": "wet_recent",
+              "label_ur": "حال ہی میں پانی/بارش ہوئی، مٹی کافی گیلی ہے",
+              "label_en": "Watered/rained recently, soil is very wet"
+            },
+            {
+              "value": "normal_7_12",
+              "label_ur": "معمول کے مطابق (7-12 دن)، وتر مناسب ہے",
+              "label_en": "Normal schedule (7–12 days), balanced moisture"
+            },
+            {
+              "value": "dry_overdue",
+              "label_ur": "کافی دن سے پانی نہیں لگا، مٹی خشک ہے",
+              "label_en": "Overdue for water, soil is dry"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "fertilizer",
+          "purpose": "Fertilizer or spray history",
+          "question_ur": "کیا آپ نے پچھلے 15 دنوں میں کوئی کھاد یا سپرے استعمال کیا؟",
+          "question_en": "Have you applied any fertilizer or spray in the past 15 days?",
+          "options": [
+            {
+              "value": "urea_recent",
+              "label_ur": "جی ہاں، یوریا (نائٹروجن) کھاد ڈالی",
+              "label_en": "Yes, applied Urea / Nitrogen"
+            },
+            {
+              "value": "dap_potash",
+              "label_ur": "جی ہاں، ڈی اے پی یا پوٹاش ڈالی",
+              "label_en": "Yes, applied DAP / Potash"
+            },
+            {
+              "value": "pesticide_spray",
+              "label_ur": "جی ہاں، کیڑے مار یا پھپھوندی کش سپرے کیا",
+              "label_en": "Yes, applied a pesticide/fungicide spray"
+            },
+            {
+              "value": "none",
+              "label_ur": "نہیں، کوئی کھاد یا سپرے نہیں کیا",
+              "label_en": "No fertilizer or spray recently"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        }
+      ],
+      "answers": {},
+      "status": "completed",
+      "created_at": "2026-12-09T12:20:22.474Z"
+    },
+    {
+      "id": "case_mxg4f6hk_7dadf231",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "upload_id": "up_mxg4f06v_6a2138d0",
+      "crop": "unknown",
+      "crop_ur": "فصل (غیر متعین)",
+      "crop_en": "Crop (Unspecified)",
+      "affected_part": "unknown",
+      "affected_part_ur": "معلوم نہیں",
+      "affected_part_en": "Not specified",
+      "growth_stage": "unknown",
+      "growth_stage_ur": "معلوم نہیں",
+      "growth_stage_en": "I do not know",
+      "district": "sahiwal",
+      "image_url": "/api/media/1796820304561_0cc2874adbe9.webp",
+      "visual_cue": "general_foliage",
+      "quality_warnings_ur": [],
+      "quality_warnings_en": [],
+      "preliminary_ur": "تصویر موصول ہو گئی ہے۔ پودے کے حصے میں رنگت کی تبدیلی اور ممکنہ تناؤ کے آثار نظر آ رہے ہیں۔ صرف تصویر سے اصل وجہ کی حتمی تصدیق ممکن نہیں، اس لیے درست رہنمائی کے لیے نیچے دیے گئے چند مختصر سوالات کے جواب دیں۔",
+      "preliminary_en": "Photo received. Visible color variation and potential stress signs appear on the plant tissue. Because a photograph alone cannot confirm the root cause, please answer a few brief questions below.",
+      "possible_categories_ur": [
+        "ممکنہ غذائی کمی یا آبپاشی کا تناؤ",
+        "ابتدائی پھپھوندی یا پتوں کی بیماری",
+        "رس چوسنے والے یا پتے کھانے والے کیڑوں کا اثر"
+      ],
+      "possible_categories_en": [
+        "Nutrient or root-zone moisture stress",
+        "Early fungal or foliar disease activity",
+        "Sap-sucking or leaf-feeding insect pressure"
+      ],
+      "preliminary_provider": "farmer-ai-agronomy-engine-v1",
+      "questions": [
+        {
+          "id": "crop_confirm",
+          "purpose": "Crop type",
+          "question_ur": "آپ کی فصل کا نام کیا ہے؟",
+          "question_en": "What crop is shown in this field?",
+          "options": [
+            {
+              "value": "wheat",
+              "label_ur": "گندم",
+              "label_en": "Wheat"
+            },
+            {
+              "value": "cotton",
+              "label_ur": "کپاس",
+              "label_en": "Cotton"
+            },
+            {
+              "value": "rice",
+              "label_ur": "دھان (چاول)",
+              "label_en": "Rice"
+            },
+            {
+              "value": "maize",
+              "label_ur": "مکئی",
+              "label_en": "Maize"
+            },
+            {
+              "value": "vegetables",
+              "label_ur": "آلو / ٹماٹر / سبزی",
+              "label_en": "Vegetables"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "growth_stage_confirm",
+          "purpose": "Growth stage",
+          "question_ur": "آپ کی فصل اس وقت کس مرحلے میں ہے؟",
+          "question_en": "What growth stage is your crop currently in?",
+          "options": [
+            {
+              "value": "seedling",
+              "label_ur": "ابتدائی اگاؤ (1 سے 3 ہفتے)",
+              "label_en": "Early seedling (1–3 wks)"
+            },
+            {
+              "value": "vegetative",
+              "label_ur": "بڑھوتری / شگوفے نکلنا",
+              "label_en": "Vegetative / Tillering"
+            },
+            {
+              "value": "booting",
+              "label_ur": "گوبھ / پھول سے پہلے",
+              "label_en": "Booting / Pre-flower"
+            },
+            {
+              "value": "flowering",
+              "label_ur": "سٹہ / پھول / ٹینڈے بننا",
+              "label_en": "Heading / Flowering"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "duration",
+          "purpose": "Symptom duration",
+          "question_ur": "یہ مسئلہ کتنے دن سے نظر آ رہا ہے؟",
+          "question_en": "How many days have you noticed this issue?",
+          "options": [
+            {
+              "value": "1_3_days",
+              "label_ur": "1 سے 3 دن سے",
+              "label_en": "1–3 days"
+            },
+            {
+              "value": "4_7_days",
+              "label_ur": "4 سے 7 دن سے",
+              "label_en": "4–7 days"
+            },
+            {
+              "value": "over_week",
+              "label_ur": "ایک ہفتے سے زیادہ",
+              "label_en": "More than a week"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "affected_area",
+          "purpose": "Field spread pattern",
+          "question_ur": "کیا یہ مسئلہ پورے کھیت میں ہے یا صرف کچھ ٹکڑیوں/پودوں میں؟",
+          "question_en": "Is this affecting the whole field or only specific patches/plants?",
+          "options": [
+            {
+              "value": "patches",
+              "label_ur": "صرف کچھ حصوں / ٹکڑیوں میں",
+              "label_en": "Only in scattered patches"
+            },
+            {
+              "value": "borders",
+              "label_ur": "کھیت کے کناروں یا نشیبی حصے میں",
+              "label_en": "Field edges or low spots"
+            },
+            {
+              "value": "whole_field",
+              "label_ur": "تقریباً پورے کھیت میں یکساں",
+              "label_en": "Uniformly across whole field"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "symptom_detail",
+          "purpose": "Detailed visible sign",
+          "question_ur": "پودے کو قریب سے دیکھنے پر کیا علامت زیادہ واضح ہے؟",
+          "question_en": "On closer inspection in the field, which sign stands out most?",
+          "options": [
+            {
+              "value": "uniform_yellow",
+              "label_ur": "صرف رنگ پیلا ہو رہا ہے (نچلے پتے پہلے)",
+              "label_en": "Uniform yellowing (older leaves first)"
+            },
+            {
+              "value": "powdery_spots",
+              "label_ur": "پیلے یا نارنجی پاؤڈر جیسے دھبے (زنگ)",
+              "label_en": "Yellow/orange powdery spots"
+            },
+            {
+              "value": "dark_dry_spots",
+              "label_ur": "بھورے/سیاہ دھبے یا کنارے جلنا",
+              "label_en": "Dark brown spots or burnt margins"
+            },
+            {
+              "value": "insects_curl",
+              "label_ur": "پتے مڑ رہے ہیں، سوراخ یا چھوٹے کیڑے ہیں",
+              "label_en": "Leaf curling, holes, or tiny insects"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں / دیگر",
+              "label_en": "I don't know / Other"
+            }
+          ]
+        },
+        {
+          "id": "watering",
+          "purpose": "Watering & moisture history",
+          "question_ur": "آخری بار پانی کب لگایا اور مٹی کی موجودہ نمی کیسی ہے؟",
+          "question_en": "When did you last irrigate, and how is the soil moisture right now?",
+          "options": [
+            {
+              "value": "wet_recent",
+              "label_ur": "حال ہی میں پانی/بارش ہوئی، مٹی کافی گیلی ہے",
+              "label_en": "Watered/rained recently, soil is very wet"
+            },
+            {
+              "value": "normal_7_12",
+              "label_ur": "معمول کے مطابق (7-12 دن)، وتر مناسب ہے",
+              "label_en": "Normal schedule (7–12 days), balanced moisture"
+            },
+            {
+              "value": "dry_overdue",
+              "label_ur": "کافی دن سے پانی نہیں لگا، مٹی خشک ہے",
+              "label_en": "Overdue for water, soil is dry"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        },
+        {
+          "id": "fertilizer",
+          "purpose": "Fertilizer or spray history",
+          "question_ur": "کیا آپ نے پچھلے 15 دنوں میں کوئی کھاد یا سپرے استعمال کیا؟",
+          "question_en": "Have you applied any fertilizer or spray in the past 15 days?",
+          "options": [
+            {
+              "value": "urea_recent",
+              "label_ur": "جی ہاں، یوریا (نائٹروجن) کھاد ڈالی",
+              "label_en": "Yes, applied Urea / Nitrogen"
+            },
+            {
+              "value": "dap_potash",
+              "label_ur": "جی ہاں، ڈی اے پی یا پوٹاش ڈالی",
+              "label_en": "Yes, applied DAP / Potash"
+            },
+            {
+              "value": "pesticide_spray",
+              "label_ur": "جی ہاں، کیڑے مار یا پھپھوندی کش سپرے کیا",
+              "label_en": "Yes, applied a pesticide/fungicide spray"
+            },
+            {
+              "value": "none",
+              "label_ur": "نہیں، کوئی کھاد یا سپرے نہیں کیا",
+              "label_en": "No fertilizer or spray recently"
+            },
+            {
+              "value": "unknown",
+              "label_ur": "پتہ نہیں",
+              "label_en": "I don't know"
+            }
+          ]
+        }
+      ],
+      "answers": {
+        "crop_confirm": "unknown",
+        "growth_stage_confirm": "booting",
+        "duration": "1_3_days",
+        "affected_area": "borders",
+        "symptom_detail": "dark_dry_spots",
+        "watering": "normal_7_12",
+        "fertilizer": "dap_potash"
+      },
+      "status": "completed",
+      "created_at": "2026-12-09T12:45:12.728Z"
     }
   ],
   "reports": [
@@ -3816,6 +5000,182 @@
         "generated_at": "2026-12-09T07:14:30.753Z"
       },
       "created_at": "2026-12-09T07:14:30.753Z"
+    },
+    {
+      "id": "rep_mxg3jn9q_251fdaf5",
+      "case_id": "case_mxg3j8lm_6ae38a7b",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "crop": "unknown",
+      "crop_ur": "فصل (غیر متعین)",
+      "crop_en": "Crop (Unspecified)",
+      "district": "sahiwal",
+      "image_url": "/api/media/1796818810883_a37246b1d1ba.webp",
+      "status": "saved",
+      "expert_status": "none",
+      "report": {
+        "summary_ur": "تصویر میں گندم کے پتے پر زرد دھبے نما نشانات نظر آ رہے ہیں۔",
+        "summary_en": "The photo shows bright yellow pustules arranged in stripes on a wheat leaf.",
+        "observations_ur": [
+          "پتے پر زرد یا نارنجی رنگ کے پاؤڈر جیسے ذرات لمبی لکیروں میں موجود ہیں۔",
+          "پتے کا رنگ زرد پڑتا ہوا دکھائی دے رہا ہے۔"
+        ],
+        "observations_en": [
+          "Yellow to orange powdery pustules aligned in linear stripes along the leaf veins.",
+          "The leaf tissue around the pustules is showing signs of chlorosis."
+        ],
+        "possible_causes_ur": [
+          "پیلابی زنگ یا سٹرائپ رسٹ (Yellow Rust)",
+          "نمی اور مناسب موسم کی وجہ سے پھپھوندی کا حملہ"
+        ],
+        "possible_causes_en": [
+          "Yellow rust (Stripe rust) fungal infection",
+          "Fungal spore development favored by humid weather"
+        ],
+        "reasoning_ur": "چونکہ کسان کی طرف سے فصل، بڑھوتری کے مرحلے اور متاثرہ حصے کے بارے میں کوئی معلومات فراہم نہیں کی گئیں، اس لیے یہ ابتدائی مشاہدہ صرف تصویر پر مبنی ہے۔ پتے پر موجود زرد لکیریں عام طور پر گندم کے زرد زنگ کی نشاندہی کرتی ہیں۔",
+        "reasoning_en": "Since the farmer did not provide answers regarding the crop, growth stage, or affected part, this assessment is preliminary and based solely on visual symptoms. The characteristic linear yellow stripes visible on the leaf strongly resemble stripe rust symptoms in wheat.",
+        "uncertainty_ur": "چونکہ کسان کی طرف سے زیادہ تر معلومات فراہم نہیں کی گئیں، اس لیے یہ نتیجہ صرف ابتدائی اندازہ ہے۔ حتمی تصدیق کے لیے کھیت کا معائنہ ضروری ہے۔",
+        "uncertainty_en": "Since many answers were missing or unknown, this result is preliminary and requires on-site verification.",
+        "next_steps_ur": [
+          "اپنے قریبی زرعی دفتر یا فیلڈ اسسٹنٹ سے رابطہ کریں۔",
+          "کھیت کے دوسرے حصوں میں بھی اس طرح کے زرد نشانات کا معائنہ کریں۔",
+          "پھپھوندی کش ادویات کے استعمال کے لیے پروڈکٹ کے لیبل اور زرعی ماہر کی ہدایت پر عمل کریں۔"
+        ],
+        "next_steps_en": [
+          "Consult your local agriculture extension officer for field inspection.",
+          "Check other plants in the field to see if similar yellow stripes are spreading.",
+          "Refer to fungicide product labels and local agricultural guidelines before taking any action."
+        ],
+        "precautions_ur": "ہوا دار دنوں میں یا بارش سے پہلے آبپاشی کرنے سے گریز کریں تاکہ فصل کو گرنے سے بچایا جا سکے۔",
+        "precautions_en": "Avoid watering on windy days or when heavy rain is expected to prevent lodging.",
+        "monitor_ur": "پتوں پر زرد لکیروں کے پھیلاؤ اور نئے پتوں کی حالت پر روزانہ نظر رکھیں۔",
+        "monitor_en": "Regularly monitor the spread of yellow stripes on upper leaves and new growth.",
+        "escalation_ur": "اگر بیماری تیزی سے پھیل رہی ہو تو فوری طور پر زراعت کے ضلعی ماہر سے رابطہ کریں۔",
+        "escalation_en": "Consult a local soil or agriculture specialist immediately if the symptoms spread rapidly across the field."
+      },
+      "answers": {},
+      "sources": [
+        {
+          "id": "kb-wheat-irrigation",
+          "title_ur": "گندم کے اہم مراحل پر آبپاشی اور موسمی منصوبہ بندی",
+          "title_en": "Critical Wheat Irrigation Stages & Rain-Aware Scheduling",
+          "publisher": "Pakistan Agricultural Research Council (PARC)",
+          "region": "Punjab & Sindh, Pakistan",
+          "updated_at": "2026-10-28"
+        }
+      ],
+      "source_refs": [
+        "kb-wheat-irrigation"
+      ],
+      "model_meta": {
+        "provider": "gemini:gemini-3.5-flash-lite",
+        "prompt_version": "2026.12-urdu-safe-v2-vision",
+        "generated_at": "2026-12-09T12:20:41.486Z"
+      },
+      "created_at": "2026-12-09T12:20:41.487Z"
+    },
+    {
+      "id": "rep_mxg4senb_d90bf782",
+      "case_id": "case_mxg4f6hk_7dadf231",
+      "owner_id": "usr_mxef9gez_a036f19b",
+      "crop": "unknown",
+      "crop_ur": "فصل (غیر متعین)",
+      "crop_en": "Crop (Unspecified)",
+      "district": "sahiwal",
+      "image_url": "/api/media/1796820304561_0cc2874adbe9.webp",
+      "status": "saved",
+      "expert_status": "none",
+      "report": {
+        "summary_ur": "تصویر میں گندم کے پتے پر پیلے زرد (Yellow Rust) کی علامات دکھائی دے رہی ہیں، جس میں زرد رنگ کے پاؤڈر نما دھبے قطاروں میں بنے ہوئے ہیں۔",
+        "summary_en": "The photo shows symptoms resembling yellow rust on a wheat leaf, characterized by rows of yellow powder-like pustules.",
+        "observations_ur": [
+          "پتے پر زرد رنگ کے چھوٹے دھبے یا فنگس کی لکیریں موجود ہیں",
+          "یہ علامات پتے کی رگوں کے ساتھ قطاروں میں بنی ہیں",
+          "پتے کا رنگ کچھ حصوں سے پیلا پڑ رہا ہے"
+        ],
+        "observations_en": [
+          "Yellow pustules and fungal streaks are visible on the leaf",
+          "Symptoms appear in linear rows along the leaf veins",
+          "The leaf is turning yellow in some areas"
+        ],
+        "possible_causes_ur": [
+          "گندم کا پیلا زرد (Yellow Rust)",
+          "گندم کا بھورا زرد (Brown Rust)",
+          "فنگس کی وجہ سے پیدا ہونے والی کوئی اور بیماری"
+        ],
+        "possible_causes_en": [
+          "Wheat Yellow Rust (Stripe Rust)",
+          "Wheat Brown Rust",
+          "Other fungal infection"
+        ],
+        "reasoning_ur": "کسان کی طرف سے فراہم کردہ معلومات کے مطابق فصل کے بڑھنے کا مرحلہ 'بوٹنگ' (booting) ہے، علامات 1 سے 3 دن میں ظاہر ہوئیں اور کھیت کے کناروں پر ہیں، اور کھاد میں ڈی اے پی اور پوٹاش استعمال کی گئی ہے۔ تصویر میں زرد دھبے اس بات کی نشاندہی کرتے ہیں کہ یہ زرد زنگ ہو سکتا ہے۔",
+        "reasoning_en": "Based on the farmer's answers, the crop is at the booting stage, symptoms appeared within 1 to 3 days and are located on the borders, and DAP/potash fertilizers were applied. The yellow linear pustules visible in the photo strongly suggest a possible rust infection.",
+        "uncertainty_ur": "چونکہ یہ تشخیص صرف تصویر اور ابتدائی معلومات پر مبنی ہے، اس لیے فیلڈ کا دورہ کر کے تصدیق کرنا ضروری ہے۔",
+        "uncertainty_en": "Since this diagnosis is based solely on a photo and preliminary inputs, field verification is necessary for confirmation.",
+        "next_steps_ur": [
+          "ہر 2 سے 3 دن بعد متاثرہ پودوں اور کھیت کے کناروں کا معائنہ کریں",
+          "فنگس کے پھیلاؤ کو روکنے کے لیے فی الحال اضافی نائٹروجن یا یوریا کا استعمال روک دیں",
+          "فصل کو زیادہ پانی دینے سے گریز کریں خاص طور پر مرطوب موسم میں",
+          "اپنے علاقے کے زراعت توسیع افسر سے رابطہ کریں"
+        ],
+        "next_steps_en": [
+          "Inspect affected patches and field borders every 2 to 3 days",
+          "Pause any extra nitrogen or urea top-dressing to slow fungal spread",
+          "Hold excess irrigation during humid weather spells",
+          "Contact your local agricultural extension officer for guidance"
+        ],
+        "precautions_ur": "پُستولز (زرد دھبوں) کی تصدیق کیے بغیر اندھا دھند فنگس کش دوا کا اسپرے نہ کریں۔ ہمیشہ پروڈکٹ کے لیبل پر درج ہدایات پر عمل کریں اور تیز ہوا میں اسپرے سے گریز کریں۔",
+        "precautions_en": "Do not apply fungicides blindly without confirming rust pustules. Always follow the registered product label rate from the local extension service and never spray in windy conditions.",
+        "monitor_ur": "دھبوں کے تیزی سے پھیلنے اور اوپری جھنڈ پتے (flag leaf) تک پہنچنے کا باقاعدگی سے مشاہدہ کریں۔",
+        "monitor_en": "Closely monitor whether the pustules spread rapidly toward the upper flag leaf or across multiple field blocks.",
+        "escalation_ur": "اگر زرد دھبے تیزی سے اوپر والے پتوں اور پورے کھیت میں پھیل جائیں تو فوری طور پر مقامی زراعت کے ماہر یا توسیع افسر سے رابطہ کریں۔",
+        "escalation_en": "Promptly contact your local Agricultural Extension Officer or plant pathologist if pustules spread rapidly toward the upper flag leaf or across multiple field blocks."
+      },
+      "answers": {
+        "crop_confirm": "unknown",
+        "growth_stage_confirm": "booting",
+        "duration": "1_3_days",
+        "affected_area": "borders",
+        "symptom_detail": "dark_dry_spots",
+        "watering": "normal_7_12",
+        "fertilizer": "dap_potash"
+      },
+      "sources": [
+        {
+          "id": "kb-wheat-rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ) کی شناخت اور تدارک",
+          "title_en": "Wheat Yellow & Leaf Rust Identification and Safe Management",
+          "publisher": "Ayub Agricultural Research Institute (AARI), Faisalabad",
+          "region": "Punjab, Pakistan",
+          "updated_at": "2026-10-15"
+        },
+        {
+          "id": "kb-rice-blight-zinc",
+          "title_ur": "دھان کا جراثیمی جھلساؤ اور زنک کی کمی (کھیرا بیماری)",
+          "title_en": "Rice Bacterial Leaf Blight vs. Zinc Deficiency Assessment",
+          "publisher": "Rice Research Institute, Kala Shah Kaku",
+          "region": "Central Punjab, Pakistan",
+          "updated_at": "2026-09-30"
+        },
+        {
+          "id": "kb-potato-blight",
+          "title_ur": "آلو اور ٹماٹر کا اگیتا اور پچھیتا جھلساؤ",
+          "title_en": "Potato & Tomato Early/Late Blight Moisture & Canopy Care",
+          "publisher": "Vegetable Research Institute, AARI Faisalabad",
+          "region": "Punjab, Pakistan",
+          "updated_at": "2026-11-12"
+        }
+      ],
+      "source_refs": [
+        "kb-wheat-rust",
+        "kb-rice-blight-zinc",
+        "kb-potato-blight"
+      ],
+      "model_meta": {
+        "provider": "gemini:gemini-3.5-flash-lite",
+        "prompt_version": "2026.12-urdu-safe-v2-vision",
+        "generated_at": "2026-12-09T12:55:29.831Z"
+      },
+      "created_at": "2026-12-09T12:55:29.831Z"
     }
   ],
   "knowledge_sources": [
@@ -4101,10 +5461,10 @@
     }
   ],
   "metrics": {
-    "total_chat_requests": 32,
-    "total_voice_transcriptions": 16,
-    "total_diagnoses_started": 14,
-    "total_diagnoses_completed": 10,
+    "total_chat_requests": 41,
+    "total_voice_transcriptions": 20,
+    "total_diagnoses_started": 18,
+    "total_diagnoses_completed": 12,
     "total_errors": 1
   },
   "crops": [
@@ -5851,6 +7211,500 @@
         "rice",
         "cotton",
         "citrus"
+      ]
+    },
+    {
+      "id": "crop-wheat-yellow-rust",
+      "category": "disease",
+      "crop": "wheat",
+      "affected_crops": [
+        "wheat"
+      ],
+      "title_en": "Wheat Yellow / Stripe Rust",
+      "title_ur": "گندم کی زرد کنگی",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Yellow-to-orange powdery stripes arranged in parallel lines on leaves that rub off onto fingers.",
+      "symptoms_ur": "پتوں پر متوازی قطاروں میں زرد یا نارنجی سفوفی دھاریاں جو ہاتھ لگانے پر انگلیوں پر لگتی ہیں۔",
+      "identification_en": "Yellow-to-orange powdery stripes arranged in parallel lines on leaves that rub off onto fingers.",
+      "identification_ur": "پتوں پر متوازی قطاروں میں زرد یا نارنجی سفوفی دھاریاں جو ہاتھ لگانے پر انگلیوں پر لگتی ہیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Avoid excess nitrogen/urea, ensure good air circulation, and consult Punjab Agriculture Extension for approved propiconazole or tebuconazole spray only if rust spreads rapidly.",
+      "guidance_ur": "یوریا کھاد کا بے جا استعمال روکیں، اور بیماری تیزی سے پھیلنے کی صورت میں محکمہ زراعت کے مشورے سے منظور شدہ پھپھوندی کش سپرے کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "wheat",
+        "wheat",
+        "گندم",
+        "disease",
+        "wheat yellow / stripe rust"
+      ]
+    },
+    {
+      "id": "crop-wheat-nitrogen",
+      "category": "fertilizer",
+      "crop": "wheat",
+      "affected_crops": [
+        "wheat"
+      ],
+      "title_en": "Nitrogen Deficiency vs Waterlogging Yellowing",
+      "title_ur": "نائٹروجن کی کمی بمقابلہ زیادہ پانی سے پیلاہٹ",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Older lower leaves turn pale yellow from tip toward base in a V-shape without powdery dust.",
+      "symptoms_ur": "نیچے والے پرانے پتے نوک سے نیچے کی طرف ہلکے پیلے ہوتے ہیں اور ان پر کوئی سفوف نہیں ہوتا۔",
+      "identification_en": "Older lower leaves turn pale yellow from tip toward base in a V-shape without powdery dust.",
+      "identification_ur": "نیچے والے پرانے پتے نوک سے نیچے کی طرف ہلکے پیلے ہوتے ہیں اور ان پر کوئی سفوف نہیں ہوتا۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Check soil moisture first; if waterlogged, drain excess water before applying split urea with irrigation.",
+      "guidance_ur": "پہلے زمین کی نمی چیک کریں؛ اگر پانی کھڑا ہو تو نکاس کریں، پھر آبپاشی کے ساتھ متوازن یوریا ڈالیں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "wheat",
+        "wheat",
+        "گندم",
+        "nutrient",
+        "nitrogen deficiency vs waterlogging yellowing"
+      ]
+    },
+    {
+      "id": "crop-rice-blb",
+      "category": "disease",
+      "crop": "rice",
+      "affected_crops": [
+        "rice"
+      ],
+      "title_en": "Bacterial Leaf Blight (BLB) in Rice",
+      "title_ur": "دھان کا جراثیمی جھلساؤ",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Water-soaked yellow-orange stripes starting from leaf tips and margins, drying into straw-colored wavy lesions.",
+      "symptoms_ur": "پتوں کی نوک اور کناروں سے پانی زدہ پیلی دھاریاں شروع ہو کر سوکھ جاتی ہیں۔",
+      "identification_en": "Water-soaked yellow-orange stripes starting from leaf tips and margins, drying into straw-colored wavy lesions.",
+      "identification_ur": "پتوں کی نوک اور کناروں سے پانی زدہ پیلی دھاریاں شروع ہو کر سوکھ جاتی ہیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Drain standing field water temporarily, stop nitrogen top-dressing immediately, and avoid foliar sprays during windy rain.",
+      "guidance_ur": "کھیت سے کھڑا پانی عارضی طور پر نکال دیں، نائٹروجن کھاد روک دیں اور تیز ہوا یا بارش میں سپرے نہ کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "rice",
+        "rice",
+        "چاول / دھان",
+        "disease",
+        "bacterial leaf blight (blb) in rice"
+      ]
+    },
+    {
+      "id": "crop-cotton-whitefly",
+      "category": "insect_pest",
+      "crop": "cotton",
+      "affected_crops": [
+        "cotton"
+      ],
+      "title_en": "Cotton Whitefly & Leaf Curl Virus (CLCuV)",
+      "title_ur": "کپاس کی سفید مکھی اور پتہ مروڑ وائرس",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Tiny white flies under leaves, sticky honeydew, black sooty mold, and upward or downward curling/thickening of young leaves.",
+      "symptoms_ur": "پتوں کے نیچے باریک سفید مکھیاں، چپچپا مادہ، کالی پھپھوندی اور نئے پتوں کا مڑنا اور موٹا ہونا۔",
+      "identification_en": "Tiny white flies under leaves, sticky honeydew, black sooty mold, and upward or downward curling/thickening of young leaves.",
+      "identification_ur": "پتوں کے نیچے باریک سفید مکھیاں، چپچپا مادہ، کالی پھپھوندی اور نئے پتوں کا مڑنا اور موٹا ہونا۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Install yellow sticky traps, conserve beneficial predators, remove weed hosts, and use targeted IGR sprays only above economic threshold.",
+      "guidance_ur": "پیلے چپکنے والے کارڈ لگائیں، جڑی بوٹیاں تلف کریں اور معاشی نقصان کی حد سے بڑھنے پر ہی سفارش کردہ سپرے کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "cotton",
+        "cotton",
+        "کپاس",
+        "pest",
+        "cotton whitefly & leaf curl virus (clcuv)"
+      ]
+    },
+    {
+      "id": "crop-maize-fall-armyworm",
+      "category": "insect_pest",
+      "crop": "maize",
+      "affected_crops": [
+        "maize"
+      ],
+      "title_en": "Maize Fall Armyworm",
+      "title_ur": "مکئی کی لشکری سنڈی",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Ragged window-pane holes in whorl leaves with sawdust-like frass inside the central funnel.",
+      "symptoms_ur": "مکئی کی کونپل کے پتوں میں سوراخ اور درمیان میں برادے جیسا فضلہ نظر آنا۔",
+      "identification_en": "Ragged window-pane holes in whorl leaves with sawdust-like frass inside the central funnel.",
+      "identification_ur": "مکئی کی کونپل کے پتوں میں سوراخ اور درمیان میں برادے جیسا فضلہ نظر آنا۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Inspect whorls early morning and apply recommended granular or whorl-directed bio/chemical control before larvae bore deep.",
+      "guidance_ur": "صبح سویرے کونپل کا معائنہ کریں اور سنڈی کے اندر گھسنے سے پہلے سفارش کردہ دانے دار زہر یا سپرے استعمال کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "maize",
+        "maize",
+        "مکئی",
+        "pest",
+        "maize fall armyworm"
+      ]
+    },
+    {
+      "id": "crop-sugarcane-red-rot",
+      "category": "disease",
+      "crop": "sugarcane",
+      "affected_crops": [
+        "sugarcane"
+      ],
+      "title_en": "Sugarcane Red Rot",
+      "title_ur": "گنے کا رتا روگ",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Third or fourth leaf from top yellows and dries; splitting the stalk lengthwise shows reddish internal tissue with white cross-bands and sour smell.",
+      "symptoms_ur": "اوپر سے تیسرا یا چوتھا پتہ پیلا ہو کر سوکھتا ہے اور گنا چیرنے پر اندر سے سرخ گودا اور سفید دھاریاں نظر آتی ہیں۔",
+      "identification_en": "Third or fourth leaf from top yellows and dries; splitting the stalk lengthwise shows reddish internal tissue with white cross-bands and sour smell.",
+      "identification_ur": "اوپر سے تیسرا یا چوتھا پتہ پیلا ہو کر سوکھتا ہے اور گنا چیرنے پر اندر سے سرخ گودا اور سفید دھاریاں نظر آتی ہیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Uproot and destroy infected clumps, avoid ratooning diseased fields, and plant certified disease-free seed setts.",
+      "guidance_ur": "متاثرہ پودے جڑ سمیت نکال کر تلف کریں، بیماری والے کھیت کا مونڈھا نہ رکھیں اور تصدیق شدہ صحت مند بیج کاشت کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "sugarcane",
+        "sugarcane",
+        "گنا / کماد",
+        "disease",
+        "sugarcane red rot"
+      ]
+    },
+    {
+      "id": "veg-tomato-early-blight",
+      "category": "disease",
+      "crop": "tomato",
+      "affected_crops": [
+        "tomato"
+      ],
+      "title_en": "Tomato Early Blight & Leaf Curl",
+      "title_ur": "ٹماٹر کا اگیتا جھلساؤ اور پتہ مروڑ",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Dark brown concentric target-like rings on lower leaves with yellow halos, or stunted curled upper leaves.",
+      "symptoms_ur": "نچلے پتوں پر گہرے بھورے گول دائرے جن کے گرد پیلا حلقہ ہو، یا اوپری پتوں کا سکڑ کر مڑ جانا۔",
+      "identification_en": "Dark brown concentric target-like rings on lower leaves with yellow halos, or stunted curled upper leaves.",
+      "identification_ur": "نچلے پتوں پر گہرے بھورے گول دائرے جن کے گرد پیلا حلقہ ہو، یا اوپری پتوں کا سکڑ کر مڑ جانا۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Remove lower infected leaves, avoid overhead evening watering, stake plants for airflow, and control whiteflies early.",
+      "guidance_ur": "نچلے متاثرہ پتے توڑ کر الگ کریں، شام کے وقت اوپر سے پانی نہ دیں، پودوں کو سہارا دیں اور سفید مکھی کنٹرول کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "tomato",
+        "tomato",
+        "ٹماٹر",
+        "disease",
+        "tomato early blight & leaf curl"
+      ]
+    },
+    {
+      "id": "veg-potato-late-blight",
+      "category": "disease",
+      "crop": "potato",
+      "affected_crops": [
+        "potato"
+      ],
+      "title_en": "Potato Late Blight",
+      "title_ur": "آلو کا پچھیتا جھلساؤ",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Water-soaked dark green-to-black blotches on leaf edges with white cottony fungal growth underneath in cool humid weather.",
+      "symptoms_ur": "ٹھنڈے اور مرطوب موسم میں پتوں کے کناروں پر پانی زدہ سیاہ دھبے اور نیچے سفید روئی جیسی پھپھوندی۔",
+      "identification_en": "Water-soaked dark green-to-black blotches on leaf edges with white cottony fungal growth underneath in cool humid weather.",
+      "identification_ur": "ٹھنڈے اور مرطوب موسم میں پتوں کے کناروں پر پانی زدہ سیاہ دھبے اور نیچے سفید روئی جیسی پھپھوندی۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Ensure raised-bed drainage, avoid excess late irrigation during fog/cloudy spells, and apply protective fungicide before spread.",
+      "guidance_ur": "کھیلیوں میں نکاس آب بہتر رکھیں، دھند اور بادلوں میں اضافی پانی سے بچیں اور پھیلاؤ سے پہلے حفاظتی سپرے کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "potato",
+        "potato",
+        "آلو",
+        "disease",
+        "potato late blight"
+      ]
+    },
+    {
+      "id": "veg-chili-anthracnose",
+      "category": "disease",
+      "crop": "chili",
+      "affected_crops": [
+        "chili"
+      ],
+      "title_en": "Chili Leaf Curl & Fruit Anthracnose",
+      "title_ur": "مرچ کا پتہ مروڑ اور پھل گلنا",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Upward curling of leaves, flower drop, and sunken dark spots on ripening chili pods.",
+      "symptoms_ur": "پتوں کا اوپر کی طرف مڑنا، پھول گرنا اور پکتی مرچوں پر دھنسے ہوئے سیاہ دھبے۔",
+      "identification_en": "Upward curling of leaves, flower drop, and sunken dark spots on ripening chili pods.",
+      "identification_ur": "پتوں کا اوپر کی طرف مڑنا، پھول گرنا اور پکتی مرچوں پر دھنسے ہوئے سیاہ دھبے۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Control thrips and mites, remove infected fruits, and maintain balanced potash and calcium nutrition.",
+      "guidance_ur": "تھرپس اور جوؤں کا تدارک کریں، متاثرہ مرچیں توڑ دیں اور پوٹاش و کیلشیم کی متوازن خوراک دیں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "chili",
+        "chili",
+        "مرچ",
+        "disease",
+        "chili leaf curl & fruit anthracnose"
+      ]
+    },
+    {
+      "id": "fruit-mango-powdery-mildew",
+      "category": "disease",
+      "crop": "mango",
+      "affected_crops": [
+        "mango"
+      ],
+      "title_en": "Mango Powdery Mildew & Hopper",
+      "title_ur": "آم کا سفوفی پھپھوندی اور تیلا",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "White powdery coating on flower panicles and young leaves, causing blossom drop and sticky honeydew.",
+      "symptoms_ur": "آم کے بور اور نئے پتوں پر سفید سفوف جیسی تہہ جس سے بور جھڑ جاتا ہے اور پتے چپچپے ہو جاتے ہیں۔",
+      "identification_en": "White powdery coating on flower panicles and young leaves, causing blossom drop and sticky honeydew.",
+      "identification_ur": "آم کے بور اور نئے پتوں پر سفید سفوف جیسی تہہ جس سے بور جھڑ جاتا ہے اور پتے چپچپے ہو جاتے ہیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Prune dense canopy for sunlight, monitor panicles at flowering, and apply wettable sulfur or recommended fungicide early.",
+      "guidance_ur": "گھنے درختوں کی شاخ تراشی کریں تاکہ دھوپ اندر جائے، بور آنے پر معائنہ کریں اور بروقت سفارش کردہ علاج کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "mango",
+        "mango",
+        "آم",
+        "disease",
+        "mango powdery mildew & hopper"
+      ]
+    },
+    {
+      "id": "fruit-citrus-canker",
+      "category": "disease",
+      "crop": "citrus",
+      "affected_crops": [
+        "citrus"
+      ],
+      "title_en": "Citrus Canker & Leaf Miner",
+      "title_ur": "کینو کا کوڑھ اور سرنگ سنڈی",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Raised corky brown scabs with yellow halos on leaves and fruit, or silvery winding tunnels inside young leaves.",
+      "symptoms_ur": "پتوں اور پھل پر ابھرے ہوئے بھورے دھبے جن کے گرد پیلا حلقہ ہو، یا نئے پتوں میں چمکدار بل کھاتی سرنگیں۔",
+      "identification_en": "Raised corky brown scabs with yellow halos on leaves and fruit, or silvery winding tunnels inside young leaves.",
+      "identification_ur": "پتوں اور پھل پر ابھرے ہوئے بھورے دھبے جن کے گرد پیلا حلقہ ہو، یا نئے پتوں میں چمکدار بل کھاتی سرنگیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Prune infected twigs after harvest, control leaf miner on new flush, and use copper-based protective sprays as advised.",
+      "guidance_ur": "برداشت کے بعد متاثرہ شاخیں کاٹ دیں، نئی کونپلوں پر سرنگ سنڈی روکیں اور مشورے کے مطابق تانبے والا سپرے کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "citrus",
+        "citrus / kinnow",
+        "کینو / مالٹا",
+        "disease",
+        "citrus canker & leaf miner"
+      ]
+    },
+    {
+      "id": "flower-rose-blackspot",
+      "category": "disease",
+      "crop": "rose",
+      "affected_crops": [
+        "rose"
+      ],
+      "title_en": "Rose Black Spot, Aphids & Powdery Mildew",
+      "title_ur": "گلاب کے سیاہ دھبے، سست تیلا اور سفید پھپھوندی",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Circular black spots with fringed margins causing leaves to yellow and drop, or clusters of green aphids on buds.",
+      "symptoms_ur": "پتوں پر گول سیاہ دھبے جن کے گرد پیلاہٹ ہو کر پتے گرنے لگیں، یا کلیوں پر سبز سست تیلے کا حملہ۔",
+      "identification_en": "Circular black spots with fringed margins causing leaves to yellow and drop, or clusters of green aphids on buds.",
+      "identification_ur": "پتوں پر گول سیاہ دھبے جن کے گرد پیلاہٹ ہو کر پتے گرنے لگیں، یا کلیوں پر سبز سست تیلے کا حملہ۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Water at soil level instead of wetting leaves, prune dead wood, and use neem oil or mild insecticidal soap for aphids.",
+      "guidance_ur": "پتوں پر پانی ڈالنے کے بجائے جڑوں میں پانی دیں، سوکھی شاخیں کاٹیں اور تیلے کے لیے نیم آئل یا صابن والا محلول استعمال کریں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "rose",
+        "rose",
+        "گلاب",
+        "ornamental & flowers",
+        "rose black spot, aphids & powdery mildew"
+      ]
+    },
+    {
+      "id": "plant-indoor-yellowing",
+      "category": "disease",
+      "crop": "ornamental",
+      "affected_crops": [
+        "ornamental"
+      ],
+      "title_en": "Overwatering vs Underwatering in Potted Plants",
+      "title_ur": "گملوں کے پودوں میں زیادہ یا کم پانی کی علامات",
+      "causes_en": "",
+      "causes_ur": "",
+      "symptoms_en": "Soft drooping yellow lower leaves with soggy soil indicate overwatering; crispy brown leaf tips and dry soil indicate underwatering.",
+      "symptoms_ur": "گیلی مٹی کے ساتھ نرم پیلے لٹکتے پتے زیادہ پانی کی علامت ہیں، جبکہ خشک مٹی اور بھورے خستہ کنارے کم پانی کی علامت ہیں۔",
+      "identification_en": "Soft drooping yellow lower leaves with soggy soil indicate overwatering; crispy brown leaf tips and dry soil indicate underwatering.",
+      "identification_ur": "گیلی مٹی کے ساتھ نرم پیلے لٹکتے پتے زیادہ پانی کی علامت ہیں، جبکہ خشک مٹی اور بھورے خستہ کنارے کم پانی کی علامت ہیں۔",
+      "prevention_en": "",
+      "prevention_ur": "",
+      "guidance_en": "Ensure pot drainage holes are open, let top 2 inches of soil dry between waterings, and keep in bright indirect light.",
+      "guidance_ur": "گملے کے نیچے پانی نکلنے کا سوراخ کھلا رکھیں، اوپری دو انچ مٹی خشک ہونے پر پانی دیں اور مناسب روشنی میں رکھیں۔",
+      "precautions_en": "Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.",
+      "precautions_ur": "کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔",
+      "escalation_en": "Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.",
+      "escalation_ur": "علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔",
+      "verification_status": "Expert Verified",
+      "review_status": "approved",
+      "source_org": "Punjab Agriculture Knowledge (punjab_agri_knowledge.json)",
+      "source_url": "",
+      "source_date": "2025-01-01",
+      "citation_status": "Open Extension Dataset",
+      "is_ai_generated": false,
+      "keywords": [
+        "ornamental",
+        "indoor / ornamental plants",
+        "گھریلو اور سجاوٹی پودے",
+        "ornamental & indoor plants",
+        "overwatering vs underwatering in potted plants"
       ]
     }
   ]

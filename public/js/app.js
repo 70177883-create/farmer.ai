@@ -6,6 +6,9 @@ const state = {
   lang: localStorage.getItem('fai_lang') || 'ur',
   theme: localStorage.getItem('fai_theme') || 'light',
   autoSpeak: true,
+  voiceChatMode: false,
+  pendingChatPhoto: null, // { url, name }
+  galleryItems: [],
   currentView: 'home',
   currentDetail: null, // { type: 'crop'|'advisory', id }
   adminTab: 'crops',
@@ -141,6 +144,7 @@ function setLanguage(lang) {
 
   // Re-render dynamic components without losing progress
   if (state.dashboard) renderDashboard(state.dashboard);
+  renderGalleryShowcase();
   renderChatMessages();
   renderVoiceSidebar();
   if (state.diag.step === 2 && state.diag.caseData) renderDiagnosisQuestions();
@@ -247,31 +251,32 @@ window.addEventListener('popstate', () => {
 
 function translateSelectOptions() {
   const isUr = state.lang === 'ur';
+  const autoDetectLbl = isUr ? 'معلوم نہیں / تصویر سے خود پہچانیں' : 'Not Sure / Auto-Detect from Photo';
   const maps = {
     'diag-crop': {
+      unknown: autoDetectLbl,
       wheat: isUr ? 'گندم' : 'Wheat',
       cotton: isUr ? 'کپاس' : 'Cotton',
       rice: isUr ? 'چاول / دھان' : 'Rice',
       maize: isUr ? 'مکئی' : 'Maize',
       sugarcane: isUr ? 'گنا / کماد' : 'Sugarcane',
-      vegetables: isUr ? 'آلو / ٹماٹر / سبزیاں' : 'Vegetables (Potato, Tomato, Chili)',
-      unknown: isUr ? 'پتہ نہیں' : 'I do not know'
+      vegetables: isUr ? 'سبزیاں / پودے / پھول' : 'Vegetables / Plants / Flowers'
     },
     'diag-part': {
+      unknown: autoDetectLbl,
       leaves: isUr ? 'پتے' : 'Leaves',
       stem: isUr ? 'تنا / شاخیں' : 'Stem / Branches',
-      fruit_grain: isUr ? 'سٹہ / پھل / ٹینڈے' : 'Grain / Fruit / Boll',
+      fruit_grain: isUr ? 'سٹہ / پھل / پھول' : 'Grain / Fruit / Flower',
       roots: isUr ? 'جڑیں' : 'Roots',
-      whole_plant: isUr ? 'پورا پودا' : 'Whole Plant',
-      unknown: isUr ? 'پتہ نہیں' : 'I do not know'
+      whole_plant: isUr ? 'پورا پودا' : 'Whole Plant'
     },
     'diag-stage': {
-      unknown: isUr ? 'پتہ نہیں' : 'I do not know',
+      unknown: autoDetectLbl,
       seedling: isUr ? 'ابتدائی اگاؤ' : 'Seedling',
       vegetative: isUr ? 'بڑھوتری / شگوفے' : 'Vegetative / Tillering',
       booting: isUr ? 'گوبھ کا مرحلہ' : 'Booting',
       flowering: isUr ? 'پھول / سٹہ نکلنا' : 'Flowering / Heading',
-      fruiting: isUr ? 'دانہ بننے کا مرحلہ' : 'Grain Fill / Fruiting'
+      fruiting: isUr ? 'دانہ / پھل بننا' : 'Grain Fill / Fruiting'
     },
     'lib-crop-filter': {
       '': isUr ? 'تمام فصلیں' : 'All Crops',
@@ -285,7 +290,9 @@ function translateSelectOptions() {
       onion: isUr ? 'پیاز' : 'Onion',
       chili: isUr ? 'مرچ' : 'Chili',
       mango: isUr ? 'آم' : 'Mango',
-      citrus: isUr ? 'کینو / مالٹا' : 'Citrus (Kinnow)'
+      citrus: isUr ? 'کینو / مالٹا' : 'Citrus (Kinnow)',
+      rose: isUr ? 'گلاب' : 'Rose',
+      ornamental: isUr ? 'گھریلو اور سجاوٹی پودے' : 'Indoor & Ornamental Plants'
     },
     'lib-cat-filter': {
       '': isUr ? 'تمام شعبے' : 'All Categories',
@@ -661,6 +668,15 @@ function renderVoiceSidebar() {
   }
 }
 
+function detectSpokenLanguage(text) {
+  const s = String(text || '').trim();
+  if (!s) return state.lang;
+  if (/[\u0600-\u06FF]/.test(s)) return 'ur';
+  if (/\b(kya|hai|hain|mera|meri|mere|fasal|gandum|kapas|dhaan|chawal|pani|khaad|urea|pattay|patte|peelay|peele|zang|kab|kaise|khet|barish|masla|dhabbay|keeday|keede|sundi|poda|podha|pauda|phool|batao|batain|karein|karoon|karu|haan|nahi|din|hafte|aaj|kal|salam|assalam)\b/i.test(s)) return 'ur';
+  if (/\b(the|is|are|my|crop|wheat|rice|cotton|leaf|leaves|plant|flower|water|yellow|spots|rust|pest|fertilizer|what|how|when|why|help|please|should|can|this|that)\b/i.test(s)) return 'en';
+  return state.lang;
+}
+
 function renderChatMessages() {
   const container = document.getElementById('chat-messages-list');
   if (!container) return;
@@ -668,108 +684,156 @@ function renderChatMessages() {
 
   container.innerHTML = (state.messages || []).map(m => {
     if (m.sender === 'farmer') {
-      const label = m.input_type === 'voice'
+      const label = m.input_type === 'voice' || m.input_type === 'voice_chat'
         ? (isUr ? 'آپ (آواز)' : 'You (Voice)')
-        : (isUr ? 'آپ (تحریر)' : 'You');
-      return `<div class="self-end max-w-[92%] sm:max-w-xl rounded-xl botanical-surface-high p-3.5 sm:p-4">
+        : (isUr ? 'آپ' : 'You');
+      const userMsgLang = m.language || detectSpokenLanguage(m.text_ur || m.text_en || '');
+      return `<div class="self-end max-w-[90%] sm:max-w-lg rounded-2xl botanical-surface-high px-4 py-3" dir="${userMsgLang === 'ur' ? 'rtl' : 'ltr'}">
         <p class="text-[11px] text-botanical-muted mb-1">${escapeHtml(label)}</p>
-        ${m.image_url ? `<img src="${escapeHtml(m.image_url)}" alt="Captured crop photo" class="w-44 h-32 object-cover rounded-lg mb-2 border border-botanical">` : ''}
-        <p class="text-sm text-botanical-main">${escapeHtml(pickBi(m, 'text'))}</p>
+        ${m.image_url ? `<img src="${escapeHtml(m.image_url)}" alt="Attached photo" class="w-40 h-28 object-cover rounded-lg mb-2 border border-botanical">` : ''}
+        <p class="text-sm text-botanical-main leading-relaxed">${escapeHtml(userMsgLang === 'ur' ? (m.text_ur || m.text_en) : (m.text_en || m.text_ur))}</p>
       </div>`;
     }
 
     const s = m.structured;
-    const msgText = pickBi(m, 'text');
-    let structuredHtml = '';
-    if (s) {
-      const steps = (isUr ? s.next_steps_ur : s.next_steps_en) || [];
-      structuredHtml = `
-        <div class="mt-2 pt-2.5 border-t border-botanical flex flex-col gap-2 text-xs">
-          ${pickBi(s, 'possible_causes') ? `<div><strong class="text-botanical-primary">${isUr ? 'ممکنہ وجہ:' : 'Possible Reason:'}</strong> <span class="text-botanical-muted">${escapeHtml(pickBi(s, 'possible_causes'))}</span></div>` : ''}
-          ${steps.length ? `<div><strong class="text-botanical-primary">${isUr ? 'آپ کیا کریں:' : 'Recommended Steps:'}</strong><ul class="list-disc ps-5 mt-1 space-y-1 text-botanical-main">${steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}</ul></div>` : ''}
-          ${pickBi(s, 'precaution') ? `<div class="rounded-lg precaution-box p-2.5 text-xs"><strong>⚠️ ${isUr ? 'احتیاط:' : 'Precaution:'}</strong> ${escapeHtml(pickBi(s, 'precaution'))}</div>` : ''}
-          ${pickBi(s, 'uncertainty') ? `<div class="text-[11px] text-botanical-muted"><em>${escapeHtml(pickBi(s, 'uncertainty'))}</em></div>` : ''}
-        </div>`;
-    }
-
-    const quickReplies = isUr ? m.quick_replies_ur : m.quick_replies_en;
-    const quickRepliesHtml = Array.isArray(quickReplies) && quickReplies.length
-      ? `<div class="flex flex-wrap gap-1.5 pt-2">
-          ${quickReplies.map(qr => `<button type="button" onclick="sendChatMessage(${JSON.stringify(qr).replace(/"/g, '&quot;')}, 'voice')" class="rounded-full botanical-surface-high px-3 py-1.5 text-[11px] text-botanical-main hover:border-brand-leaf text-start">${escapeHtml(qr)}</button>`).join('')}
-        </div>`
+    // Language-independent reply rendering: always honor the actual spoken/detected reply language
+    const msgLang = m.language || state.lang;
+    const msgIsUr = msgLang === 'ur';
+    const msgText = msgIsUr ? (m.text_ur || m.text_en || '') : (m.text_en || m.text_ur || '');
+    const steps = s ? ((msgIsUr ? s.next_steps_ur : s.next_steps_en) || []).slice(0, 3) : [];
+    const stepsHtml = steps.length
+      ? `<ul class="list-disc ps-5 mt-1.5 space-y-1 text-xs sm:text-sm text-botanical-main/90">${steps.map(st => `<li>${escapeHtml(st)}</li>`).join('')}</ul>`
+      : '';
+    const precautionText = s ? (msgIsUr ? (s.precaution_ur || s.precaution_en) : (s.precaution_en || s.precaution_ur)) : '';
+    const precautionHtml = precautionText
+      ? `<p class="mt-2 text-xs text-botanical-muted italic">${escapeHtml(precautionText)}</p>`
       : '';
 
-    const guidanceBadge = pickBi(m, 'guidance_badge');
-    const isVerifiedGuidance = guidanceBadge && (guidanceBadge.includes('Verified') || guidanceBadge.includes('تصدیق'));
-    const guidanceBadgeHtml = guidanceBadge
-      ? `<span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${isVerifiedGuidance ? 'verified-badge' : 'unverified-badge'}">${escapeHtml(guidanceBadge)}</span>`
-      : '';
-
-    return `<div class="self-start max-w-[95%] sm:max-w-2xl rounded-xl botanical-card-low border border-brand-leaf/50 p-3.5 sm:p-4 flex flex-col gap-2 view-enter">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs font-semibold text-botanical-primary">🌱 ${isUr ? 'فارمر اے آئی مشیر' : 'Farmer AI Advisor'}</span>
-          ${guidanceBadgeHtml}
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" onclick="speakAdvisoryText(${JSON.stringify(msgText).replace(/"/g, '&quot;')}, '${m.language || state.lang}')" class="inline-flex items-center gap-1 rounded-full verified-badge px-3 py-1 text-[11px] font-semibold">
-            <span class="material-symbols-outlined text-sm">volume_up</span>
-            <span>${escapeHtml(t('voice_listen_btn'))}</span>
-          </button>
-          <button type="button" onclick="copyText(${JSON.stringify(msgText).replace(/"/g, '&quot;')})" class="inline-flex items-center gap-1 rounded-full botanical-surface-high px-2.5 py-1 text-[11px] text-botanical-muted hover:text-botanical-main">
-            <span class="material-symbols-outlined text-sm">content_copy</span>
-          </button>
-          <button type="button" onclick="submitQuickFeedback('${m.id}', 'helpful')" title="${isUr ? 'مفید' : 'Helpful'}" class="inline-flex items-center justify-center w-7 h-7 rounded-full botanical-surface-high text-botanical-muted hover:text-botanical-primary">
-            <span class="material-symbols-outlined text-sm">thumb_up</span>
-          </button>
-        </div>
+    return `<div class="self-start max-w-[94%] sm:max-w-xl rounded-2xl botanical-card-low border border-botanical px-4 py-3.5 flex flex-col gap-1.5 view-enter" dir="${msgIsUr ? 'rtl' : 'ltr'}">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-botanical-primary">🌱 ${msgIsUr ? 'فارمر اے آئی' : 'Farmer AI'}</span>
+        <button type="button" onclick="speakAdvisoryText(${JSON.stringify(msgText).replace(/"/g, '&quot;')}, '${msgLang}')" title="${escapeHtml(t('voice_listen_btn'))}" aria-label="${escapeHtml(t('voice_listen_btn'))}" class="inline-flex items-center gap-1 rounded-full botanical-surface-high px-2.5 py-1 text-[11px] text-botanical-primary hover:border-brand-leaf">
+          <span class="material-symbols-outlined text-sm">volume_up</span>
+          <span>${escapeHtml(t('voice_listen_btn'))}</span>
+        </button>
       </div>
       <p class="text-sm text-botanical-main leading-relaxed">${escapeHtml(msgText)}</p>
-      ${quickRepliesHtml}
-      ${structuredHtml}
+      ${stepsHtml}
+      ${precautionHtml}
     </div>`;
   }).join('');
 
   container.scrollTop = container.scrollHeight;
 }
 
-function toggleAutoSpeak() {
-  state.autoSpeak = !state.autoSpeak;
-  const btn = document.getElementById('btn-auto-speak');
-  const icon = document.getElementById('auto-speak-icon');
-  const lbl = document.getElementById('auto-speak-lbl');
-  if (btn) btn.className = state.autoSpeak
-    ? 'inline-flex items-center gap-1.5 rounded-full verified-badge px-3.5 py-1.5 text-xs font-semibold transition-all'
-    : 'inline-flex items-center gap-1.5 rounded-full unverified-badge px-3.5 py-1.5 text-xs font-semibold transition-all';
-  if (icon) icon.textContent = state.autoSpeak ? 'volume_up' : 'volume_off';
-  if (lbl) lbl.textContent = state.autoSpeak
-    ? (state.lang === 'ur' ? 'خودکار آواز آن' : 'Auto-Speak ON')
-    : (state.lang === 'ur' ? 'خودکار آواز آف' : 'Auto-Speak OFF');
+function toggleVoiceChatMode() {
+  if (!state.user) {
+    openAuthModal();
+    showToast('آواز گفتگو کے لیے پہلے لاگ ان کریں۔', 'Please sign in first to start Voice Chat.');
+    return;
+  }
+  state.voiceChatMode = !state.voiceChatMode;
+  const btn = document.getElementById('btn-voice-chat-mode');
+  const icon = document.getElementById('voice-chat-mode-icon');
+  const lbl = document.getElementById('voice-chat-mode-lbl');
+
+  if (btn) {
+    btn.className = state.voiceChatMode
+      ? 'mobile-tap inline-flex items-center gap-1.5 rounded-full danger-box px-4 py-2 text-xs font-semibold transition-all'
+      : 'mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-4 py-2 text-xs font-semibold transition-all';
+  }
+  if (icon) icon.textContent = state.voiceChatMode ? 'stop_circle' : 'record_voice_over';
+  if (lbl) lbl.textContent = state.voiceChatMode ? t('voice_chat_end') : t('voice_chat_start');
+
+  if (state.voiceChatMode) {
+    const greeting = state.lang === 'ur'
+      ? 'السلام علیکم! میں سن رہا ہوں۔ اپنی فصل یا پودے کے بارے میں بولیں، یا کیمرہ سے تصویر دکھائیں۔'
+      : 'Hello! I am listening. Tell me about your crop or plant, or share a photo, and we will talk it through together.';
+    speakAdvisoryText(greeting, state.lang, { quietFallback: true });
+    showToast('1-to-1 آواز گفتگو شروع ہو گئی ہے۔ بولنے کے لیے مائیک دبائیں۔', '1-to-1 Voice Chat active. Tap the mic to speak.');
+  } else {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (state.isRecording) cancelVoiceRecording();
+    showToast('آواز گفتگو بند کر دی گئی۔', 'Voice Chat ended.');
+  }
 }
 
-function sendPromptChip(i18nKey) {
-  sendChatMessage(t(i18nKey), 'text');
+function triggerChatPhotoPicker() {
+  if (!state.user) {
+    openAuthModal();
+    showToast('تصویر اپ لوڈ کرنے کے لیے پہلے لاگ ان کریں۔', 'Please sign in first to upload a photo.');
+    return;
+  }
+  document.getElementById('chat-photo-input')?.click();
+}
+
+async function handleChatPhotoUpload(evt) {
+  const file = evt.target.files?.[0];
+  evt.target.value = '';
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('consent', 'true');
+  try {
+    const res = await fetch('/api/uploads', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (!res.ok) return showToast(data.error_ur, data.error_en, 'error');
+    state.pendingChatPhoto = { url: data.upload.url, name: file.name };
+    renderChatPhotoChip();
+    showToast('تصویر منسلک ہو گئی — اب سوال لکھیں یا آواز ریکارڈ کریں۔', 'Photo attached — type a question, record voice, or press Send.');
+  } catch (err) {
+    showToast('تصویر اپ لوڈ کرنے میں خرابی پیش آئی۔', 'Failed to upload photo.', 'error');
+  }
+}
+
+function renderChatPhotoChip() {
+  const bar = document.getElementById('chat-photo-preview-bar');
+  const thumb = document.getElementById('chat-photo-thumb');
+  const nameEl = document.getElementById('chat-photo-name');
+  if (!bar) return;
+  if (state.pendingChatPhoto) {
+    if (thumb) thumb.src = state.pendingChatPhoto.url;
+    if (nameEl) nameEl.textContent = state.pendingChatPhoto.name || (state.lang === 'ur' ? 'فصل کی تصویر' : 'Crop Photo');
+    bar.classList.remove('hidden');
+  } else {
+    bar.classList.add('hidden');
+  }
+}
+
+function clearChatPhotoAttachment() {
+  state.pendingChatPhoto = null;
+  renderChatPhotoChip();
 }
 
 function handleChatSubmit(e) {
   e.preventDefault();
   const input = document.getElementById('chat-text-input');
   const q = input.value.trim();
-  if (!q) return;
+  if (!q && !state.pendingChatPhoto) return;
   input.value = '';
-  sendChatMessage(q, 'text');
+  const textToSend = q || (state.lang === 'ur' ? 'اس تصویر کا جائزہ لیں اور رہنمائی کریں۔' : 'Please inspect this photo and tell me what plant it is and if it looks healthy.');
+  sendChatMessage(textToSend, 'text');
 }
 
 async function sendChatMessage(text, inputType = 'text', imageUrl = '') {
   const sendBtn = document.getElementById('chat-send-btn');
   if (sendBtn) sendBtn.disabled = true;
 
+  const attachedUrl = imageUrl || state.pendingChatPhoto?.url || '';
+  if (state.pendingChatPhoto) {
+    clearChatPhotoAttachment();
+  }
+  const effectiveInputType = state.voiceChatMode ? 'voice_chat' : inputType;
+
+  const detectedLang = detectSpokenLanguage(text);
+
   // Optimistic farmer bubble
   state.messages.push({
     id: 'tmp_' + Date.now(),
     sender: 'farmer',
-    input_type: inputType,
-    image_url: imageUrl || null,
+    language: detectedLang,
+    input_type: effectiveInputType,
+    image_url: attachedUrl || null,
     text_ur: text,
     text_en: text
   });
@@ -781,9 +845,10 @@ async function sendChatMessage(text, inputType = 'text', imageUrl = '') {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         text,
-        language: state.lang,
-        input_type: inputType,
-        image_url: imageUrl || '',
+        language: detectedLang,
+        input_type: effectiveInputType,
+        voice_chat_mode: state.voiceChatMode,
+        image_url: attachedUrl,
         conversation_id: state.activeConversationId,
         field_id: state.activeFieldId
       })
@@ -798,12 +863,15 @@ async function sendChatMessage(text, inputType = 'text', imageUrl = '') {
     state.messages.push(data.farmer_message, data.ai_message);
     renderChatMessages();
 
-    // True 1-on-1 Voice-to-Voice: automatically speak AI reply aloud in detected language!
-    const aiLang = data.ai_message.language || state.lang;
-    const spokenText = aiLang === 'ur'
-      ? (data.ai_message.text_ur || data.ai_message.text_en)
-      : (data.ai_message.text_en || data.ai_message.text_ur);
-    if (state.autoSpeak && (inputType === 'voice' || imageUrl || data.ai_message.awaiting_followup)) {
+    // Smart Input-to-Output Mode:
+    // - Voice Recording or 1-to-1 Voice Chat Mode -> auto-speak reply aloud + clean text
+    // - Typed Text Message (with or without photo) -> clean text ONLY (no forced auto-speak; optional Play button available)
+    const shouldSpeak = effectiveInputType === 'voice' || effectiveInputType === 'voice_chat' || state.voiceChatMode;
+    if (shouldSpeak) {
+      const aiLang = data.ai_message.language || state.lang;
+      const spokenText = aiLang === 'ur'
+        ? (data.ai_message.text_ur || data.ai_message.text_en)
+        : (data.ai_message.text_en || data.ai_message.text_ur);
       speakAdvisoryText(spokenText, aiLang, { quietFallback: true });
     }
   } catch (err) {
@@ -813,36 +881,34 @@ async function sendChatMessage(text, inputType = 'text', imageUrl = '') {
   }
 }
 
-// Clear Bilingual TTS Playback (automatically matches Urdu or English language)
+// Language-Independent TTS Playback (automatically matches spoken Urdu or English regardless of UI toggle)
 function speakAdvisoryText(text, forceLang = '', opts = {}) {
   if (!('speechSynthesis' in window)) {
     if (!opts.quietFallback) showToast('آپ کے براؤزر میں آواز سنانے کی سہولت موجود نہیں۔', 'Text-to-speech is not supported in this browser.', 'error');
     return;
   }
   window.speechSynthesis.cancel();
-  const hasUrduChars = forceLang === 'ur' || /[\u0600-\u06FF]/.test(text);
+  const targetLang = forceLang || detectSpokenLanguage(text);
+  const isUrduSpeech = targetLang === 'ur' || /[\u0600-\u06FF]/.test(text);
   const voices = window.speechSynthesis.getVoices() || [];
 
   const u = new SpeechSynthesisUtterance(text);
-  if (hasUrduChars) {
-    const urVoice = voices.find(v => /^ur/i.test(v.lang)) || voices.find(v => /urdu|hi-IN|ar-/i.test(v.lang) || /urdu|hindi|arabic/i.test(v.name));
+  if (isUrduSpeech) {
+    // Prefer native ur-PK / ur-IN / ur voice, then natural South Asian hi-IN fallback (never English pronunciation!)
+    const urVoice = voices.find(v => /^ur(-PK|-IN)?$/i.test(v.lang))
+      || voices.find(v => /^ur/i.test(v.lang) || /urdu/i.test(v.name))
+      || voices.find(v => /^hi-IN/i.test(v.lang) || /hindi/i.test(v.name));
     if (urVoice) {
       u.voice = urVoice;
       u.lang = urVoice.lang;
     } else {
       u.lang = 'ur-PK';
-      if (!opts.quietFallback) {
-        showToast(
-          'اس ڈیوائس میں مخصوص اردو آواز (TTS Voice) کم دستیاب ہے؛ متن اوپر واضح موجود ہے۔',
-          'Device Urdu TTS voice pack is not installed; attempting fallback speech while keeping full Urdu text visible.'
-        );
-      }
     }
-    u.rate = 0.93;
+    u.rate = 0.92;
   } else {
-    const enVoice = voices.find(v => /^en-(GB|US|IN)/i.test(v.lang));
+    const enVoice = voices.find(v => /^en-(US|GB|IN)/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang));
     if (enVoice) u.voice = enVoice;
-    u.lang = 'en-US';
+    u.lang = enVoice ? enVoice.lang : 'en-US';
     u.rate = 0.98;
   }
   window.speechSynthesis.speak(u);
@@ -938,10 +1004,17 @@ async function routeCapturedCameraFile(file) {
       showToast('کیمرہ تصویر موصول ہو گئی — ابتدائی جائزہ شروع کریں!', 'Camera photo captured — ready for guided diagnosis!');
     } else {
       navigateTo('voice');
-      const promptMsg = state.lang === 'ur'
-        ? 'میں نے ابھی کیمرہ سے اپنی فصل کی تصویر لی ہے۔ براہ کرم اسے دیکھ کر پہلے ضروری سوالات پوچھیں اور رہنمائی کریں۔'
-        : 'I just captured a live photo of my crop. Please ask brief diagnostic questions before recommending next steps.';
-      await sendChatMessage(promptMsg, 'voice', data.upload.url);
+      state.pendingChatPhoto = { url: data.upload.url, name: file.name || (state.lang === 'ur' ? 'کیمرہ تصویر' : 'Camera Photo') };
+      renderChatPhotoChip();
+      if (state.voiceChatMode) {
+        const promptMsg = state.lang === 'ur'
+          ? 'میں نے کیمرہ سے پودے کی تصویر لی ہے، براہ کرم دیکھ کر رہنمائی کریں۔'
+          : 'I just captured this plant photo—please tell me what it is and guide me.';
+        await sendChatMessage(promptMsg, 'voice_chat', data.upload.url);
+      } else {
+        document.getElementById('chat-text-input')?.focus();
+        showToast('کیمرہ تصویر منسلک ہو گئی — اب سوال لکھیں، آواز ریکارڈ کریں یا بھیجیں۔', 'Camera photo attached — type your question, record voice, or click Send.');
+      }
     }
   } catch (err) {
     showToast('تصویر اپ لوڈ کرنے میں خرابی پیش آئی۔', 'Failed to upload captured photo.', 'error');
@@ -1073,7 +1146,7 @@ async function processRecordedVoiceBlob() {
   const blob = new Blob(state.audioChunks, { type: 'audio/webm' });
   const fd = new FormData();
   fd.append('audio', blob, 'farmer-query.webm');
-  fd.append('language', state.lang);
+  fd.append('language', 'auto');
   if (state.liveSpeechDraft) fd.append('client_transcript', state.liveSpeechDraft);
 
   try {
@@ -2225,6 +2298,36 @@ async function saveExpertReview(referralId) {
   }
 }
 
+// ================= VISUAL FIELD & CROP GALLERY (public/images/) =================
+
+async function loadGalleryShowcase() {
+  try {
+    const res = await fetch('/api/gallery');
+    const data = await res.json();
+    state.galleryItems = data.items || [];
+    renderGalleryShowcase();
+  } catch (err) {
+    console.warn('Gallery load notice:', err);
+  }
+}
+
+function renderGalleryShowcase() {
+  const grid = document.getElementById('home-gallery-grid');
+  if (!grid || !state.galleryItems.length) return;
+  const isUr = state.lang === 'ur';
+  grid.innerHTML = state.galleryItems.map(item => `
+    <figure class="rounded-2xl botanical-card overflow-hidden card-lift flex flex-col">
+      <div class="aspect-[4/3] w-full overflow-hidden bg-black/5">
+        <img src="${escapeHtml(item.url)}" alt="${escapeHtml(isUr ? item.label_ur : item.label_en)}" loading="lazy" class="w-full h-full object-cover">
+      </div>
+      <figcaption class="p-4 flex items-center justify-between gap-2">
+        <span class="font-headline text-sm font-semibold text-botanical-main">${escapeHtml(isUr ? item.label_ur : item.label_en)}</span>
+        <span class="material-symbols-outlined text-base text-botanical-primary">eco</span>
+      </figcaption>
+    </figure>
+  `).join('');
+}
+
 // ================= BOOTSTRAP =================
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -2233,6 +2336,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await initSession();
   await fetchDashboard();
   await fetchConversations();
+  await loadGalleryShowcase();
 
   const rawPath = window.location.pathname.replace(/^\//, '');
   if (rawPath.startsWith('crop/')) {

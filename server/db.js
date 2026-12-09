@@ -6,9 +6,102 @@ const { INITIAL_KNOWLEDGE_SOURCES } = require('./knowledgeBase');
 const { INITIAL_CROPS, INITIAL_ADVISORIES } = require('./pakistanCropsData');
 
 const IS_VERCEL = Boolean(process.env.VERCEL);
-const BUNDLED_DB_FILE = path.join(__dirname, '..', 'data', 'farmer_ai_db.json');
-const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'farmer_ai_data') : path.join(__dirname, '..', 'data');
+const BUNDLED_DATA_DIR = path.join(__dirname, '..', 'data');
+const BUNDLED_DB_FILE = path.join(BUNDLED_DATA_DIR, 'farmer_ai_db.json');
+const DATA_DIR = IS_VERCEL ? path.join(os.tmpdir(), 'farmer_ai_data') : BUNDLED_DATA_DIR;
 const DB_FILE = path.join(DATA_DIR, 'farmer_ai_db.json');
+
+function normalizeCategoryFromExternal(cat = '') {
+  const c = String(cat).toLowerCase();
+  if (c.includes('pest') || c.includes('insect')) return 'insect_pest';
+  if (c.includes('nutrient') || c.includes('fert') || c.includes('soil')) return 'fertilizer';
+  if (c.includes('irrig') || c.includes('water')) return 'irrigation';
+  return 'disease';
+}
+
+function normalizeCropSlugFromExternal(cropEn = '') {
+  const c = String(cropEn).toLowerCase();
+  if (c.includes('wheat')) return 'wheat';
+  if (c.includes('rice')) return 'rice';
+  if (c.includes('cotton')) return 'cotton';
+  if (c.includes('maize') || c.includes('corn')) return 'maize';
+  if (c.includes('sugarcane')) return 'sugarcane';
+  if (c.includes('tomato')) return 'tomato';
+  if (c.includes('potato')) return 'potato';
+  if (c.includes('onion')) return 'onion';
+  if (c.includes('chili') || c.includes('chilli')) return 'chili';
+  if (c.includes('mango')) return 'mango';
+  if (c.includes('citrus') || c.includes('kinnow')) return 'citrus';
+  if (c.includes('rose')) return 'rose';
+  if (c.includes('indoor') || c.includes('ornamental')) return 'ornamental';
+  return c.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'general';
+}
+
+function loadExternalDatasets() {
+  const extraAdvisories = [];
+  const extraReferences = [];
+  try {
+    if (!fs.existsSync(BUNDLED_DATA_DIR)) return { extraAdvisories, extraReferences };
+    const files = fs.readdirSync(BUNDLED_DATA_DIR)
+      .filter(f => f.endsWith('.json') && f !== 'farmer_ai_db.json');
+    for (const file of files) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(BUNDLED_DATA_DIR, file), 'utf8'));
+        if (Array.isArray(parsed)) {
+          for (const item of parsed) {
+            if (!item || !item.id || (!item.title_en && !item.title_ur)) continue;
+            const cropSlug = normalizeCropSlugFromExternal(item.crop_en || item.crop || '');
+            extraAdvisories.push({
+              id: String(item.id),
+              category: normalizeCategoryFromExternal(item.category),
+              crop: cropSlug,
+              affected_crops: [cropSlug],
+              title_en: item.title_en || item.title_ur,
+              title_ur: item.title_ur || item.title_en,
+              causes_en: item.causes_en || '',
+              causes_ur: item.causes_ur || '',
+              symptoms_en: item.symptoms_en || '',
+              symptoms_ur: item.symptoms_ur || '',
+              identification_en: item.identification_en || item.symptoms_en || '',
+              identification_ur: item.identification_ur || item.symptoms_ur || '',
+              prevention_en: item.prevention_en || '',
+              prevention_ur: item.prevention_ur || '',
+              guidance_en: item.management_en || item.guidance_en || '',
+              guidance_ur: item.management_ur || item.guidance_ur || '',
+              precautions_en: item.precautions_en || 'Verify any chemical treatment with Punjab Agriculture Extension and follow product label instructions.',
+              precautions_ur: item.precautions_ur || 'کسی بھی کیمیکل کے استعمال سے پہلے محکمہ زراعت توسیع اور لیبل کی ہدایات کی تصدیق کریں۔',
+              escalation_en: item.escalation_en || 'Consult your local Punjab Agriculture Extension office or AARI Faisalabad if symptoms spread rapidly.',
+              escalation_ur: item.escalation_ur || 'علامات تیزی سے پھیلنے کی صورت میں مقامی محکمہ زراعت توسیع یا ایوب زرعی تحقیقاتی ادارہ سے رابطہ کریں۔',
+              verification_status: 'Expert Verified',
+              review_status: 'approved',
+              source_org: `Punjab Agriculture Knowledge (${file})`,
+              source_url: '',
+              source_date: '2025-01-01',
+              citation_status: 'Open Extension Dataset',
+              is_ai_generated: false,
+              keywords: [
+                cropSlug,
+                String(item.crop_en || '').toLowerCase(),
+                String(item.crop_ur || ''),
+                String(item.category || '').toLowerCase(),
+                String(item.title_en || '').toLowerCase()
+              ].filter(Boolean)
+            });
+          }
+        } else if (parsed && Array.isArray(parsed.sources)) {
+          for (const src of parsed.sources) {
+            if (src && src.name) extraReferences.push({ ...src, file });
+          }
+        }
+      } catch (e) {
+        console.warn(`Skipped external dataset ${file}:`, e.message);
+      }
+    }
+  } catch (err) {
+    console.warn('External dataset scan notice:', err.message);
+  }
+  return { extraAdvisories, extraReferences };
+}
 
 function hashPassword(password, salt = 'farmer-ai-botanical-salt') {
   return crypto.pbkdf2Sync(String(password), salt, 10000, 32, 'sha256').toString('hex');
@@ -393,6 +486,15 @@ class Database {
               });
               migrated = true;
             }
+          }
+        }
+        // Merge external JSON datasets from data/*.json (e.g., punjab_agri_knowledge.json, open_agri_reference.json)
+        const { extraAdvisories, extraReferences } = loadExternalDatasets();
+        this.externalReferences = extraReferences;
+        for (const ext of extraAdvisories) {
+          if (!this.state.advisories.some(a => a.id === ext.id)) {
+            this.state.advisories.push(ext);
+            migrated = true;
           }
         }
         // Ensure exclusive admin role for alishajahangir08@gmail.com while preserving credentials

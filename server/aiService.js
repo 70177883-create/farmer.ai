@@ -106,10 +106,10 @@ async function geminiPreliminaryReview({ imagePath, mime, crop, affected_part, g
   const img = imagePart(imagePath, mime);
   if (!img) return null;
   try {
-    const prompt = `Farmer-provided context: crop=${crop}, affected part=${affected_part}, growth stage=${growth_stage}, district=${district || 'not given'}.
+    const prompt = `Farmer-provided context: crop=${crop === 'unknown' ? 'Not specified — please identify the plant/crop/flower/leaf directly from the photo' : crop}, affected part=${affected_part === 'unknown' ? 'Auto-detect from photo' : affected_part}, growth stage=${growth_stage === 'unknown' ? 'Auto-detect from photo' : growth_stage}, district=${district || 'not given'}.
 Look at the photo and return JSON only with this shape:
 {"is_plant_photo": boolean, "image_quality_ok": boolean, "preliminary_ur": string, "preliminary_en": string, "possible_categories_ur": [string, string, string], "possible_categories_en": [string, string, string], "visual_cue": one of ["rust_pustules","yellowing","dark_lesions","pest_curl","general_foliage"]}
-preliminary_* must be 2-3 sentences: what is visible, and that follow-up questions are needed before advice.`;
+preliminary_* must be 2-3 clear sentences: first identify what plant/leaf/flower/crop appears in the photo and whether it looks healthy or shows visible symptoms, then note that 1-2 brief follow-up questions will help give the best care advice.`;
     const { text, model } = await callGemini([{ text: prompt }, img], VISION_SAFETY_RULES, { json: true });
     const parsed = extractJson(text);
     if (!parsed || !parsed.preliminary_ur || !parsed.preliminary_en) return null;
@@ -150,22 +150,25 @@ reasoning_* must explicitly reference the farmer's answers. If many answers are 
  * Live Gemini multimodal audio transcription (Urdu & English).
  * Returns null on failure so caller falls back gracefully.
  */
-async function geminiTranscribeAudio({ audioPath, mimeType = 'audio/webm', language = 'ur' }) {
+async function geminiTranscribeAudio({ audioPath, mimeType = 'audio/webm', language = 'auto' }) {
   if (!geminiEnabled() || !audioPath || !fs.existsSync(audioPath)) return null;
   try {
     const audioBase64 = fs.readFileSync(audioPath).toString('base64');
-    const prompt = language === 'ur'
-      ? 'Transcribe this farmer voice recording accurately into natural Urdu script (اردو). If English agricultural terms like Urea or DAP are spoken, keep them readable. Return JSON only: {"transcript": "...", "uncertain": false}'
-      : 'Transcribe this farmer voice recording accurately. Return JSON only: {"transcript": "...", "uncertain": false}';
+    const prompt = language === 'auto'
+      ? 'Listen carefully and detect the spoken language (Urdu, Roman Urdu / mixed Urdu-English, or English). If spoken in Urdu or mixed Urdu-English, transcribe accurately into natural Urdu script (اردو) and set detected_language to "ur". If spoken in English, transcribe accurately in English and set detected_language to "en". Return JSON only: {"transcript": "...", "detected_language": "ur" | "en", "uncertain": false}'
+      : (language === 'ur'
+        ? 'Transcribe this farmer voice recording accurately into natural Urdu script (اردو). Return JSON only: {"transcript": "...", "detected_language": "ur", "uncertain": false}'
+        : 'Transcribe this farmer voice recording accurately in English. Return JSON only: {"transcript": "...", "detected_language": "en", "uncertain": false}');
     const { text, model } = await callGemini(
       [{ text: prompt }, { inlineData: { mimeType, data: audioBase64 } }],
-      'You are an accurate Urdu and English agricultural speech transcription service.',
+      'You are an accurate bilingual Urdu and English agricultural speech transcription service.',
       { json: true, timeoutMs: 35000 }
     );
     const parsed = extractJson(text);
     const tr = (parsed?.transcript || text || '').trim();
     if (!tr) return null;
-    return { transcript: tr, uncertain: Boolean(parsed?.uncertain), model };
+    const detectedLang = parsed?.detected_language === 'en' ? 'en' : (parsed?.detected_language === 'ur' ? 'ur' : (/[\u0600-\u06FF]/.test(tr) ? 'ur' : 'en'));
+    return { transcript: tr, detected_language: detectedLang, uncertain: Boolean(parsed?.uncertain), model };
   } catch (err) {
     console.warn('Gemini audio transcription failed, using fallback:', err.message);
     return null;
@@ -682,14 +685,15 @@ async function generateCombinedDiagnosisReport(caseData, knowledgeSources) {
  * Supports interactive diagnostic follow-up Q&A before giving final recommendations
  * when a farmer reports a new crop symptom/problem without prior follow-up context.
  */
-async function generateChatResponse({ text, language = 'ur', fieldContext = null, history = [], hasImage = false, dbCrops = [], dbAdvisories = [] }) {
+async function generateChatResponse({ text, language = 'ur', fieldContext = null, history = [], hasImage = false, imagePath = null, mimeType = '', inputType = 'text', voiceChatMode = false, dbCrops = [], dbAdvisories = [] }) {
   const q = (text || '').trim();
   const qLower = q.toLowerCase();
 
-  // Detect if user wrote/spoke in Urdu script or Roman Urdu
+  // Detect spoken/typed language independently of UI toggle (Urdu script, Roman Urdu, or English)
   const hasUrduScript = /[\u0600-\u06FF]/.test(q);
-  const hasRomanUrdu = /\b(kya|hai|hain|meri|fasal|gandum|kapas|dhaan|pani|khaad|urea|pattay|peelay|zang|kab|kaise|khet|barish|masla|dhabbay|keeday|sundi)\b/i.test(q);
-  const respondUr = hasUrduScript ? true : (hasRomanUrdu ? true : (language === 'ur' && !/^[a-z0-9\s.,?!'"-]+$/i.test(q)));
+  const hasRomanUrdu = /\b(kya|hai|hain|mera|meri|mere|fasal|gandum|kapas|dhaan|chawal|pani|khaad|urea|pattay|patte|peelay|peele|zang|kab|kaise|khet|barish|masla|dhabbay|keeday|keede|sundi|poda|podha|pauda|phool|batao|batain|karein|karoon|karu|haan|nahi|din|hafte|aaj|kal|salam|assalam)\b/i.test(q);
+  const hasEnglishWords = /\b(the|is|are|my|crop|wheat|rice|cotton|leaf|leaves|plant|flower|water|yellow|spots|rust|pest|fertilizer|what|how|when|why|help|please|should|can|this|that)\b/i.test(q);
+  const respondUr = hasUrduScript ? true : (hasRomanUrdu ? true : (hasEnglishWords ? false : language === 'ur'));
 
   // Search both live database advisories & 18-point Punjab crops for exact or closest related records
   const tokens = qLower.replace(/[^\p{L}\p{N}\s-]/gu, ' ').split(/\s+/).filter(w => w.length >= 2);
@@ -722,18 +726,18 @@ async function generateChatResponse({ text, language = 'ur', fieldContext = null
   const matched = exactAdvMatches.length ? exactAdvMatches : fallbackMatched;
   const topSource = matched[0];
 
-  // Check if farmer is reporting a crop symptom/problem for the first time without diagnostic details
+  // Check if farmer is reporting a crop symptom/problem or in 1-to-1 Voice Chat mode for the first time without diagnostic details
   const isSymptomProblem = hasImage || /yellow|peela|پیلا|rust|zang|کنگی|زنگ|spot|دھبے|blight|جھلساؤ|curl|مڑ|insect|pest|کیڑے|سفید مکھی|whitefly|sundi|سنڈی|wilt|مرجھا|rot|سڑاند|sick|بیمار|damage|نقصان/i.test(qLower);
   const priorAiAskedFollowup = (history || []).some(m => m.sender === 'ai' && m.awaiting_followup);
   const alreadyHasRichContext = /(days|دن|week|ہفتے|patches|ٹکڑی|whole field|پورے کھیت|urea|یوریا|irrigat|پانی لگایا)/i.test(qLower) && q.split(/\s+/).length >= 12;
 
-  if (isSymptomProblem && !priorAiAskedFollowup && !alreadyHasRichContext) {
+  if ((voiceChatMode || isSymptomProblem) && !priorAiAskedFollowup && !alreadyHasRichContext && q.split(/\s+/).length < 18) {
     const qUr = hasImage
-      ? 'تصویر موصول ہو گئی ہے۔ درست مشورہ دینے سے پہلے براہ کرم ان 3 مختصر سوالات کے جواب بول کر یا لکھ کر دیں: 1) یہ مسئلہ کتنے دن سے ہے؟ 2) کیا یہ پورے کھیت میں ہے یا صرف کچھ ٹکڑیوں میں؟ 3) آخری بار پانی اور کوئی کھاد (مثلاً یوریا) کب دی تھی؟'
-      : 'میں آپ کی فصل کی بہتر رہنمائی کرنا چاہتا ہوں۔ حتمی مشورہ دینے سے پہلے براہ کرم ان 3 مختصر سوالات کے جواب بولیں یا لکھیں: 1) یہ علامت کتنے دن سے نظر آ رہی ہے؟ 2) کیا یہ پورے کھیت میں ہے یا صرف کچھ حصوں میں؟ 3) آخری بار پانی اور کھاد (یوریا/ڈی اے پی) کب استعمال کی؟';
+      ? 'تصویر مل گئی ہے۔ بہتر مشورہ دینے سے پہلے 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے نظر آ رہا ہے، اور آخری بار پانی یا کھاد کب دی تھی؟'
+      : 'ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟';
     const qEn = hasImage
-      ? 'I received your crop photo. Before giving a recommendation, please answer 3 quick questions by voice or text: 1) How many days has this appeared? 2) Is it in scattered patches or across the whole field? 3) When did you last irrigate or apply fertilizer?'
-      : 'To give you accurate advice rather than guessing, please answer 3 quick questions by voice or text: 1) How many days have you seen this issue? 2) Is it in scattered patches or the whole field? 3) When did you last water or apply fertilizer?';
+      ? 'I see your photo! Before giving detailed advice, could you share 2 quick details: how many days has this appeared, and when did you last water or fertilize?'
+      : 'I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?';
 
     return {
       language: respondUr ? 'ur' : 'en',
@@ -743,36 +747,12 @@ async function generateChatResponse({ text, language = 'ur', fieldContext = null
       text_ur: qUr,
       text_en: qEn,
       follow_up_questions: [
-        { ur: '1. یہ مسئلہ کتنے دن سے ہے؟ (مثلاً 3–4 دن یا ایک ہفتہ)', en: '1. How many days has this issue been visible? (e.g., 3–4 days or a week)' },
-        { ur: '2. کیا یہ صرف کچھ حصوں میں ہے یا پورے کھیت میں؟', en: '2. Is it only in patches or spread across the whole field?' },
-        { ur: '3. آخری بار پانی اور کوئی کھاد/سپرے کب دیا؟', en: '3. When did you last irrigate or apply fertilizer/spray?' }
+        { ur: 'یہ مسئلہ کتنے دن سے ہے؟', en: 'How many days has this appeared?' },
+        { ur: 'آخری بار پانی یا کھاد کب دی؟', en: 'When did you last water or apply fertilizer?' }
       ],
-      quick_replies_ur: [
-        '4 دن سے صرف کچھ حصوں میں ہے، 7 دن پہلے پانی اور یوریا دی تھی',
-        'ایک ہفتے سے پورے کھیت میں پیلا پن ہے، بارش کے بعد مٹی گیلی ہے',
-        '2 دن سے پتے مڑ رہے ہیں اور نیچے چھوٹے سفید کیڑے ہیں'
-      ],
-      quick_replies_en: [
-        '4 days in scattered patches; watered and applied Urea 7 days ago',
-        'Over a week across whole field; soil is very wet after rain',
-        '2 days of leaf curling with tiny white insects underneath'
-      ],
-      structured: {
-        possible_causes_ur: 'صرف ابتدائی علامت سے حتمی وجہ طے نہیں کی جا سکتی؛ آپ کے جوابات سے بیماری، کیڑے اور غذائی/پانی کے دباؤ میں درست فرق واضح ہوگا۔',
-        possible_causes_en: 'Initial symptoms alone can overlap across disease, pests, and moisture/nutrient stress; your answers narrow this down safely.',
-        next_steps_ur: [
-          'اوپر دیے گئے 3 سوالات کا مختصر جواب بول کر یا ٹائپ کر کے بھیجیں۔',
-          'ممکن ہو تو متاثرہ پتے کی قریب سے تصویر بھی کیمرہ بٹن سے بھیجیں۔'
-        ],
-        next_steps_en: [
-          'Reply briefly by voice or text to the 3 questions above.',
-          'Optionally capture a close-up leaf photo using the camera button.'
-        ],
-        precaution_ur: 'درست تشخیص سے پہلے اندازے سے کوئی زہر یا اضافی کھاد استعمال نہ کریں۔',
-        precaution_en: 'Avoid applying chemicals or extra fertilizer by guesswork before completing these quick checks.',
-        uncertainty_ur: 'یہ معلوماتی تشخیصی مرحلہ ہے؛ آپ کے جوابات کے فوراً بعد مکمل سفارشات دی جائیں گی۔',
-        uncertainty_en: 'Diagnostic gathering step — full recommendations will follow immediately once you reply.'
-      },
+      quick_replies_ur: null,
+      quick_replies_en: null,
+      structured: null,
       sources: matched.map(s => ({ id: s.id, title_ur: s.title_ur, title_en: s.title_en, publisher: s.publisher, region: s.region })),
       provider: 'farmer-ai-interactive-qa'
     };
@@ -786,40 +766,31 @@ async function generateChatResponse({ text, language = 'ur', fieldContext = null
         .map(m => `${m.sender === 'farmer' ? 'Farmer' : 'Advisor'}: ${m.text_ur || m.text_en || ''}`)
         .join('\n');
       const sysPrompt = `${VISION_SAFETY_RULES}
-You are responding in Farmer AI's Voice & Chat Advisor.
-Active field telemetry: ${fieldContext ? JSON.stringify({
-        name_en: fieldContext.name_en,
-        name_ur: fieldContext.name_ur,
-        crop_en: fieldContext.crop_en,
-        growth_stage_en: fieldContext.growth_stage_en,
-        soil_moisture_pct: fieldContext.soil_moisture,
-        soil_ph: fieldContext.soil_ph,
-        district: fieldContext.district_en
-      }) : 'None'}.
+You are responding in Farmer AI's clean conversational Voice & Chat Advisor.
+Keep responses natural, warm, concise, and easy for farmers to read or listen to (no bulky templates or repetitive disclaimers).
+If an image is attached, identify what plant/leaf/flower/crop is visible, state whether it looks healthy or affected, and give clear practical steps.
 Approved Pakistan/Punjab agricultural sources: ${JSON.stringify(matched.slice(0, 2).map(s => ({
         title_en: s.title_en,
         guidance_en: s.guidance_en,
-        precautions_en: s.precautions_en,
-        escalation_en: s.escalation_en
+        precautions_en: s.precautions_en
       })))}.`;
 
-      const userPrompt = `${recentHistory ? `Recent conversation:\n${recentHistory}\n\n` : ''}Farmer's new question: "${q}"
-Return JSON only with both Urdu script (*_ur) and English (*_en) fields so bilingual switching works seamlessly:
+      const userPrompt = `${recentHistory ? `Recent conversation:\n${recentHistory}\n\n` : ''}Farmer's new message: "${q}"${hasImage ? ' (Photo attached)' : ''}
+Return JSON only with both Urdu script (*_ur) and English (*_en) fields:
 {
-  "text_ur": "Direct, practical 2-3 sentence answer in simple Urdu script (include 1 brief clarifying question if key context is missing)",
-  "text_en": "Direct, practical 2-3 sentence answer in clear farmer-friendly English",
+  "text_ur": "Natural, concise 2-4 sentence conversational answer in simple Urdu script",
+  "text_en": "Natural, concise 2-4 sentence conversational answer in clear farmer-friendly English",
   "structured": {
-    "possible_causes_ur": "1 sentence explanation in Urdu",
-    "possible_causes_en": "1 sentence explanation in English",
-    "next_steps_ur": ["Step 1 in Urdu", "Step 2 in Urdu", "Step 3 in Urdu"],
-    "next_steps_en": ["Step 1 in English", "Step 2 in English", "Step 3 in English"],
-    "precaution_ur": "Chemical/field safety precaution in Urdu (no invented dosages or off-label mixing)",
-    "precaution_en": "Chemical/field safety precaution in English",
-    "uncertainty_ur": "Honest uncertainty or when to consult local agricultural extension in Urdu",
-    "uncertainty_en": "Honest uncertainty or when to consult local agricultural extension in English"
+    "next_steps_ur": ["Concise practical step 1 in Urdu", "Concise practical step 2 in Urdu"],
+    "next_steps_en": ["Concise practical step 1 in English", "Concise practical step 2 in English"],
+    "precaution_ur": "One brief safety note in Urdu if relevant, else empty string",
+    "precaution_en": "One brief safety note in English if relevant, else empty string"
   }
 }`;
-      const { text: rawJson, model } = await callGemini([{ text: userPrompt }], sysPrompt, { json: true, timeoutMs: 45000 });
+      const parts = [{ text: userPrompt }];
+      const img = imagePath ? imagePart(imagePath, mimeType || 'image/jpeg') : null;
+      if (img) parts.push(img);
+      const { text: rawJson, model } = await callGemini(parts, sysPrompt, { json: true, timeoutMs: 45000 });
       const parsed = extractJson(rawJson);
       if (parsed && (parsed.text_ur || parsed.text_en)) {
         return {

@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "name": "PlantVillage Plant Disease Dataset (Open Research Reference)",
+      "scope": "Crop and leaf disease visual symptoms across field crops, fruits, and vegetables",
+      "usage_note": "Use for symptom pattern comparison alongside visual photo inspection."
+    },
+    {
+      "name": "CGIAR / FAO Crop Pest & Disease Advisory Reference",
+      "scope": "Integrated pest management (IPM), soil/water balance, and extension precautions",
+      "usage_note": "Use for safe cultural, biological, and extension-guided management principles."
+    }
+  ]
+}
