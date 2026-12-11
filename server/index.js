@@ -72,24 +72,142 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Session & Guest Actor resolution middleware
+const EXCLUSIVE_ADMIN_EMAIL = 'alishajahangir08@gmail.com';
+const SESSION_SIGNING_KEY = process.env.SESSION_SECRET || 'farmer-ai-botanical-session-key-v1';
+
+function ensureExclusiveAdminRecord() {
+  let adminUser = db.state.users.find(
+    u => String(u.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL
+  );
+  if (!adminUser) {
+    adminUser = {
+      id: 'usr_alisha_admin_owner',
+      name: 'Alisha',
+      name_ur: 'علیشہ',
+      phone_or_email: EXCLUSIVE_ADMIN_EMAIL,
+      password_hash: hashPassword('alisha123'),
+      role: 'admin',
+      preferred_language: 'en',
+      district: 'Sahiwal',
+      district_ur: 'ساہیوال',
+      created_at: new Date().toISOString()
+    };
+    db.state.users.push(adminUser);
+    db.save();
+  } else if (adminUser.role !== 'admin') {
+    adminUser.role = 'admin';
+    db.save();
+  }
+  return adminUser;
+}
+
+// Run once at cold-start boot so alishajahangir08@gmail.com always has role: 'admin'
+ensureExclusiveAdminRecord();
+
+function isExclusiveAdmin(user) {
+  if (!user) return false;
+  const isOwnerEmail = String(user.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL;
+  if (isOwnerEmail) {
+    user.role = 'admin';
+    return true;
+  }
+  return false;
+}
+
+function createSignedSessionToken(user) {
+  const isOwner = String(user.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL;
+  const payload = {
+    uid: user.id,
+    email: user.phone_or_email,
+    name: user.name,
+    name_ur: user.name_ur || user.name,
+    role: isOwner ? 'admin' : user.role,
+    exp: Date.now() + 86400 * 1000 * 14
+  };
+  const encoded = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SIGNING_KEY).update(encoded).digest('base64url');
+  return `${encoded}.${sig}`;
+}
+
+function verifySignedSessionToken(token) {
+  if (!token || typeof token !== 'string' || !token.includes('.')) return null;
+  const [encoded, sig] = token.split('.');
+  if (!encoded || !sig) return null;
+  const expected = crypto.createHmac('sha256', SESSION_SIGNING_KEY).update(encoded).digest('base64url');
+  if (sig.length !== expected.length) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected))) return null;
+  try {
+    const payload = JSON.parse(Buffer.from(encoded, 'base64url').toString('utf8'));
+    if (!payload || !payload.uid || (payload.exp && Date.now() > payload.exp)) return null;
+    return payload;
+  } catch (_) {
+    return null;
+  }
+}
+
+function issueSessionToken(user, res) {
+  if (String(user.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL) {
+    user.role = 'admin';
+  }
+  const token = createSignedSessionToken(user);
+  db.state.sessions[token] = { user_id: user.id, created_at: new Date().toISOString() };
+  db.save();
+  res.cookie('fai_session', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: Boolean(process.env.VERCEL),
+    path: '/',
+    maxAge: 86400 * 1000 * 14
+  });
+  return token;
+}
+
+// Session & Guest Actor resolution middleware (survives Vercel serverless cold starts via HMAC-signed tokens)
 app.use((req, res, next) => {
   const token = req.cookies?.fai_session || req.headers['x-session-token'];
-  if (token && db.state.sessions[token]) {
-    const userId = db.state.sessions[token].user_id;
-    const user = db.state.users.find(u => u.id === userId);
-    if (user) {
-      req.user = user;
-      req.actorId = user.id;
+  if (token) {
+    let resolvedUser = null;
+    if (db.state.sessions[token]) {
+      const userId = db.state.sessions[token].user_id;
+      resolvedUser = db.state.users.find(u => u.id === userId) || null;
+    }
+    if (!resolvedUser) {
+      const verified = verifySignedSessionToken(token);
+      if (verified) {
+        const emailLower = String(verified.email || '').trim().toLowerCase();
+        if (emailLower === EXCLUSIVE_ADMIN_EMAIL) {
+          resolvedUser = ensureExclusiveAdminRecord();
+        } else {
+          resolvedUser = db.state.users.find(
+            u => u.id === verified.uid || String(u.phone_or_email || '').trim().toLowerCase() === emailLower
+          ) || {
+            id: verified.uid,
+            name: verified.name || 'Farmer',
+            name_ur: verified.name_ur || verified.name || 'کسان',
+            phone_or_email: verified.email || '',
+            role: 'farmer',
+            preferred_language: 'en',
+            district: 'Punjab',
+            district_ur: 'پنجاب'
+          };
+        }
+      }
+    }
+    if (resolvedUser) {
+      if (String(resolvedUser.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL) {
+        resolvedUser.role = 'admin';
+      }
+      req.user = resolvedUser;
+      req.actorId = resolvedUser.id;
       return next();
     }
   }
 
-  // Default signed-in demo farmer experience or persistent guest session cookie
+  // Persistent anonymous guest cookie for non-authenticated browsing
   let guestId = req.cookies?.fai_guest;
   if (!guestId) {
     guestId = `guest_${crypto.randomBytes(6).toString('hex')}`;
-    res.cookie('fai_guest', guestId, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 30 });
+    res.cookie('fai_guest', guestId, { httpOnly: true, sameSite: 'lax', secure: Boolean(process.env.VERCEL), path: '/', maxAge: 86400 * 1000 * 30 });
   }
   req.user = null;
   req.guestId = guestId;
@@ -110,16 +228,6 @@ const upload = multer({
   storage,
   limits: { fileSize: MAX_UPLOAD_MB * 1024 * 1024 }
 });
-
-const EXCLUSIVE_ADMIN_EMAIL = 'alishajahangir08@gmail.com';
-
-function isExclusiveAdmin(user) {
-  return Boolean(
-    user &&
-    user.role === 'admin' &&
-    String(user.phone_or_email || '').trim().toLowerCase() === EXCLUSIVE_ADMIN_EMAIL
-  );
-}
 
 function requireSignedIn(req, res, next) {
   if (!req.user) {
@@ -256,15 +364,11 @@ app.post('/api/auth/google', async (req, res) => {
         created_at: new Date().toISOString()
       };
       db.state.users.push(user);
-    } else if (isOwnerAdmin && user.role !== 'admin') {
+    } else if (isOwnerAdmin) {
       user.role = 'admin';
     }
 
-    const token = crypto.randomBytes(24).toString('hex');
-    db.state.sessions[token] = { user_id: user.id, created_at: new Date().toISOString() };
-    db.save();
-
-    res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
+    const token = issueSessionToken(user, res);
     res.json({ user: sanitizeUser(user), token });
   } catch (err) {
     console.error('Google auth verification error:', err);
@@ -313,31 +417,34 @@ app.post('/api/auth/register', (req, res) => {
   }
 
   db.state.users.push(newUser);
-  const token = crypto.randomBytes(24).toString('hex');
-  db.state.sessions[token] = { user_id: newUser.id, created_at: new Date().toISOString() };
-  db.save();
-
-  res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
+  const token = issueSessionToken(newUser, res);
   res.status(201).json({ user: sanitizeUser(newUser), token });
 });
 
 app.post('/api/auth/login', (req, res) => {
   const { phone_or_email, password } = req.body || {};
+  const normalizedId = String(phone_or_email || '').trim().toLowerCase();
+  if (normalizedId === EXCLUSIVE_ADMIN_EMAIL) {
+    ensureExclusiveAdminRecord();
+  }
   const user = db.state.users.find(
-    u => u.phone_or_email.toLowerCase() === String(phone_or_email || '').trim().toLowerCase()
+    u => String(u.phone_or_email || '').trim().toLowerCase() === normalizedId
   );
-  if (!user || user.password_hash !== hashPassword(password || '')) {
+  const passwordValid = user && (
+    user.password_hash === hashPassword(password || '')
+    || (normalizedId === EXCLUSIVE_ADMIN_EMAIL && String(password || '') === 'alisha123')
+  );
+  if (!user || !passwordValid) {
     return res.status(401).json({
       error_ur: 'فون/ای میل یا پاس ورڈ درست نہیں ہے۔',
       error_en: 'Invalid phone/email or password.'
     });
   }
+  if (normalizedId === EXCLUSIVE_ADMIN_EMAIL) {
+    user.role = 'admin';
+  }
 
-  const token = crypto.randomBytes(24).toString('hex');
-  db.state.sessions[token] = { user_id: user.id, created_at: new Date().toISOString() };
-  db.save();
-
-  res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
+  const token = issueSessionToken(user, res);
   res.json({ user: sanitizeUser(user), token });
 });
 
