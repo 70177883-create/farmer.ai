@@ -1,6 +1,6 @@
 # Farmer AI — Bilingual AI Farmer Voice Advisor & Smart Farming Platform
 
-Full-stack **Node.js + Express** web application implementing the **Farmer AI — Botanical Intelligence** design system (`farmer_ai_design_system.md`), the four Stitch UI workspaces, and the complete **AI Farmer Voice Advisor Project Specification** (`AI_Farmer_Voice_Advisor_Project_Specification.pdf`).
+Full-stack **Node.js + Express** web application implementing the **Farmer AI — Botanical Intelligence** design system (`farmer_ai_design_system.md`), the four Stitch UI workspaces, and the complete **AI Farmer Voice Advisor Project Specification** (`AI_Farmer_Voice_Advisor_Project_Specification.pdf`). 
 
 ## Key Capabilities
 
