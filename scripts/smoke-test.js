@@ -44,6 +44,10 @@ async function run() {
   assert(html.includes('data-i18n="auth_modal_title"'), 'Account modal must use strict single-language data-i18n');
   assert(!html.includes('1-Click Local Role Switcher'), '1-Click Local Role Switcher must be completely removed');
   assert(!html.includes('switchDemoRole'), 'switchDemoRole must be completely removed from HTML');
+  assert(!html.includes('loginAsGuestFarmer') && !html.includes('reg-district'), 'Guest button and District registration input must be removed');
+
+  const i18nJs = await (await fetch(`${BASE}/js/i18n.js`)).text();
+  assert(i18nJs.includes("auth_login_heading: 'Admin Sign In'"), 'Sign In section must be labeled "Admin Sign In"');
 
   const appJs = await (await fetch(`${BASE}/js/app.js`)).text();
   assert(!appJs.includes('switchDemoRole'), 'switchDemoRole must be completely removed from app.js');
@@ -216,12 +220,19 @@ async function run() {
   assert.strictEqual(ownerAdminOv.status, 200, 'Exclusive Admin must receive 200 on /api/admin/overview');
 
   const guestLogin = await fetch(`${BASE}/api/auth/guest`, { method: 'POST' });
-  assert.strictEqual(guestLogin.status, 200, 'Guest / Test Farmer login must work');
-  const guestData = await guestLogin.json();
-  assert.strictEqual(guestData.user.role, 'farmer', 'Guest / Test Farmer must strictly receive role "farmer"');
-  assert.strictEqual(guestData.user.is_exclusive_admin, false);
-  const guestAdminTry = await fetch(`${BASE}/api/admin/overview`, { headers: { 'x-session-token': guestData.token } });
-  assert.strictEqual(guestAdminTry.status, 403, 'Guest / Test Farmer must receive 403 on /api/admin/overview');
+  assert.strictEqual(guestLogin.status, 403, 'Guest demo login must be disabled (403)');
+
+  const savedFarmerLogin = await fetch(`${BASE}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone_or_email: 'alishaspam08@gmail.com', password: 'alisha' })
+  });
+  assert.strictEqual(savedFarmerLogin.status, 200, 'Saved farmer account (alishaspam08@gmail.com / alisha) must log in cleanly');
+  const savedFarmerData = await savedFarmerLogin.json();
+  assert.strictEqual(savedFarmerData.user.role, 'farmer', 'alishaspam08@gmail.com must strictly have role "farmer"');
+  assert.strictEqual(savedFarmerData.user.is_exclusive_admin, false);
+  const savedFarmerAdminTry = await fetch(`${BASE}/api/admin/overview`, { headers: { 'x-session-token': savedFarmerData.token } });
+  assert.strictEqual(savedFarmerAdminTry.status, 403, 'Saved farmer account must receive 403 on /api/admin/overview');
 
   const otherAdminLogin = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',

@@ -189,22 +189,12 @@ app.get('/api/auth/me', (req, res) => {
   });
 });
 
-// Guest / Test Farmer login (strictly standard farmer role, never admin/expert)
+// Guest demo login is disabled — users sign in with their account, Google, or create a Farmer account
 app.post('/api/auth/guest', (_req, res) => {
-  const testFarmer = db.state.users.find(u => u.id === 'usr_tariq_01' || u.phone_or_email === '0300-4128901')
-    || db.state.users.find(u => u.role === 'farmer');
-  if (!testFarmer) {
-    return res.status(404).json({
-      error_ur: 'ٹیسٹ کسان اکاؤنٹ دستیاب نہیں۔ براہ کرم نیا اکاؤنٹ بنائیں۔',
-      error_en: 'Test farmer account not available. Please create an account.'
-    });
-  }
-  const token = crypto.randomBytes(24).toString('hex');
-  db.state.sessions[token] = { user_id: testFarmer.id, created_at: new Date().toISOString() };
-  db.save();
-
-  res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
-  res.json({ user: sanitizeUser(testFarmer), token });
+  return res.status(403).json({
+    error_ur: 'مہمان لاگ ان بند ہے۔ براہ کرم اپنا کسان اکاؤنٹ بنائیں یا لاگ ان کریں۔',
+    error_en: 'Guest login is disabled. Please sign in or create a Farmer account.'
+  });
 });
 
 // Verify Google Identity Services ID token & sign in (admin role ONLY for alishajahangir08@gmail.com)

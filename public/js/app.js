@@ -16,6 +16,8 @@ const state = {
   adminData: null,
   cameraTarget: 'chat', // 'chat' | 'diagnostics'
   cameraStream: null,
+  cameraPermissionGranted: false,
+  micStream: null,
   user: null,
   dashboard: null,
   activeFieldId: 'fld_wheat_a1',
@@ -476,25 +478,6 @@ async function handleGoogleCredentialResponse(response) {
   }
 }
 
-async function loginAsGuestFarmer() {
-  try {
-    const res = await fetch('/api/auth/guest', { method: 'POST' });
-    const data = await res.json();
-    if (!res.ok) {
-      return showToast(data.error_ur, data.error_en, 'error');
-    }
-    state.user = data.user;
-    updateHeaderUserUI();
-    closeAuthModal();
-    await fetchDashboard();
-    await fetchConversations();
-    navigateTo('overview');
-    showToast('بطور ٹیسٹ کسان لاگ ان ہو گئے!', 'Signed in as Guest / Test Farmer!');
-  } catch (err) {
-    showToast('لاگ ان میں خرابی پیش آئی۔', 'Unable to start guest session.', 'error');
-  }
-}
-
 async function handleLoginSubmit(e) {
   e.preventDefault();
   const phone_or_email = document.getElementById('login-id').value;
@@ -522,7 +505,6 @@ async function handleRegisterSubmit(e) {
   const payload = {
     name: document.getElementById('reg-name').value,
     phone_or_email: document.getElementById('reg-id').value,
-    district: document.getElementById('reg-district').value,
     password: document.getElementById('reg-pw').value,
     preferred_language: state.lang
   };
@@ -544,7 +526,21 @@ async function handleRegisterSubmit(e) {
   showToast('اکاؤنٹ بن گیا اور آپ لاگ ان ہیں!', 'Account created and signed in!');
 }
 
+function releaseMicStream() {
+  if (state.micStream) {
+    state.micStream.getTracks().forEach(tr => tr.stop());
+    state.micStream = null;
+  }
+}
+
+window.addEventListener('beforeunload', () => {
+  releaseMicStream();
+  closeLiveCamera();
+});
+
 async function logoutAccount() {
+  releaseMicStream();
+  closeLiveCamera();
   await fetch('/api/auth/logout', { method: 'POST' });
   state.user = null;
   state.messages = [];
@@ -1044,30 +1040,41 @@ function speakAdvisoryText(text, forceLang = '', opts = {}) {
 
 async function openLiveCamera(target = 'chat') {
   if (!state.user) {
-    showToast('کیمرہ سے تصویر لینے کے لیے پہلے لاگ ان کریں۔', 'Please sign in first to capture and analyze crop photos.');
     openAuthModal();
     return;
   }
   state.cameraTarget = target;
-  const isMobile = window.matchMedia('(max-width: 768px)').matches || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
-  if (isMobile) {
+  // Prefer native rear-camera capture on phones/tablets/touch devices (zero browser WebRTC camera permission dialog!)
+  const isMobileOrTouch = window.matchMedia('(max-width: 1024px)').matches
+    || ('ontouchstart' in window && navigator.maxTouchPoints > 0)
+    || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  if (isMobileOrTouch || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     document.getElementById('mobile-camera-input')?.click();
     return;
   }
-  // Desktop / Laptop: open clean live webcam preview modal
+
+  // Desktop fallback: check permission state if supported so denied devices open file picker seamlessly without error popups
+  if (!state.cameraPermissionGranted && navigator.permissions && navigator.permissions.query) {
+    try {
+      const perm = await navigator.permissions.query({ name: 'camera' });
+      if (perm.state === 'denied') {
+        document.getElementById('mobile-camera-input')?.click();
+        return;
+      }
+      if (perm.state === 'granted') state.cameraPermissionGranted = true;
+    } catch (_) {}
+  }
+
   const modal = document.getElementById('camera-modal');
   const video = document.getElementById('camera-video-preview');
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+    state.cameraPermissionGranted = true;
     state.cameraStream = stream;
     if (video) video.srcObject = stream;
     modal?.classList.remove('hidden');
   } catch (err) {
-    showToast(
-      'ویب کیمرہ دستیاب نہیں یا اجازت نہیں ملی — آپ فائل سے تصویر منتخب کر سکتے ہیں۔',
-      'Live webcam unavailable or permission denied — opening photo selector instead.',
-      'error'
-    );
+    // Seamless fallback to native file/camera selector without intrusive error dialog
     document.getElementById('mobile-camera-input')?.click();
   }
 }
@@ -1189,13 +1196,18 @@ async function startVoiceRecording() {
     } catch (_) {}
   }
 
-  // 2. Request Microphone stream for audio recording & timer
+  // 2. Request Microphone stream ONCE per session and reuse it across recordings (avoids repeated permission prompts)
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const mr = new MediaRecorder(stream);
+    const hasLiveStream = state.micStream && state.micStream.getAudioTracks().some(t => t.readyState === 'live');
+    if (!hasLiveStream) {
+      state.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
+    state.micStream.getAudioTracks().forEach(t => { t.enabled = true; });
+    const mr = new MediaRecorder(state.micStream);
     mr.ondataavailable = e => { if (e.data && e.data.size > 0) state.audioChunks.push(e.data); };
     mr.onstop = async () => {
-      stream.getTracks().forEach(tr => tr.stop());
+      // Mute tracks while idle rather than tearing down the granted stream so browser does not re-prompt
+      if (state.micStream) state.micStream.getAudioTracks().forEach(t => { t.enabled = false; });
       if (state.cancelledRecording) return;
       await processRecordedVoiceBlob();
     };

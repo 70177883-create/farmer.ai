@@ -1011,21 +1011,15 @@
         </button>
       </div>
 
-      <!-- Continue with Google + Continue as Guest / Test Farmer -->
-      <div id="auth-quick-options" class="flex flex-col gap-3">
-        <div id="google-signin-wrap" class="hidden flex flex-col items-center gap-2">
-          <div id="google-signin-btn" class="w-full flex justify-center"></div>
-        </div>
-        <button type="button" onclick="loginAsGuestFarmer()" class="mobile-tap w-full rounded-full botanical-surface-high text-botanical-main py-2.5 px-4 text-xs font-semibold hover:border-brand-leaf inline-flex items-center justify-center gap-2">
-          <span class="material-symbols-outlined text-base text-botanical-primary">person</span>
-          <span data-i18n="auth_guest_btn">بطور مہمان / ٹیسٹ کسان جاری رکھیں</span>
-        </button>
+      <!-- Continue with Google -->
+      <div id="google-signin-wrap" class="hidden flex flex-col items-center gap-2">
+        <div id="google-signin-btn" class="w-full flex justify-center"></div>
       </div>
 
-      <!-- Sign In / Create Farmer Account Forms -->
+      <!-- Admin Sign In / Create Farmer Account Forms -->
       <div id="auth-forms-section" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <form onsubmit="handleLoginSubmit(event)" class="rounded-xl botanical-card-low p-4 flex flex-col gap-2.5">
-          <h3 class="font-headline text-sm font-semibold text-botanical-main" data-i18n="auth_login_heading">لاگ ان</h3>
+          <h3 class="font-headline text-sm font-semibold text-botanical-main" data-i18n="auth_login_heading">ایڈمن لاگ ان</h3>
           <input id="login-id" type="text" data-i18n-placeholder="auth_login_id_ph" placeholder="فون نمبر یا ای میل درج کریں" required class="rounded-lg botanical-input text-xs px-3 py-2">
           <input id="login-pw" type="password" data-i18n-placeholder="auth_login_pw_ph" placeholder="پاس ورڈ درج کریں" required class="rounded-lg botanical-input text-xs px-3 py-2">
           <button type="submit" class="rounded-full botanical-btn-primary py-2 text-xs" data-i18n="auth_login_btn">لاگ ان کریں</button>
@@ -1035,7 +1029,6 @@
           <h3 class="font-headline text-sm font-semibold text-botanical-main" data-i18n="auth_reg_heading">نیا کسان اکاؤنٹ</h3>
           <input id="reg-name" type="text" data-i18n-placeholder="auth_reg_name_ph" placeholder="پورا نام" required class="rounded-lg botanical-input text-xs px-3 py-2">
           <input id="reg-id" type="text" data-i18n-placeholder="auth_reg_id_ph" placeholder="فون نمبر یا ای میل" required class="rounded-lg botanical-input text-xs px-3 py-2">
-          <input id="reg-district" type="text" data-i18n-placeholder="auth_reg_district_ph" placeholder="ضلع (مثلاً ساہیوال، فیصل آباد)" class="rounded-lg botanical-input text-xs px-3 py-2">
           <input id="reg-pw" type="password" data-i18n-placeholder="auth_reg_pw_ph" placeholder="پاس ورڈ (کم از کم 4 حروف)" required class="rounded-lg botanical-input text-xs px-3 py-2">
           <button type="submit" class="rounded-full botanical-pill-active py-2 text-xs" data-i18n="auth_reg_btn">اکاؤنٹ بنائیں</button>
         </form>

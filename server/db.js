@@ -505,6 +505,30 @@ class Database {
               migrated = true;
             }
           }
+          // Ensure saved farmer account alishaspam08@gmail.com exists cleanly with password "alisha" & role "farmer" (preserving existing id & history)
+          const spamFarmer = this.state.users.find(u => String(u.phone_or_email || '').toLowerCase() === 'alishaspam08@gmail.com');
+          const expectedSpamHash = hashPassword('alisha');
+          if (!spamFarmer) {
+            this.state.users.push({
+              id: 'usr_alisha_farmer_01',
+              name: 'Alisha',
+              name_ur: 'علیشہ',
+              phone_or_email: 'alishaspam08@gmail.com',
+              password_hash: expectedSpamHash,
+              role: 'farmer',
+              preferred_language: 'en',
+              district: 'Punjab',
+              district_ur: 'پنجاب',
+              created_at: new Date().toISOString()
+            });
+            migrated = true;
+          } else {
+            if (spamFarmer.password_hash !== expectedSpamHash || spamFarmer.role !== 'farmer') {
+              spamFarmer.password_hash = expectedSpamHash;
+              spamFarmer.role = 'farmer';
+              migrated = true;
+            }
+          }
         }
         if (migrated) this.save();
       } catch (err) {
