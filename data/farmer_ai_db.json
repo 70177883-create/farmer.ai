@@ -145,6 +145,22 @@
     "313aee062d6a025723f7252714e07ce6edbc2fe285f389e6": {
       "user_id": "usr_admin_01",
       "created_at": "2026-12-09T12:35:43.638Z"
+    },
+    "75726f3bf4f90af5853d13e7088905b140d0cca6f7033e8a": {
+      "user_id": "usr_mxj9s8by_bcf8b43a",
+      "created_at": "2026-12-11T17:38:38.275Z"
+    },
+    "47d7ba9acfcda7ca46021dbfe27db82921a83b5be23fb811": {
+      "user_id": "usr_mxef9gez_a036f19b",
+      "created_at": "2026-12-11T17:38:45.664Z"
+    },
+    "963007e0709e0b8fb5995f9667e723bb869df69f4f58b4c4": {
+      "user_id": "usr_tariq_01",
+      "created_at": "2026-12-11T17:38:45.692Z"
+    },
+    "784db3896be9f82d3867dd30707860621f390f856e067511": {
+      "user_id": "usr_admin_01",
+      "created_at": "2026-12-11T17:38:45.747Z"
     }
   },
   "fields": [
@@ -2291,6 +2307,188 @@
       ],
       "provider": "farmer-ai-interactive-qa",
       "created_at": "2026-12-09T12:42:08.327Z"
+    },
+    {
+      "id": "msg_mxj9s8d8_a96e909f",
+      "conversation_id": "conv_mxj9s8d8_2e399a61",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "ur",
+      "image_url": null,
+      "text_ur": "My wheat leaves have yellow spots",
+      "text_en": "My wheat leaves have yellow spots",
+      "created_at": "2026-12-11T17:38:38.300Z"
+    },
+    {
+      "id": "msg_mxj9s8dg_7a2132f1",
+      "conversation_id": "conv_mxj9s8d8_2e399a61",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_yellow_rust",
+        "adv_wheat_aphid",
+        "adv_wheat_fertilizer_chlorosis"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_yellow_rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ)",
+          "title_en": "Wheat Yellow (Stripe) & Brown Leaf Rust"
+        },
+        {
+          "id": "adv_wheat_aphid",
+          "title_ur": "گندم کا سست تیلہ (Aphid) اور حیاتیاتی تدارک",
+          "title_en": "Wheat Aphid (Sast Tela) Scouting & Bio-Control"
+        },
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-11T17:38:38.308Z"
+    },
+    {
+      "id": "msg_mxj9s8e0_3b255b5e",
+      "conversation_id": "conv_mxj9s8e0_fa591b86",
+      "sender": "farmer",
+      "input_type": "voice",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "Meri gandum ke patte peele ho rahe hain kya karoon",
+      "text_en": "Meri gandum ke patte peele ho rahe hain kya karoon",
+      "created_at": "2026-12-11T17:38:38.328Z"
+    },
+    {
+      "id": "msg_mxj9sdyj_184abf37",
+      "conversation_id": "conv_mxj9s8e0_fa591b86",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "ur",
+      "awaiting_followup": false,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": null,
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "السلام علیکم کسان بھائی! گندم کے پتے پیلے ہونے کی وجہ زرد کنگیری (یلو رسٹ) یا خوراک کی کمی ہو سکتی ہے۔ کھیت کا معائنہ کریں کہ کیا پتوں پر زرد پاؤڈر نما دھبے بن رہے ہیں۔",
+      "text_en": "Waalaikum Assalam farmer bhai! Yellowing of wheat leaves could be due to yellow rust or nutrient deficiency. Inspect your field to check if yellow powder-like spots are forming on the leaves.",
+      "structured": {
+        "next_steps_ur": [
+          "پتوں کو غور سے دیکھ کر چیک کریں کہ کیا زرد یا بھورے دھبے موجود ہیں۔",
+          "مزید پٹاخہ کھاد (نائٹروجن) اور آبپاشی فی الحال روک دیں اور مقامی زراعت آفیسر سے رابطہ کریں۔"
+        ],
+        "next_steps_en": [
+          "Carefully check the leaves to see if yellow or brown powdery spots are present.",
+          "Hold extra irrigation and nitrogen top-dressing temporarily, and consult your local agriculture extension officer."
+        ],
+        "precaution_ur": "بغیر تصدیق کے اندھا دھند سپرے ہرگز نہ کریں اور پروڈکٹ کے لیبل پر دی گئی ہدایات پر عمل کریں۔",
+        "precaution_en": "Never spray blindly without confirmation and always follow the product label instructions."
+      },
+      "source_refs": [
+        "adv_wheat_yellow_rust",
+        "adv_wheat_aphid",
+        "adv_wheat_irrigation"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_yellow_rust",
+          "title_ur": "گندم کی زرد اور بھوری کنگی (زنگ)",
+          "title_en": "Wheat Yellow (Stripe) & Brown Leaf Rust"
+        },
+        {
+          "id": "adv_wheat_aphid",
+          "title_ur": "گندم کا سست تیلہ (Aphid) اور حیاتیاتی تدارک",
+          "title_en": "Wheat Aphid (Sast Tela) Scouting & Bio-Control"
+        },
+        {
+          "id": "adv_wheat_irrigation",
+          "title_ur": "گندم کے اہم مراحل پر آبپاشی اور بارش کے مطابق منصوبہ بندی",
+          "title_en": "Wheat Critical Irrigation Stages & Rain-Aware Watering"
+        }
+      ],
+      "provider": "gemini:gemini-3.5-flash-lite",
+      "created_at": "2026-12-11T17:38:45.547Z"
+    },
+    {
+      "id": "msg_mxj9sdz3_565a8d5e",
+      "conversation_id": "conv_mxj9sdz3_ecf6d26b",
+      "sender": "farmer",
+      "input_type": "text",
+      "language": "en",
+      "image_url": null,
+      "text_ur": "My dragonfruit vines in Multan have weird curling tips",
+      "text_en": "My dragonfruit vines in Multan have weird curling tips",
+      "created_at": "2026-12-11T17:38:45.567Z"
+    },
+    {
+      "id": "msg_mxj9sdz5_8c574fe6",
+      "conversation_id": "conv_mxj9sdz3_ecf6d26b",
+      "sender": "ai",
+      "input_type": "advisory",
+      "language": "en",
+      "awaiting_followup": true,
+      "guidance_badge_ur": "تصدیق شدہ ڈیٹابیس ریکارڈ",
+      "guidance_badge_en": "Verified Database Record",
+      "follow_up_questions": [
+        {
+          "ur": "یہ مسئلہ کتنے دن سے ہے؟",
+          "en": "How many days has this appeared?"
+        },
+        {
+          "ur": "آخری بار پانی یا کھاد کب دی؟",
+          "en": "When did you last water or apply fertilizer?"
+        }
+      ],
+      "quick_replies_ur": null,
+      "quick_replies_en": null,
+      "text_ur": "ضرور! درست مشورہ دینے سے پہلے بس 2 مختصر باتیں بتا دیں: یہ مسئلہ کتنے دن سے ہے، اور کیا یہ کچھ حصوں میں ہے یا پورے کھیت میں؟",
+      "text_en": "I would be glad to help! Just 2 quick questions first: how long have you noticed this, and is it in a few spots or across the whole field?",
+      "structured": null,
+      "source_refs": [
+        "adv_wheat_fertilizer_chlorosis",
+        "adv_cotton_whitefly",
+        "adv_rice_blb"
+      ],
+      "sources": [
+        {
+          "id": "adv_wheat_fertilizer_chlorosis",
+          "title_ur": "گندم کی متوازن کھاد (یوریا، ڈی اے پی، زنک) اور پتوں کا پیلا پن",
+          "title_en": "Wheat Balanced Fertilizer (Urea, DAP, Zinc) & Leaf Yellowing"
+        },
+        {
+          "id": "adv_cotton_whitefly",
+          "title_ur": "کپاس پر سفید مکھی اور پتہ مروڑ وائرس کا مربوط تدارک",
+          "title_en": "Cotton Whitefly & Leaf Curl Vector IPM"
+        },
+        {
+          "id": "adv_rice_blb",
+          "title_ur": "دھان کا جراثیمی جھلساؤ (BLB) اور زنک کی کمی (کھیرا)",
+          "title_en": "Rice Bacterial Leaf Blight (BLB) & Zinc Deficiency Distinction"
+        }
+      ],
+      "provider": "farmer-ai-interactive-qa",
+      "created_at": "2026-12-11T17:38:45.569Z"
     }
   ],
   "uploads": [
@@ -5461,9 +5659,9 @@
     }
   ],
   "metrics": {
-    "total_chat_requests": 41,
+    "total_chat_requests": 44,
     "total_voice_transcriptions": 20,
-    "total_diagnoses_started": 18,
+    "total_diagnoses_started": 19,
     "total_diagnoses_completed": 12,
     "total_errors": 1
   },

@@ -25,9 +25,21 @@ async function run() {
   assert(!html.includes('voice-field-summary'), 'Active Field Context telemetry clutter must be removed from Voice & Chat');
   assert(!html.includes('soil_telemetry_title'), 'Soil Telemetry clutter must be removed from Crop Diagnosis');
   assert(html.includes('btn-voice-chat-mode') && html.includes('chat-photo-preview-bar'), '1-to-1 Voice Chat button and photo attachment preview chip must exist');
+  assert(html.includes('inline-recording-bar') && html.includes('hero-get-started-btn'), 'Inline bottom-bar voice recording and Landing Page Get Started CTA must exist');
+  assert(html.includes('accounts.google.com/gsi/client') && html.includes('google-signin-btn'), 'Google Identity Services script and Continue with Google container must exist');
+  assert(!html.includes('psychology') && !html.includes('hero-logo-full') && !html.includes('modal-logo-emblem') && !html.includes('diag-logo-emblem'), 'Extra generic AI brain icons and duplicate template logos must be removed');
   assert(html.includes('home-gallery-grid'), 'Visual showcase gallery section must exist on Home');
   const galleryRes = await (await fetch(`${BASE}/api/gallery`)).json();
   assert(Array.isArray(galleryRes.items) && galleryRes.items.length >= 1, '/api/gallery must return gallery items');
+
+  // Verify Google Auth config & validation endpoints
+  const authCfg = await (await fetch(`${BASE}/api/auth/config`)).json();
+  assert.strictEqual(authCfg.google_enabled, true, '/api/auth/config must expose Google Sign-In enabled status');
+  assert(authCfg.google_client_id && authCfg.google_client_id.includes('.apps.googleusercontent.com'), 'Valid GOOGLE_CLIENT_ID must be exposed safely');
+  const badGoogleRes = await fetch(`${BASE}/api/auth/google`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: '' })
+  });
+  assert.strictEqual(badGoogleRes.status, 400, '/api/auth/google must reject missing credentials');
   assert(html.includes('voice-auth-gate') && html.includes('diag-auth-gate'), 'Visitor auth gates must exist for Voice & Diagnosis');
   assert(html.includes('data-i18n="auth_modal_title"'), 'Account modal must use strict single-language data-i18n');
   assert(!html.includes('1-Click Local Role Switcher'), '1-Click Local Role Switcher must be completely removed');
@@ -190,7 +202,27 @@ async function run() {
   assert.strictEqual(delAccRes.status, 200, 'Temporary smoke-test account should be deleted cleanly');
   console.log('✓ Customer role ("farmer"), interactive Q&A, unmatched related-match AI fallback, diagnosis & cleanup verified');
 
-  // 7. Non-exclusive seeded admin (admin@farmerai.pk) must ALSO be denied 403!
+  // 7. Existing Admin Login (alishajahangir08@gmail.com / alisha123) + Guest/Test Login + Exclusive Admin Enforcement
+  const ownerAdminLogin = await fetch(`${BASE}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ phone_or_email: 'alishajahangir08@gmail.com', password: 'alisha123' })
+  });
+  assert.strictEqual(ownerAdminLogin.status, 200, 'Existing Admin login (alishajahangir08@gmail.com / alisha123) must work');
+  const ownerAdminData = await ownerAdminLogin.json();
+  assert.strictEqual(ownerAdminData.user.role, 'admin');
+  assert.strictEqual(ownerAdminData.user.is_exclusive_admin, true);
+  const ownerAdminOv = await fetch(`${BASE}/api/admin/overview`, { headers: { 'x-session-token': ownerAdminData.token } });
+  assert.strictEqual(ownerAdminOv.status, 200, 'Exclusive Admin must receive 200 on /api/admin/overview');
+
+  const guestLogin = await fetch(`${BASE}/api/auth/guest`, { method: 'POST' });
+  assert.strictEqual(guestLogin.status, 200, 'Guest / Test Farmer login must work');
+  const guestData = await guestLogin.json();
+  assert.strictEqual(guestData.user.role, 'farmer', 'Guest / Test Farmer must strictly receive role "farmer"');
+  assert.strictEqual(guestData.user.is_exclusive_admin, false);
+  const guestAdminTry = await fetch(`${BASE}/api/admin/overview`, { headers: { 'x-session-token': guestData.token } });
+  assert.strictEqual(guestAdminTry.status, 403, 'Guest / Test Farmer must receive 403 on /api/admin/overview');
+
   const otherAdminLogin = await fetch(`${BASE}/api/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -203,7 +235,7 @@ async function run() {
       headers: { 'x-session-token': otherAdminData.token }
     });
     assert.strictEqual(otherAdminTry.status, 403, 'Non-exclusive admin@farmerai.pk must receive 403 on /api/admin/overview');
-    console.log('✓ Exclusive Admin enforcement verified (even other admin accounts receive 403; only alishajahangir08@gmail.com is permitted)');
+    console.log('✓ Existing Admin (alishajahangir08@gmail.com / alisha123), Guest/Test Farmer, and Exclusive Admin enforcement verified');
   }
 
   console.log('\nALL FARMER AI END-TO-END VERIFICATION TESTS PASSED!');

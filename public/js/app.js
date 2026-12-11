@@ -88,16 +88,12 @@ function applyTheme(theme) {
   const icon = document.getElementById('theme-icon');
   if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
 
-  // Dynamically swap all logo assets to match dark or light botanical theme
+  // Dynamically swap header & footer logo assets to match dark or light botanical theme
   const emblemSrc = isDark ? '/assets/logo-emblem-dark.png' : '/assets/logo-emblem-light.png';
-  const fullSrc = isDark ? '/assets/logo-full-dark.png' : '/assets/logo-full-light.png';
-
-  ['header-logo-emblem', 'footer-logo-emblem', 'modal-logo-emblem', 'diag-logo-emblem'].forEach(id => {
+  ['header-logo-emblem', 'footer-logo-emblem'].forEach(id => {
     const img = document.getElementById(id);
     if (img) img.src = emblemSrc;
   });
-  const heroFull = document.getElementById('hero-logo-full');
-  if (heroFull) heroFull.src = fullSrc;
 }
 
 function toggleTheme() {
@@ -163,6 +159,14 @@ function navigateTo(view, evt = null, opts = {}) {
   if (evt && evt.preventDefault) evt.preventDefault();
   const validViews = ['home', 'overview', 'voice', 'diagnostics', 'library', 'detail', 'admin'];
   if (!validViews.includes(view)) view = 'home';
+
+  // Strict Navigation Flow: Landing Page -> Authentication -> Dashboard -> Feature Tabs
+  if (!state.user && view !== 'home') {
+    view = 'home';
+    openAuthModal();
+    showToast('ڈیش بورڈ اور زرعی سہولیات استعمال کرنے کے لیے پہلے لاگ ان کریں۔', 'Please sign in first to access the Dashboard and tools.');
+  }
+
   state.currentView = view;
 
   const urlMap = {
@@ -341,18 +345,50 @@ function updateAuthGates() {
   }
 }
 
+function handleLandingPrimaryCta() {
+  if (!state.user) {
+    openAuthModal();
+  } else {
+    navigateTo('overview');
+  }
+}
+
+function handleLandingSecondaryCta() {
+  if (!state.user) {
+    openAuthModal();
+  } else {
+    navigateTo('voice', null, { autoFocusMic: true });
+  }
+}
+
 function updateHeaderUserUI() {
   const lbl = document.getElementById('header-user-label');
   const signedActions = document.getElementById('signed-in-actions');
   const adminNavBtn = document.getElementById('nav-admin-btn');
+  const primaryTextNav = document.getElementById('primary-text-nav');
+  const mobileIconNav = document.getElementById('mobile-icon-nav');
+  const heroCtaLbl = document.getElementById('hero-cta-primary-lbl');
+  const signedIn = Boolean(state.user);
 
-  if (state.user) {
+  if (signedIn) {
     const displayName = state.lang === 'ur' ? (state.user.name_ur || state.user.name) : state.user.name;
     if (lbl) lbl.textContent = displayName;
     if (signedActions) signedActions.classList.remove('hidden');
+    if (heroCtaLbl) heroCtaLbl.textContent = t('hero_cta_dash');
   } else {
     if (lbl) lbl.textContent = t('auth_signin');
     if (signedActions) signedActions.classList.add('hidden');
+    if (heroCtaLbl) heroCtaLbl.textContent = t('hero_cta_get_started');
+  }
+
+  // Hide internal workspace tabs on Landing Page until authenticated
+  if (primaryTextNav) {
+    primaryTextNav.classList.toggle('md:flex', signedIn);
+    primaryTextNav.classList.toggle('hidden', true);
+  }
+  if (mobileIconNav) {
+    mobileIconNav.classList.toggle('flex', signedIn);
+    mobileIconNav.classList.toggle('hidden', !signedIn);
   }
 
   const isExclusiveAdmin = Boolean(state.user && state.user.is_exclusive_admin);
@@ -367,8 +403,97 @@ function updateHeaderUserUI() {
   updateAuthGates();
 }
 
-function openAuthModal() { document.getElementById('auth-modal')?.classList.remove('hidden'); }
+function openAuthModal() {
+  document.getElementById('auth-modal')?.classList.remove('hidden');
+  initGoogleSignInButton();
+}
 function closeAuthModal() { document.getElementById('auth-modal')?.classList.add('hidden'); }
+
+let googleClientIdCache = '';
+let googleBtnRendered = false;
+
+async function initGoogleSignInButton() {
+  try {
+    if (!googleClientIdCache) {
+      const res = await fetch('/api/auth/config');
+      const cfg = await res.json();
+      googleClientIdCache = cfg.google_client_id || '';
+    }
+    if (!googleClientIdCache) return;
+    const wrap = document.getElementById('google-signin-wrap');
+    const target = document.getElementById('google-signin-btn');
+    if (!wrap || !target) return;
+
+    const tryRender = (attempts = 0) => {
+      if (window.google && window.google.accounts && window.google.accounts.id) {
+        if (!googleBtnRendered) {
+          window.google.accounts.id.initialize({
+            client_id: googleClientIdCache,
+            callback: handleGoogleCredentialResponse
+          });
+          target.innerHTML = '';
+          window.google.accounts.id.renderButton(target, {
+            theme: state.theme === 'dark' ? 'filled_black' : 'outline',
+            size: 'large',
+            shape: 'pill',
+            text: 'continue_with',
+            width: 300
+          });
+          googleBtnRendered = true;
+        }
+        wrap.classList.remove('hidden');
+      } else if (attempts < 12) {
+        setTimeout(() => tryRender(attempts + 1), 250);
+      }
+    };
+    tryRender();
+  } catch (err) {
+    console.warn('Google Sign-In init notice:', err);
+  }
+}
+
+async function handleGoogleCredentialResponse(response) {
+  if (!response || !response.credential) return;
+  try {
+    const res = await fetch('/api/auth/google', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: response.credential })
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      return showToast(data.error_ur, data.error_en, 'error');
+    }
+    state.user = data.user;
+    updateHeaderUserUI();
+    closeAuthModal();
+    await fetchDashboard();
+    await fetchConversations();
+    navigateTo('overview');
+    showToast('گوگل اکاؤنٹ سے کامیابی سے لاگ ان ہو گئے!', 'Signed in with Google successfully!');
+  } catch (err) {
+    showToast('گوگل لاگ ان میں خرابی پیش آئی۔', 'Failed to complete Google Sign-In.', 'error');
+  }
+}
+
+async function loginAsGuestFarmer() {
+  try {
+    const res = await fetch('/api/auth/guest', { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) {
+      return showToast(data.error_ur, data.error_en, 'error');
+    }
+    state.user = data.user;
+    updateHeaderUserUI();
+    closeAuthModal();
+    await fetchDashboard();
+    await fetchConversations();
+    navigateTo('overview');
+    showToast('بطور ٹیسٹ کسان لاگ ان ہو گئے!', 'Signed in as Guest / Test Farmer!');
+  } catch (err) {
+    showToast('لاگ ان میں خرابی پیش آئی۔', 'Unable to start guest session.', 'error');
+  }
+}
 
 async function handleLoginSubmit(e) {
   e.preventDefault();
@@ -388,7 +513,7 @@ async function handleLoginSubmit(e) {
   closeAuthModal();
   await fetchDashboard();
   await fetchConversations();
-  if (state.currentView === 'admin') loadAdminAndExpertView();
+  navigateTo('overview');
   showToast('کامیابی سے لاگ ان ہو گئے!', 'Signed in successfully!');
 }
 
@@ -415,6 +540,7 @@ async function handleRegisterSubmit(e) {
   closeAuthModal();
   await fetchDashboard();
   await fetchConversations();
+  navigateTo('overview');
   showToast('اکاؤنٹ بن گیا اور آپ لاگ ان ہیں!', 'Account created and signed in!');
 }
 
@@ -425,8 +551,8 @@ async function logoutAccount() {
   state.conversations = [];
   updateHeaderUserUI();
   closeAuthModal();
-  if (state.currentView === 'admin') navigateTo('home');
-  showToast('آپ لاگ آؤٹ ہو چکے ہیں۔', 'Signed out. Browse-only mode active.');
+  navigateTo('home');
+  showToast('آپ لاگ آؤٹ ہو چکے ہیں۔', 'Signed out.');
 }
 
 async function deleteMyAccount() {
@@ -711,7 +837,7 @@ function renderChatMessages() {
 
     return `<div class="self-start max-w-[94%] sm:max-w-xl rounded-2xl botanical-card-low border border-botanical px-4 py-3.5 flex flex-col gap-1.5 view-enter" dir="${msgIsUr ? 'rtl' : 'ltr'}">
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-semibold text-botanical-primary">🌱 ${msgIsUr ? 'فارمر اے آئی' : 'Farmer AI'}</span>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold text-botanical-primary"><span class="material-symbols-outlined text-sm">eco</span> ${msgIsUr ? 'فارمر اے آئی' : 'Farmer AI'}</span>
         <button type="button" onclick="speakAdvisoryText(${JSON.stringify(msgText).replace(/"/g, '&quot;')}, '${msgLang}')" title="${escapeHtml(t('voice_listen_btn'))}" aria-label="${escapeHtml(t('voice_listen_btn'))}" class="inline-flex items-center gap-1 rounded-full botanical-surface-high px-2.5 py-1 text-[11px] text-botanical-primary hover:border-brand-leaf">
           <span class="material-symbols-outlined text-sm">volume_up</span>
           <span>${escapeHtml(t('voice_listen_btn'))}</span>
@@ -1133,13 +1259,19 @@ function retryVoiceRecording() {
 }
 
 function updateRecordingUI(recording) {
-  document.getElementById('voice-orb-btn')?.classList.toggle('recording', recording);
-  document.getElementById('voice-orb-icon').textContent = recording ? 'stop' : 'mic';
-  document.getElementById('btn-voice-toggle-lbl').textContent = recording ? t('voice_stop_btn') : t('voice_start_btn');
-  document.getElementById('voice-badge-text').textContent = recording ? t('voice_recording') : t('voice_ready');
-  document.getElementById('btn-voice-cancel')?.classList.toggle('hidden', !recording);
-  document.getElementById('voice-timer')?.classList.toggle('hidden', !recording);
-  document.querySelectorAll('#voice-waveform .wave-bar').forEach(b => b.classList.toggle('active', recording));
+  const inlineBar = document.getElementById('inline-recording-bar');
+  if (inlineBar) inlineBar.classList.toggle('hidden', !recording);
+
+  const orbBtn = document.getElementById('voice-orb-btn');
+  if (orbBtn) {
+    orbBtn.className = recording
+      ? 'mobile-tap inline-flex items-center gap-1.5 rounded-full danger-box px-3.5 py-2 text-xs font-semibold transition-all'
+      : 'mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-3.5 py-2 text-xs font-semibold transition-all';
+  }
+  const orbIcon = document.getElementById('voice-orb-icon');
+  if (orbIcon) orbIcon.textContent = recording ? 'stop' : 'mic';
+  const toggleLbl = document.getElementById('btn-voice-toggle-lbl');
+  if (toggleLbl) toggleLbl.textContent = recording ? t('voice_stop_btn') : t('voice_record_btn');
 }
 
 async function processRecordedVoiceBlob() {

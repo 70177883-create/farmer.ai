@@ -56,6 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="font-body antialiased min-h-screen flex flex-col justify-between">
 
@@ -160,30 +161,22 @@
         </p>
 
         <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-2">
-          <button type="button" onclick="navigateTo('voice', null, { autoFocusMic: true })" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-pill-active px-6 py-3.5 text-sm shadow-sm hover:opacity-95 transition-all">
-            <span class="material-symbols-outlined text-lg" aria-hidden="true">mic</span>
+          <button type="button" id="hero-get-started-btn" onclick="handleLandingPrimaryCta()" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-btn-primary px-7 py-3.5 text-sm shadow-sm transition-all">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">arrow_forward</span>
+            <span id="hero-cta-primary-lbl" data-i18n="hero_cta_get_started">شروع کریں / لاگ ان</span>
+          </button>
+          <button type="button" id="hero-secondary-btn" onclick="handleLandingSecondaryCta()" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-surface-high text-botanical-main px-6 py-3.5 text-sm hover:border-brand-leaf transition-all">
+            <span class="material-symbols-outlined text-lg text-botanical-primary" aria-hidden="true">mic</span>
             <span data-i18n="hero_cta_voice">آواز ریکارڈ کریں</span>
-          </button>
-          <button type="button" onclick="openLiveCamera('chat')" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-btn-primary px-6 py-3.5 text-sm transition-all">
-            <span class="material-symbols-outlined text-lg" aria-hidden="true">photo_camera</span>
-            <span data-i18n="hero_cta_camera">کیمرہ سے تصویر لیں</span>
-          </button>
-          <button type="button" onclick="navigateTo('diagnostics')" class="mobile-tap w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full botanical-surface-high text-botanical-main px-5 py-3.5 text-sm hover:border-brand-leaf transition-all">
-            <span class="material-symbols-outlined text-lg text-botanical-primary" aria-hidden="true">add_a_photo</span>
-            <span data-i18n="hero_cta_photo">فصل کی تصویر اپ لوڈ کریں</span>
           </button>
         </div>
       </div>
 
-      <!-- Right Hero Showcase: Theme-Modified Attached Logo + Field Telemetry Preview -->
+      <!-- Right Hero Showcase: Clean Punjab Wheat Field Visual -->
       <div class="lg:col-span-5 flex flex-col gap-4">
         <div class="rounded-xl overflow-hidden botanical-card relative">
           <div class="relative">
             <img src="/images/punjab-wheat-field.jpg" onerror="this.src='/assets/crop-wheat-healthy.svg'" alt="Healthy green Punjab wheat crop in morning sunlight" class="w-full h-56 sm:h-64 object-cover">
-            <!-- Floating Theme-Adapted Attached Logo Badge -->
-            <div class="absolute top-3 right-3 rounded-xl botanical-card px-2.5 sm:px-3.5 py-2 sm:py-2.5 flex items-center gap-2 shadow-lg">
-              <img id="hero-logo-full" src="/assets/logo-full-dark.png" alt="Farmer AI — Speak. Show. Grow." class="h-11 sm:h-16 w-auto object-contain">
-            </div>
           </div>
           <div class="p-4 flex items-center justify-between gap-4">
             <div>
@@ -585,60 +578,44 @@
       </div>
 
       <div id="voice-main-content" class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-10 sm:pb-4">
-      <section class="lg:col-span-9 rounded-2xl botanical-card p-5 sm:p-7 flex flex-col justify-between gap-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <section class="lg:col-span-9 rounded-2xl botanical-card p-5 sm:p-7 flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-botanical/60">
           <div>
             <h1 class="font-headline text-2xl font-bold text-botanical-main" data-i18n="voice_title">AI آواز اور چیٹ ایڈوائزر</h1>
             <p class="text-xs sm:text-sm text-botanical-muted" data-i18n="voice_sub">اردو میں بولیں، تحریر چیک کریں اور واضح زرعی مشورہ سنیں یا پڑھیں</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btn-voice-chat-mode" onclick="toggleVoiceChatMode()" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-4 py-2 text-xs font-semibold transition-all">
-              <span id="voice-chat-mode-icon" class="material-symbols-outlined text-base">record_voice_over</span>
-              <span id="voice-chat-mode-lbl" data-i18n="voice_chat_start">آواز گفتگو شروع کریں</span>
-            </button>
-            <span id="voice-status-badge" class="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold" style="background: var(--primary-container); color: var(--on-primary-container);">
-              <span class="material-symbols-outlined text-base">mic</span>
-              <span id="voice-badge-text" data-i18n="voice_ready">ریکارڈنگ کے لیے تیار</span>
-            </span>
-          </div>
+          <button type="button" id="btn-voice-chat-mode" onclick="toggleVoiceChatMode()" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-4 py-2 text-xs font-semibold transition-all">
+            <span id="voice-chat-mode-icon" class="material-symbols-outlined text-base">record_voice_over</span>
+            <span id="voice-chat-mode-lbl" data-i18n="voice_chat_start">آواز گفتگو شروع کریں</span>
+          </button>
         </div>
 
-        <!-- Compact Voice Orb + Recording Controls -->
-        <div class="rounded-xl botanical-card-low p-4 sm:p-5 flex flex-col items-center text-center gap-3">
-          <div class="flex items-center justify-center gap-4">
-            <button type="button" id="voice-orb-btn" onclick="toggleVoiceRecording()" aria-label="Record Urdu or English speech" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full voice-orb flex items-center justify-center border-4 border-brand-leaf/40 cursor-pointer shrink-0">
-              <span id="voice-orb-icon" class="material-symbols-outlined text-3xl text-[#153300]">mic</span>
-            </button>
-            <div class="flex flex-col items-start gap-1.5 text-start">
-              <div class="flex items-center gap-2.5" dir="ltr">
-                <div id="voice-waveform" class="flex items-center gap-1 h-6">
-                  <span class="wave-bar w-1 h-2.5 rounded-full bg-brand-leaf"></span>
-                  <span class="wave-bar w-1 h-5 rounded-full bg-dark-primary" style="animation-delay:0.1s"></span>
-                  <span class="wave-bar w-1 h-3.5 rounded-full bg-brand-leaf" style="animation-delay:0.2s"></span>
-                  <span class="wave-bar w-1 h-6 rounded-full bg-dark-primary" style="animation-delay:0.15s"></span>
-                  <span class="wave-bar w-1 h-4 rounded-full bg-brand-leaf" style="animation-delay:0.25s"></span>
-                </div>
-                <span id="voice-timer" class="font-mono text-xs text-botanical-muted hidden">00:00 / 01:30</span>
-              </div>
-              <p id="voice-hint-text" class="text-xs sm:text-sm text-botanical-muted max-w-md" data-i18n="voice_tap_hint">
-                سوال ریکارڈ کرنے کے لیے مائیکروفون بٹن دبائیں، یا نیچے ٹائپ کریں۔
-              </p>
+        <!-- Clean Conversational Chat Stream -->
+        <div id="chat-messages-list" class="flex flex-col gap-3.5 min-h-[300px] max-h-[520px] overflow-y-auto pe-1"></div>
+
+        <!-- Bottom Multimodal Composer Bar (Voice Mic + Photo Upload + Camera + Text Input + Send) -->
+        <div class="flex flex-col gap-2.5 pt-2">
+          <!-- Compact Inline Active Recording Bar (Docked Directly Above Input) -->
+          <div id="inline-recording-bar" class="hidden rounded-xl botanical-card-low border border-brand-leaf px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+              <span id="voice-timer" class="font-mono text-xs font-semibold text-botanical-main shrink-0">00:00 / 01:30</span>
+              <span id="voice-hint-text" class="text-xs text-botanical-muted truncate" data-i18n="voice_recording">آواز ریکارڈ ہو رہی ہے...</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="btn-voice-cancel" onclick="cancelVoiceRecording()" class="rounded-full danger-box px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">close</span>
+                <span data-i18n="voice_cancel_btn">منسوخ کریں</span>
+              </button>
+              <button type="button" onclick="stopVoiceRecording(false)" class="rounded-full botanical-btn-primary px-3.5 py-1.5 text-xs font-medium inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">stop</span>
+                <span data-i18n="voice_stop_btn">ریکارڈنگ بند کریں</span>
+              </button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" id="btn-voice-toggle" onclick="toggleVoiceRecording()" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-surface-high text-botanical-main px-4 py-2 text-xs font-semibold hover:border-brand-leaf">
-              <span class="material-symbols-outlined text-base text-botanical-primary">mic</span>
-              <span id="btn-voice-toggle-lbl" data-i18n="voice_record_btn">آواز ریکارڈ کریں</span>
-            </button>
-            <button type="button" id="btn-voice-cancel" onclick="cancelVoiceRecording()" class="hidden mobile-tap inline-flex items-center gap-1.5 rounded-full danger-box px-4 py-2 text-xs">
-              <span class="material-symbols-outlined text-base">close</span>
-              <span data-i18n="voice_cancel_btn">منسوخ کریں</span>
-            </button>
-          </div>
-
-          <!-- Editable Speech Transcript Confirmation Panel -->
-          <div id="transcript-confirm-box" class="hidden w-full max-w-xl mt-2 rounded-xl botanical-surface-high p-4 text-start flex flex-col gap-2.5 border border-brand-leaf">
+          <!-- Compact Editable Speech Transcript Confirmation Panel -->
+          <div id="transcript-confirm-box" class="hidden w-full rounded-xl botanical-surface-high p-3.5 text-start flex flex-col gap-2 border border-brand-leaf">
             <div class="flex items-center justify-between gap-2">
               <label for="transcript-edit-area" class="text-xs font-semibold text-botanical-primary" data-i18n="voice_transcript_label">
                 شناخت شدہ تحریر (بھیجنے سے پہلے تصدیق یا ترمیم کریں):
@@ -657,13 +634,7 @@
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- Clean Conversational Chat Stream -->
-        <div id="chat-messages-list" class="flex flex-col gap-3.5 min-h-[220px] max-h-[460px] overflow-y-auto pe-1"></div>
-
-        <!-- Clean Multimodal Composer (Photo Preview Chip + Text + Camera + Upload Photo + Send) -->
-        <div class="flex flex-col gap-2.5 pt-2">
           <!-- Attached Photo Thumbnail Preview Chip -->
           <div id="chat-photo-preview-bar" class="hidden flex items-center gap-2.5 self-start rounded-xl botanical-surface-high px-3 py-2 border border-brand-leaf/50">
             <img id="chat-photo-thumb" src="" alt="Attached crop photo" class="w-10 h-10 rounded-lg object-cover border border-botanical">
@@ -677,15 +648,19 @@
 
           <form onsubmit="handleChatSubmit(event)" class="rounded-2xl botanical-surface-high p-3 flex flex-col gap-2.5">
             <input id="chat-text-input" type="text" data-i18n-placeholder="voice_input_placeholder" placeholder="اردو، رومن اردو یا انگریزی میں اپنا سوال لکھیں..." class="w-full bg-transparent border-0 text-sm text-botanical-main placeholder-gray-500 focus:ring-0 px-1">
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-botanical/60">
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" onclick="openLiveCamera('chat')" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-card px-3.5 py-2 text-xs font-medium text-botanical-main hover:border-brand-leaf">
-                  <span class="material-symbols-outlined text-base text-botanical-primary">photo_camera</span>
-                  <span data-i18n="chat_camera_btn">کیمرہ</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-botanical/60">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <button type="button" id="voice-orb-btn" onclick="toggleVoiceRecording()" title="Record Voice" aria-label="Record Voice" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-btn-primary px-3.5 py-2 text-xs font-semibold transition-all">
+                  <span id="voice-orb-icon" class="material-symbols-outlined text-base">mic</span>
+                  <span id="btn-voice-toggle-lbl" data-i18n="voice_record_btn">آواز ریکارڈ کریں</span>
                 </button>
-                <button type="button" onclick="triggerChatPhotoPicker()" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-card px-3.5 py-2 text-xs font-medium text-botanical-main hover:border-brand-leaf">
+                <button type="button" onclick="triggerChatPhotoPicker()" title="Upload Photo" aria-label="Upload Photo" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-card px-3 py-2 text-xs font-medium text-botanical-main hover:border-brand-leaf">
                   <span class="material-symbols-outlined text-base text-botanical-primary">add_photo_alternate</span>
-                  <span data-i18n="chat_upload_photo">تصویر اپ لوڈ</span>
+                  <span class="hidden sm:inline" data-i18n="chat_upload_photo">تصویر اپ لوڈ</span>
+                </button>
+                <button type="button" onclick="openLiveCamera('chat')" title="Camera" aria-label="Camera" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-card px-3 py-2 text-xs font-medium text-botanical-main hover:border-brand-leaf">
+                  <span class="material-symbols-outlined text-base text-botanical-primary">photo_camera</span>
+                  <span class="hidden sm:inline" data-i18n="chat_camera_btn">کیمرہ</span>
                 </button>
               </div>
               <button type="submit" id="chat-send-btn" class="mobile-tap inline-flex items-center gap-1.5 rounded-full botanical-pill-active px-5 py-2 text-sm shrink-0">
@@ -846,7 +821,7 @@
             </label>
 
             <button type="button" id="btn-diag-start" onclick="startInteractiveDiagnosis()" class="mobile-tap w-full rounded-full botanical-btn-primary py-3 px-5 text-sm inline-flex items-center justify-center gap-2">
-              <span class="material-symbols-outlined text-lg">psychology</span>
+              <span class="material-symbols-outlined text-lg">eco</span>
               <span data-i18n="diag_start_btn">تصویر کا ابتدائی جائزہ لیں اور سوالات دکھائیں</span>
             </button>
           </article>
@@ -856,7 +831,9 @@
         <section class="lg:col-span-7 flex flex-col gap-6">
           <!-- Stage 1 Empty Guide -->
           <div id="diag-stage-intro" class="rounded-xl botanical-card p-8 flex flex-col items-center text-center gap-4">
-            <img id="diag-logo-emblem" src="/assets/logo-emblem-dark.png" alt="Farmer AI" class="w-20 h-20 object-contain">
+            <span class="inline-flex items-center justify-center w-14 h-14 rounded-full" style="background: var(--primary-container); color: var(--on-primary-container);">
+              <span class="material-symbols-outlined text-3xl">eco</span>
+            </span>
             <h2 class="font-headline text-xl font-semibold text-botanical-main" data-i18n="how_heading">یہ سسٹم کیسے کام کرتا ہے؟</h2>
             <p class="text-sm text-botanical-muted max-w-lg" data-i18n="safety_desc">
               یہ پلیٹ فارم معلوماتی رہنمائی فراہم کرتا ہے اور زرعی ماہر یا لیبارٹری ٹیسٹ کا متبادل نہیں۔ پہلے تصویر اپ لوڈ کریں، پھر آسان اردو سوالات کے جواب دیں تاکہ تصویر اور کھیت کے حالات دونوں کی روشنی میں محفوظ مشورہ دیا جا سکے۔
@@ -1021,19 +998,27 @@
     <div id="admin-crud-modal-body" class="modal-panel w-full max-w-2xl rounded-2xl botanical-card p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto"></div>
   </div>
 
-  <!-- ==================== ACCOUNT & PRIVACY MODAL ==================== -->
+  <!-- ==================== AUTHENTICATION & ACCOUNT MODAL ==================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm modal-backdrop flex items-center justify-center p-4">
     <div class="modal-panel w-full max-w-lg rounded-2xl botanical-card p-6 flex flex-col gap-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <img id="modal-logo-emblem" src="/assets/logo-emblem-dark.png" alt="Farmer AI" class="w-10 h-10 object-contain">
-          <div>
-            <h2 class="font-headline text-lg font-bold text-botanical-main" data-i18n="auth_modal_title">اکاؤنٹ اور رازداری</h2>
-            <p class="text-xs text-botanical-muted" data-i18n="auth_modal_sub">آواز، چیٹ اور فصل کی تشخیص کے لیے اپنے کسان اکاؤنٹ سے لاگ ان کریں یا نیا اکاؤنٹ بنائیں</p>
-          </div>
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-lg font-bold text-botanical-main" data-i18n="auth_modal_title">اکاؤنٹ اور رازداری</h2>
+          <p class="text-xs text-botanical-muted" data-i18n="auth_modal_sub">آواز، چیٹ اور فصل کی تشخیص کے لیے اپنے کسان اکاؤنٹ سے لاگ ان کریں یا نیا اکاؤنٹ بنائیں</p>
         </div>
-        <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full botanical-surface-high inline-flex items-center justify-center text-botanical-main">
+        <button type="button" onclick="closeAuthModal()" class="w-8 h-8 rounded-full botanical-surface-high inline-flex items-center justify-center text-botanical-main shrink-0">
           <span class="material-symbols-outlined text-base">close</span>
+        </button>
+      </div>
+
+      <!-- Continue with Google + Continue as Guest / Test Farmer -->
+      <div id="auth-quick-options" class="flex flex-col gap-3">
+        <div id="google-signin-wrap" class="hidden flex flex-col items-center gap-2">
+          <div id="google-signin-btn" class="w-full flex justify-center"></div>
+        </div>
+        <button type="button" onclick="loginAsGuestFarmer()" class="mobile-tap w-full rounded-full botanical-surface-high text-botanical-main py-2.5 px-4 text-xs font-semibold hover:border-brand-leaf inline-flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-base text-botanical-primary">person</span>
+          <span data-i18n="auth_guest_btn">بطور مہمان / ٹیسٹ کسان جاری رکھیں</span>
         </button>
       </div>
 

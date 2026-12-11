@@ -172,6 +172,14 @@ app.get('/api/health', (_req, res) => {
 
 // ================= AUTHENTICATION & PROFILE =================
 
+// Safely expose public OAuth client ID (never exposes secrets from .env)
+app.get('/api/auth/config', (_req, res) => {
+  res.json({
+    google_client_id: process.env.GOOGLE_CLIENT_ID || '',
+    google_enabled: Boolean(process.env.GOOGLE_CLIENT_ID)
+  });
+});
+
 app.get('/api/auth/me', (req, res) => {
   res.json({
     authenticated: Boolean(req.user),
@@ -179,6 +187,102 @@ app.get('/api/auth/me', (req, res) => {
     guest_id: req.user ? null : req.guestId,
     default_lang: req.user?.preferred_language || process.env.DEFAULT_LANG || 'ur'
   });
+});
+
+// Guest / Test Farmer login (strictly standard farmer role, never admin/expert)
+app.post('/api/auth/guest', (_req, res) => {
+  const testFarmer = db.state.users.find(u => u.id === 'usr_tariq_01' || u.phone_or_email === '0300-4128901')
+    || db.state.users.find(u => u.role === 'farmer');
+  if (!testFarmer) {
+    return res.status(404).json({
+      error_ur: 'ٹیسٹ کسان اکاؤنٹ دستیاب نہیں۔ براہ کرم نیا اکاؤنٹ بنائیں۔',
+      error_en: 'Test farmer account not available. Please create an account.'
+    });
+  }
+  const token = crypto.randomBytes(24).toString('hex');
+  db.state.sessions[token] = { user_id: testFarmer.id, created_at: new Date().toISOString() };
+  db.save();
+
+  res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
+  res.json({ user: sanitizeUser(testFarmer), token });
+});
+
+// Verify Google Identity Services ID token & sign in (admin role ONLY for alishajahangir08@gmail.com)
+app.post('/api/auth/google', async (req, res) => {
+  try {
+    const clientId = process.env.GOOGLE_CLIENT_ID || '';
+    if (!clientId) {
+      return res.status(503).json({
+        error_ur: 'گوگل لاگ ان ابھی کنفیگر نہیں ہے۔',
+        error_en: 'Google Sign-In is not configured on this server.'
+      });
+    }
+    const { credential } = req.body || {};
+    if (!credential || typeof credential !== 'string') {
+      return res.status(400).json({
+        error_ur: 'گوگل ٹوکن موصول نہیں ہوا۔ دوبارہ کوشش کریں۔',
+        error_en: 'Missing Google ID token credential.'
+      });
+    }
+
+    const verifyResp = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`);
+    if (!verifyResp.ok) {
+      return res.status(401).json({
+        error_ur: 'گوگل تصدیق ناکام ہو گئی۔ براہ کرم دوبارہ کوشش کریں۔',
+        error_en: 'Invalid or expired Google ID token.'
+      });
+    }
+    const info = await verifyResp.json();
+    if (info.aud !== clientId) {
+      return res.status(401).json({
+        error_ur: 'گوگل کلائنٹ آئی ڈی مطابقت نہیں رکھتی۔',
+        error_en: 'Google token audience mismatch.'
+      });
+    }
+    const email = String(info.email || '').trim().toLowerCase();
+    const verified = info.email_verified === true || info.email_verified === 'true';
+    if (!email || !verified) {
+      return res.status(401).json({
+        error_ur: 'تصدیق شدہ گوگل ای میل درکار ہے۔',
+        error_en: 'A verified Google email address is required.'
+      });
+    }
+
+    const isOwnerAdmin = email === EXCLUSIVE_ADMIN_EMAIL;
+    let user = db.state.users.find(u => String(u.phone_or_email || '').trim().toLowerCase() === email);
+    if (!user) {
+      const displayName = String(info.name || email.split('@')[0]).trim();
+      user = {
+        id: uid('usr'),
+        name: displayName,
+        name_ur: displayName,
+        phone_or_email: email,
+        password_hash: hashPassword(crypto.randomBytes(16).toString('hex')),
+        role: isOwnerAdmin ? 'admin' : 'farmer',
+        auth_provider: 'google',
+        preferred_language: 'en',
+        district: 'Punjab',
+        district_ur: 'پنجاب',
+        created_at: new Date().toISOString()
+      };
+      db.state.users.push(user);
+    } else if (isOwnerAdmin && user.role !== 'admin') {
+      user.role = 'admin';
+    }
+
+    const token = crypto.randomBytes(24).toString('hex');
+    db.state.sessions[token] = { user_id: user.id, created_at: new Date().toISOString() };
+    db.save();
+
+    res.cookie('fai_session', token, { httpOnly: true, sameSite: 'lax', maxAge: 86400 * 1000 * 14 });
+    res.json({ user: sanitizeUser(user), token });
+  } catch (err) {
+    console.error('Google auth verification error:', err);
+    res.status(500).json({
+      error_ur: 'گوگل لاگ ان کی تصدیق میں تکنیکی خرابی پیش آئی۔',
+      error_en: 'Technical error while verifying Google Sign-In.'
+    });
+  }
 });
 
 app.post('/api/auth/register', (req, res) => {
