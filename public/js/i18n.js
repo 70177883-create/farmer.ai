@@ -136,7 +136,7 @@ window.FAI_I18N = {
 
     auth_modal_title: 'اکاؤنٹ اور رازداری',
     auth_modal_sub: 'آواز، چیٹ اور فصل کی تشخیص کے لیے اپنے کسان اکاؤنٹ سے لاگ ان کریں یا نیا اکاؤنٹ بنائیں',
-    auth_login_heading: 'ایڈمن لاگ ان',
+    auth_login_heading: 'لاگ ان',
     auth_login_id_ph: 'فون نمبر یا ای میل درج کریں',
     auth_login_pw_ph: 'پاس ورڈ درج کریں',
     auth_login_btn: 'لاگ ان کریں',
@@ -353,7 +353,7 @@ window.FAI_I18N = {
 
     auth_modal_title: 'Account & Privacy',
     auth_modal_sub: 'Sign in or create a free farmer account for Voice & Chat Q&A and Crop Diagnosis',
-    auth_login_heading: 'Admin Sign In',
+    auth_login_heading: 'Sign In',
     auth_login_id_ph: 'Phone number or email',
     auth_login_pw_ph: 'Password',
     auth_login_btn: 'Sign In',

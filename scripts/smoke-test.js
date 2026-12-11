@@ -47,7 +47,7 @@ async function run() {
   assert(!html.includes('loginAsGuestFarmer') && !html.includes('reg-district'), 'Guest button and District registration input must be removed');
 
   const i18nJs = await (await fetch(`${BASE}/js/i18n.js`)).text();
-  assert(i18nJs.includes("auth_login_heading: 'Admin Sign In'"), 'Sign In section must be labeled "Admin Sign In"');
+  assert(i18nJs.includes("auth_login_heading: 'Sign In'"), 'Sign In section must be cleanly labeled "Sign In"');
 
   const appJs = await (await fetch(`${BASE}/js/app.js`)).text();
   assert(!appJs.includes('switchDemoRole'), 'switchDemoRole must be completely removed from app.js');
