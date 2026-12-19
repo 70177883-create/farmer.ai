@@ -30,4 +30,4 @@ The server listens on `http://localhost:3000` (configurable via `.env`, see `.en
 | :--- | :--- | :--- | :--- |
 | **Guest Farmer** | `alishaspam08@gmail.com` | `farmer123` | Full voice/chat/image diagnosis, saved reports, expert referral |
 | **Agri Expert** | `expert@farmerai.pk` | `expert123` | Review referred farmer cases & attach verified agronomic notes |
-| **Administrator** | alishajahangir08@gmail.com` | `alisha123` | Usage metrics, feedback scores, audit logs & approved knowledge publishing |
+| **Administrator** | `alishajahangir08@gmail.com` | `alisha123` | Usage metrics, feedback scores, audit logs & approved knowledge publishing |
