@@ -28,7 +28,6 @@ The server listens on `http://localhost:3000` (configurable via `.env`, see `.en
 
 | Role | Identifier | Password | Capabilities |
 | :--- | :--- | :--- | :--- |
-| **Farmer** | `0300-4128901` | `farmer123` | Full voice/chat/image diagnosis, saved reports, expert referral |
+| **Guest Farmer** | `alishaspam08@gmail.com` | `farmer123` | Full voice/chat/image diagnosis, saved reports, expert referral |
 | **Agri Expert** | `expert@farmerai.pk` | `expert123` | Review referred farmer cases & attach verified agronomic notes |
-| **Administrator** | `admin@farmerai.pk` | `admin123` | Usage metrics, feedback scores, audit logs & approved knowledge publishing |
-| **Guest Farmer** | *(No login)* | — | Immediate voice, chat, and crop diagnosis without registration |
+| **Administrator** | alishajahangir08@gmail.com` | `alisha123` | Usage metrics, feedback scores, audit logs & approved knowledge publishing |
